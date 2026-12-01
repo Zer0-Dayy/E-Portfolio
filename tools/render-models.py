@@ -23,7 +23,9 @@ HYDRO = SOURCES / "Hydroponics-Monitoring-System" / "3D Models"
 DROPOFF = SOURCES / "DropLock" / "3D Models"
 ROVER = SOURCES / "HomeGuard" / "3D Models"
 COLORS = {
-    "green": (0.055, 0.29, 0.19),
+    "graphite": (0.047, 0.054, 0.050),
+    "charcoal": (0.029, 0.034, 0.031),
+    "lettering": (0.83, 0.83, 0.76),
     "light": (0.53, 0.66, 0.54),
     "amber": (0.75, 0.32, 0.10),
     "blue": (0.075, 0.30, 0.58),
@@ -63,6 +65,12 @@ def bounds(parts):
     )
 
 
+def material(color):
+    result = bpy.data.materials.get(color) or bpy.data.materials.new(color)
+    result.diffuse_color = (*COLORS[color], 1)
+    return result
+
+
 def import_part(path, color, offset=(0, 0, 0)):
     if path.suffix == ".stl":
         bpy.ops.wm.stl_import(filepath=str(path))
@@ -72,9 +80,18 @@ def import_part(path, color, offset=(0, 0, 0)):
     part.name = path.stem
     part.location = Vector(offset) / 1000
     part.scale = (0.001,) * 3
-    material = bpy.data.materials.get(color) or bpy.data.materials.new(color)
-    material.diffuse_color = (*COLORS[color], 1)
-    part.data.materials.append(material)
+    part.data.materials.append(material(color))
+    if any(offset):
+        part["movableLid"] = True
+
+    # These two source STLs have lettering recessed 0.6 mm below the lid.
+    # Color the existing engraving floors so port and sensor names read in 3D.
+    if path.stem in {"Upper PCB Cover", "Sensor Case Lid"}:
+        engraving_z = max(vertex.co.z for vertex in part.data.vertices) - 0.6
+        part.data.materials.append(material("lettering"))
+        for polygon in part.data.polygons:
+            if polygon.normal.z > 0.999 and abs(polygon.center.z - engraving_z) < 0.01:
+                polygon.material_index = 1
     bpy.context.view_layer.update()
     return part
 
@@ -100,7 +117,7 @@ def render(name, parts, layout=False):
     if layout:
         arrange_parts(parts)
     glb = OUTPUT / f"{name}.glb"
-    bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB")
+    bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", export_extras=True)
     glb.with_suffix(".glb.gz").write_bytes(gzip.compress(glb.read_bytes(), mtime=0))
     glb.unlink()
     low, high = bounds(parts)
@@ -164,11 +181,11 @@ def sensor_specs():
         offset = (0, 0, 0)
         if path.stem in {"Sensor Case Lid", "pH Calibration Plug"}:
             offset = (0, 138, 0)
-        color = "steel" if path.stem == "Sensor Case Body" else "green"
+        color = "charcoal" if path.stem == "Sensor Case Body" else "graphite"
         if "Plate" in path.stem:
-            color = "light" if path.stem.startswith("Upper") else "blue"
+            color = "graphite" if path.stem.startswith("Upper") else "charcoal"
         if path.stem == "pH Calibration Plug":
-            color = "amber"
+            color = "graphite"
         specs.append((path, color, offset))
     return specs
 
@@ -176,8 +193,8 @@ def sensor_specs():
 OUTPUT.mkdir(parents=True, exist_ok=True)
 markers = {
     "controller-case": build("controller-case", [
-        (HYDRO / "PCB Cover/Lower PCB Cover.stl", "green"),
-        (HYDRO / "PCB Cover/Upper PCB Cover.stl", "light", (0, 110, 0)),
+        (HYDRO / "PCB Cover/Lower PCB Cover.stl", "charcoal"),
+        (HYDRO / "PCB Cover/Upper PCB Cover.stl", "graphite", (0, 110, 0)),
     ]),
     "sensor-housing": build("sensor-housing", sensor_specs()),
     "locker-parts": build("locker-parts", [

@@ -28,7 +28,8 @@
           <h1>DropLock</h1>
           <p class="hero-lead">A Raspberry Pi locker that verifies parcel drop-off and pickup.</p>
           <p class="case-meta"><span>Project lead · Team of five</span><span>Dec 2025 – Jun 2026</span></p>
-          <a class="button button-primary" href="https://github.com/Zer0-Dayy/DropLock">View repository</a>
+          <a class="button button-primary" href="#locker-hardware">Explore the locker in 3D</a>
+          <a class="hero-repo" href="https://github.com/Zer0-Dayy/DropLock">View repository</a>
         </div>
         <figure class="project-figure"><img src="../assets/droplock.webp" width="1450" height="967" alt="DropLock locker hardware beside the booking and operator screens" fetchpriority="high"><figcaption>DropLock prototype with the booking site and operator dashboard.</figcaption></figure>
       </div>
@@ -100,11 +101,6 @@
         <p class="lede-small">The seven files are displayed as a parts layout at their relative scale. Select the tray to see where weighing fits into the locker design.</p>
         <figure class="case-figure board-explorer mechanical-explorer" aria-labelledby="locker-parts-caption" data-tabs data-board-explorer data-model-url="../assets/models/locker-parts.glb.gz" data-viewer-script="../assets/pcb-renderer.js" data-model-label="DropLock printable parts">
           <figcaption id="locker-parts-caption">DropLock printable parts</figcaption>
-          <div class="board-toolbar" data-board-toolbar hidden>
-            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
-            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
-            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
-          </div>
           <div class="board-image" data-board-image>
             <img src="../assets/models/locker-parts.webp" width="1100" height="660" alt="CAD view of droplock printable parts" loading="lazy">
             <div class="board-canvas" data-board-canvas hidden></div>
@@ -118,46 +114,53 @@
               <button class="board-marker" type="button" role="tab" id="tab-locker-parts-part-7" aria-label="Controller Unit Cover" aria-controls="locker-parts-part-7" data-model-part="Controller Unit Cover" style="--x:66.35%;--y:44.92%"><span aria-hidden="true">7</span></button>
             </div>
           </div>
-          <div class="board-chooser" data-board-chooser hidden>
-            <label for="locker-parts-select">Part</label>
-            <select id="locker-parts-select" data-board-select></select>
+          <div class="board-toolbar" data-board-toolbar hidden>
+            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
+            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
+            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
           </div>
-          <p class="board-message" data-board-message role="status" hidden></p>
-          <div class="board-panels">
-            <div class="board-detail" id="locker-parts-part-1" aria-labelledby="tab-locker-parts-part-1">
-              <h3>Basic Shell</h3>
-              <p>The main locker body provides the space for the parcel and the mounting surfaces for the enclosure.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Basic%20Shell.3mf">Original design file</a>
+          <div class="part-inspector">
+            <div class="board-chooser" data-board-chooser hidden>
+              <label for="locker-parts-select">Part</label>
+              <select id="locker-parts-select" data-board-select></select>
             </div>
-            <div class="board-detail" id="locker-parts-part-2" aria-labelledby="tab-locker-parts-part-2">
-              <h3>Door</h3>
-              <p>The front panel closes the parcel compartment. A door-state signal is part of the drop-off verification.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Door.3mf">Original design file</a>
-            </div>
-            <div class="board-detail" id="locker-parts-part-3" aria-labelledby="tab-locker-parts-part-3">
-              <h3>Side Cover</h3>
-              <p>Closes the side opening of the enclosure.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Side%20Cover.3mf">Original design file</a>
-            </div>
-            <div class="board-detail" id="locker-parts-part-4" aria-labelledby="tab-locker-parts-part-4">
-              <h3>Load Cell Tray</h3>
-              <p>Supports the weighing assembly that supplies the parcel-weight reading.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Load%20Cell%20Tray.3mf">Original design file</a>
-            </div>
-            <div class="board-detail" id="locker-parts-part-5" aria-labelledby="tab-locker-parts-part-5">
-              <h3>Tablet Cover</h3>
-              <p>Surrounds the tablet used for QR scanning and signing.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Tablet%20Cover.3mf">Original design file</a>
-            </div>
-            <div class="board-detail" id="locker-parts-part-6" aria-labelledby="tab-locker-parts-part-6">
-              <h3>Controller Unit Case</h3>
-              <p>Houses the locker electronics.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Controller%20Unit%20Case.3mf">Original design file</a>
-            </div>
-            <div class="board-detail" id="locker-parts-part-7" aria-labelledby="tab-locker-parts-part-7">
-              <h3>Controller Unit Cover</h3>
-              <p>Closes the controller housing and provides access where the design calls for an opening.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Controller%20Unit%20Cover.3mf">Original design file</a>
+            <p class="board-message" data-board-message role="status" hidden></p>
+            <div class="board-panels">
+              <div class="board-detail" id="locker-parts-part-1" aria-labelledby="tab-locker-parts-part-1">
+                <h3>Basic Shell</h3>
+                <p>The main locker body provides the space for the parcel and the mounting surfaces for the enclosure.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Basic%20Shell.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-2" aria-labelledby="tab-locker-parts-part-2">
+                <h3>Door</h3>
+                <p>The front panel closes the parcel compartment. A door-state signal is part of the drop-off verification.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Door.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-3" aria-labelledby="tab-locker-parts-part-3">
+                <h3>Side Cover</h3>
+                <p>Closes the side opening of the enclosure.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Side%20Cover.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-4" aria-labelledby="tab-locker-parts-part-4">
+                <h3>Load Cell Tray</h3>
+                <p>Supports the weighing assembly that supplies the parcel-weight reading.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Load%20Cell%20Tray.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-5" aria-labelledby="tab-locker-parts-part-5">
+                <h3>Tablet Cover</h3>
+                <p>Surrounds the tablet used for QR scanning and signing.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Tablet%20Cover.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-6" aria-labelledby="tab-locker-parts-part-6">
+                <h3>Controller Unit Case</h3>
+                <p>Houses the locker electronics.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Controller%20Unit%20Case.3mf">Original design file</a>
+              </div>
+              <div class="board-detail" id="locker-parts-part-7" aria-labelledby="tab-locker-parts-part-7">
+                <h3>Controller Unit Cover</h3>
+                <p>Closes the controller housing and provides access where the design calls for an opening.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/blob/6a299a8c9/3D%20Models/Controller%20Unit%20Cover.3mf">Original design file</a>
+              </div>
             </div>
           </div>
         </figure>

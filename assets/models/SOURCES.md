@@ -1,6 +1,6 @@
 # Mechanical model sources
 
-The web models use the following source geometry. The conversion retains each mesh's dimensions in millimeters. The model presentations use metres in glTF. The controller and sensor lids are moved aside, and the rover lid is lifted. DropLock parts have independent origins and are arranged on a common plane.
+The web models use the following source geometry. The conversion retains each mesh's dimensions in millimeters. The model presentations use metres in glTF. The three enclosures start assembled. Open lid moves the controller and sensor lids aside or lifts the rover cover. The annotated stills show the open positions. DropLock parts have independent origins and are arranged on a common plane.
 
 | Viewer | Source revision | Repository license |
 | --- | --- | --- |

@@ -28,9 +28,10 @@
           <h1>HomeGuard</h1>
           <p class="hero-lead">An STM32 rover that steers around obstacles and measures indoor air.</p>
           <p class="case-meta"><span>Project lead · STM32 firmware</span><span>Sep – Dec 2025</span></p>
-          <a class="button button-primary" href="https://github.com/Zer0-Dayy/HomeGuard">View repository</a>
+          <a class="button button-primary" href="#rover-hardware">Explore the chassis in 3D</a>
+          <a class="hero-repo" href="https://github.com/Zer0-Dayy/HomeGuard">View repository</a>
         </div>
-        <figure class="project-figure"><img src="../assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Black HomeGuard rover with front ultrasonic sensors" fetchpriority="high"><figcaption>Assembled rover. <a href="https://yassine511.github.io/projects/home-guard.html">Photograph from the team portfolio via Yassine El Gares</a>.</figcaption></figure>
+        <figure class="project-figure"><img src="../assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Black HomeGuard rover with front ultrasonic sensors" fetchpriority="high"><figcaption>HomeGuard at the bench, with the ultrasonic sensors visible through its front panel.</figcaption></figure>
       </div>
     </header>
     <div class="wrap case-body">
@@ -41,17 +42,12 @@
         <p>A BME280 measures temperature, humidity, and pressure. An MQ-2 supplies a gas-sensor signal. An ESP8266 sends readings over Wi-Fi to a remote system for analysis and alerts. The repository includes bare-metal and FreeRTOS implementations.</p></div>
       </section>
       <section class="story-section media-story">
-        <figure class="project-figure"><img src="../assets/homeguard-avoidance.webp" width="740" height="431" alt="Diagram showing how HomeGuard reacts when a front sensor detects an obstacle" loading="lazy"><figcaption>Obstacle avoidance figure from the <a href="https://yassine511.github.io/projects/home-guard.html">shared team portfolio via Yassine El Gares</a>.</figcaption></figure>
+        <figure class="project-figure"><img src="../assets/homeguard-avoidance.webp" width="740" height="431" alt="Diagram showing how HomeGuard reacts when a front sensor detects an obstacle" loading="lazy"><figcaption>HomeGuard’s obstacle-avoidance sequence, from the team’s project materials.</figcaption></figure>
         <div class="prose"><h2>Measure, then steer</h2><p>A timer measures the interval between the rising and falling edges of the ultrasonic echo. The firmware turns that interval into distance and uses it to decide when to change course.</p><p>Our team placed first in the Fall 2025 Real-Time Embedded Systems course. The underlying ultrasonic, motor, and environmental drivers are available in <a class="text-link" href="stm-open-library.html">STM-Open-Library</a>.</p></div>
       </section>
       <section class="story-section" id="rover-hardware"><h2>Open the chassis</h2>
         <figure class="case-figure board-explorer mechanical-explorer" aria-labelledby="rover-chassis-caption" data-tabs data-board-explorer data-model-url="../assets/models/rover-chassis.glb.gz" data-viewer-script="../assets/pcb-renderer.js" data-model-label="HomeGuard chassis">
           <figcaption id="rover-chassis-caption">HomeGuard chassis</figcaption>
-          <div class="board-toolbar" data-board-toolbar hidden>
-            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
-            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
-            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
-          </div>
           <div class="board-image" data-board-image>
             <img src="../assets/models/rover-chassis.webp" width="1100" height="660" alt="CAD view of homeguard chassis" loading="lazy">
             <div class="board-canvas" data-board-canvas hidden></div>
@@ -60,21 +56,28 @@
               <button class="board-marker" type="button" role="tab" id="tab-rover-chassis-part-2" aria-label="Cover Model" aria-controls="rover-chassis-part-2" data-model-part="Cover Model" style="--x:50.0%;--y:36.48%"><span aria-hidden="true">2</span></button>
             </div>
           </div>
-          <div class="board-chooser" data-board-chooser hidden>
-            <label for="rover-chassis-select">Part</label>
-            <select id="rover-chassis-select" data-board-select></select>
+          <div class="board-toolbar" data-board-toolbar hidden>
+            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
+            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
+            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
           </div>
-          <p class="board-message" data-board-message role="status" hidden></p>
-          <div class="board-panels">
-            <div class="board-detail" id="rover-chassis-part-1" aria-labelledby="tab-rover-chassis-part-1">
-              <h3>Base Model</h3>
-              <p>The lower chassis provides mounting space for the drive electronics and supports the rover’s sensors and mechanical parts.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/HomeGuard/blob/0372fd75e/3D%20Models/Base%20Model.stl">Original design file</a>
+          <div class="part-inspector">
+            <div class="board-chooser" data-board-chooser hidden>
+              <label for="rover-chassis-select">Part</label>
+              <select id="rover-chassis-select" data-board-select></select>
             </div>
-            <div class="board-detail" id="rover-chassis-part-2" aria-labelledby="tab-rover-chassis-part-2">
-              <h3>Cover Model</h3>
-              <p>The upper shell covers the chassis. The CAD explorer lifts it to show the space inside.</p>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/HomeGuard/blob/0372fd75e/3D%20Models/Cover%20Model.stl">Original design file</a>
+            <p class="board-message" data-board-message role="status" hidden></p>
+            <div class="board-panels">
+              <div class="board-detail" id="rover-chassis-part-1" aria-labelledby="tab-rover-chassis-part-1">
+                <h3>Base Model</h3>
+                <p>The lower chassis provides mounting space for the drive electronics and supports the rover’s sensors and mechanical parts.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/HomeGuard/blob/0372fd75e/3D%20Models/Base%20Model.stl">Original design file</a>
+              </div>
+              <div class="board-detail" id="rover-chassis-part-2" aria-labelledby="tab-rover-chassis-part-2">
+                <h3>Cover Model</h3>
+                <p>The upper shell covers the chassis. Open the lid to inspect the space inside.</p>
+                <a class="text-link" href="https://github.com/Zer0-Dayy/HomeGuard/blob/0372fd75e/3D%20Models/Cover%20Model.stl">Original design file</a>
+              </div>
             </div>
           </div>
         </figure>

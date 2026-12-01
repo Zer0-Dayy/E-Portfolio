@@ -17,7 +17,7 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 
 The header and footer markup are repeated so each page works independently. Keep their links consistent. Use globally unique IDs across the HTML pages because the offline export combines their contents. In a `data-tabs` group each button's `aria-controls` identifies its panel. Keep the descriptions and images in the HTML so they are available with JavaScript disabled.
 
-HomeGuard field media and the hydroponics demo screenshot come from the shared project media in [Yassine El Gares’s portfolio](https://github.com/Yassine511/Yassine511.github.io/tree/70c9e7dc515506c49e56582248eb4012ee0d27e8). The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
+HomeGuard field media and the hydroponics simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
 
 ## Update the models
 
@@ -31,7 +31,7 @@ For the mechanical viewers, place checkouts of the three [pinned project revisio
 blender -b -t 2 --python-exit-code 1 --python tools/render-models.py -- /path/to/source-checkouts
 ```
 
-Use the exported positions in `assets/models/markers.json` to update the 2D markers in the matching pages. Each mechanical marker's `data-model-part` matches a named node in the GLB. The viewer shows the annotated image and descriptions if 3D is unavailable.
+Use the exported positions in `assets/models/markers.json` to update the 2D markers in the matching pages. Each mechanical marker's `data-model-part` matches a named node in the GLB. The enclosures open in an assembled view. Orbit, zoom, open the lid, or select a part to show its location and description. On devices without WebGL, the same picker works with the annotated image.
 
 After changing the renderer source, bundle it with pinned Three.js and esbuild versions.
 
