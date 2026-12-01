@@ -1,0 +1,114 @@
+{
+  "controller-case": {
+    "Lower PCB Cover": [
+      43.0,
+      63.94
+    ],
+    "Upper PCB Cover": [
+      57.0,
+      33.05
+    ]
+  },
+  "sensor-housing": {
+    "DS18B20 Holder": [
+      42.54,
+      73.51
+    ],
+    "HC-SR04 Bracket": [
+      46.99,
+      69.01
+    ],
+    "Lower Dry PCB Plate": [
+      34.59,
+      50.89
+    ],
+    "Lower TDS Plate": [
+      36.96,
+      70.6
+    ],
+    "Lower Vented PCB Plate": [
+      42.59,
+      75.15
+    ],
+    "Lower pH BNC Plate": [
+      30.88,
+      66.03
+    ],
+    "Sensor Case Body": [
+      44.21,
+      60.23
+    ],
+    "Sensor Case Lid": [
+      57.91,
+      35.23
+    ],
+    "TDS Probe Clip": [
+      35.63,
+      66.15
+    ],
+    "Upper Dry PCB Plate": [
+      33.95,
+      45.85
+    ],
+    "Upper TDS Plate": [
+      36.51,
+      67.23
+    ],
+    "Upper Vented PCB Plate": [
+      42.14,
+      72.23
+    ],
+    "Upper pH BNC Plate": [
+      30.88,
+      62.23
+    ],
+    "pH Calibration Plug": [
+      45.87,
+      32.24
+    ],
+    "pH Probe Holder": [
+      27.0,
+      58.96
+    ]
+  },
+  "locker-parts": {
+    "Basic Shell": [
+      35.15,
+      55.91
+    ],
+    "Door": [
+      45.43,
+      69.64
+    ],
+    "Side Cover": [
+      37.09,
+      51.47
+    ],
+    "Load Cell Tray": [
+      49.6,
+      61.56
+    ],
+    "Tablet Cover": [
+      56.94,
+      70.58
+    ],
+    "Controller Unit Case": [
+      52.8,
+      33.21
+    ],
+    "Controller Unit Cover": [
+      66.35,
+      44.92
+    ]
+  },
+  "rover-chassis": {
+    "Base Model": [
+      50.0,
+      47.47
+    ],
+    "Cover Model": [
+      50.0,
+      36.48
+    ]
+  }
+}

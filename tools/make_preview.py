@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine the three release pages into one portable HTML file."""
+"""Build a self-contained offline copy of the portfolio."""
 
 import argparse
 import base64
@@ -9,33 +9,45 @@ from pathlib import Path
 import re
 
 
-SITE = Path(__file__).resolve().parents[1] / "dist"
-PAGE_IDS = {"index": "about", "projects": "projects", "cv": "cv"}
-SCRIPT_TAG = re.compile(r'^  <script src="([^"]+)" defer></script>\n', re.MULTILINE)
+SITE = Path(__file__).resolve().parents[1]
+PAGES = {
+    "index.html": "about",
+    "projects.html": "projects",
+    "cv.html": "cv",
+    **{path.relative_to(SITE).as_posix(): path.stem for path in sorted((SITE / "projects").glob("*.html"))},
+}
+SCRIPT_TAG = re.compile(r'^  <script src="[^"]+" defer></script>\n', re.MULTILINE)
+ASSET = re.compile(r'(src|href|data-model-url|data-board-payload|data-viewer-script)="(assets/[^"]+)"')
+PAGE_LINK = re.compile(r'href="([^"#]+\.html)(#[^"]+)?"')
+MAIN = re.compile(r"<main\b[\s\S]*?</main>")
 
 ROUTER = """
 (() => {
-  const pages = [...document.querySelectorAll("main[data-preview-page]")];
+  const pages = [...document.querySelectorAll("main[data-offline-page]")];
   const navLinks = document.querySelectorAll(".site-nav a");
   const skipLink = document.querySelector(".skip-link");
   let activePage;
 
   function showRoute(moveFocus) {
-    const fragment = location.hash.slice(1);
-    const target = fragment ? document.getElementById(fragment) : null;
-    const page = target?.closest("main[data-preview-page]") || pages[0];
+    const target = document.getElementById(location.hash.slice(1));
+    const page = target?.closest("main[data-offline-page]") || pages[0];
+    const navPage = page.classList.contains("case-page") ? "projects" : page.id;
     const changedPage = page !== activePage;
 
     for (const entry of pages) entry.hidden = entry !== page;
     for (const link of navLinks) {
-      if (link.hash === "#" + page.id) link.setAttribute("aria-current", "page");
+      if (link.hash === "#" + navPage) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     skipLink.hash = page.id;
-    document.title = page.dataset.previewPage;
+    document.title = page.dataset.offlinePage;
     activePage = page;
 
-    if (moveFocus && target) target.focus({ preventScroll: true });
+    if (moveFocus && (target || changedPage)) {
+      const focus = target || page;
+      if (!focus.hasAttribute("tabindex")) focus.tabIndex = -1;
+      focus.focus({ preventScroll: true });
+    }
     if (target && target !== page) target.scrollIntoView();
     else if (changedPage || moveFocus) window.scrollTo(0, 0);
   }
@@ -46,62 +58,66 @@ ROUTER = """
 """
 
 
-def read_text(path):
-    return path.read_text(encoding="utf-8")
+def read(path):
+    return (SITE / path).read_text(encoding="utf-8")
 
 
 @cache
 def asset_data_url(reference):
     asset = SITE / reference
-    media_type = "font/woff" if asset.suffix == ".woff" else guess_type(asset.name)[0]
+    media_type = "application/octet-stream" if reference.endswith(".glb.gz") else guess_type(asset.name)[0]
     if media_type is None:
         raise ValueError(f"Unrecognized media type for {reference}")
     payload = base64.b64encode(asset.read_bytes()).decode("ascii")
     return f"data:{media_type};base64,{payload}"
 
 
-def main_fragment(markup, filename):
-    match = re.search(r"<main\b[\s\S]*?</main>", markup)
+def main_fragment(path, markup):
+    match = MAIN.search(markup)
     title = re.search(r"<title>([^<]+)</title>", markup)
     if match is None or title is None:
-        raise ValueError(f"{filename}.html must contain a main element and a title")
-    return match.group().replace("<main ", f'<main data-preview-page="{title[1]}" ', 1)
+        raise ValueError(f"{path} must contain a main element and title")
+    fragment = match.group().replace("<main ", f'<main data-offline-page="{title[1]}" ', 1)
+    if "/" not in path:
+        return fragment
+    # Case pages share root assets and link to sibling case studies.
+    fragment = re.sub(r'="\.\./', '="', fragment)
+    return re.sub(r'href="([a-z][a-z0-9-]*\.html)(#[^"]*)?"',
+                  lambda m: f'href="{m[1] if m[1] in PAGES else "projects/" + m[1]}{m[2] or ""}"',
+                  fragment)
 
 
 def create_preview():
-    pages = {stem: read_text(SITE / f"{stem}.html") for stem in PAGE_IDS}
-    combined = "\n\n".join(main_fragment(html, stem) for stem, html in pages.items())
-    markup = re.sub(r"<main\b[\s\S]*?</main>", lambda _: combined, pages["index"], count=1)
-    paths = dict.fromkeys(path for html in pages.values() for path in SCRIPT_TAG.findall(html))
-    script_blocks = [read_text(SITE / path) for path in paths] + [ROUTER]
-    if any(re.search(r"</script", block, re.IGNORECASE) for block in script_blocks):
-        raise ValueError("A script contains an HTML end tag and cannot be inlined")
+    pages = {path: read(path) for path in PAGES}
+    combined = "\n\n".join(main_fragment(path, html) for path, html in pages.items())
+    markup = MAIN.sub(lambda _: combined, pages["index.html"], count=1)
     markup = SCRIPT_TAG.sub("", markup)
-    markup = re.sub(
-        r'href="(index|projects|cv)\.html(#[^"]*)?"',
-        lambda match: f'href="{match[2] or "#" + PAGE_IDS[match[1]]}"',
+    markup = re.sub(r'^\s*<a [^>]*data-offline-download>[^<]+</a>\n', "\n", markup, flags=re.MULTILINE)
+    markup = PAGE_LINK.sub(
+        lambda match: f'href="{match[2] or "#" + PAGES[match[1]]}"' if match[1] in PAGES else match[0],
         markup,
     )
-    markup = re.sub(
-        r'(src|href)="(assets/[^"]+)"',
-        lambda match: f'{match[1]}="{asset_data_url(match[2])}"',
-        markup,
-    )
-    stylesheet = read_text(SITE / "styles.css")
-    stylesheet = re.sub(
-        r'url\("(assets/[^"]+)"\)',
-        lambda match: f'url("{asset_data_url(match[1])}")',
-        stylesheet,
-    )
-    markup = markup.replace('  <link rel="stylesheet" href="styles.css">', f"  <style>\n{stylesheet}  </style>")
-    notices = "\n\n".join(read_text(path) for path in sorted((SITE / "assets/fonts").glob("*.txt")))
-    markup = markup.replace("</head>", f"<!-- Bundled fonts are Latin subsets converted to WOFF.\n{notices}\n-->\n</head>")
-    scripts = "".join(f"<script>\n{block}\n</script>\n" for block in script_blocks)
-    return markup.replace("</body>", scripts + "</body>")
+    # All five viewers use the same renderer. Store its payload once.
+    markup = markup.replace('data-viewer-script="assets/pcb-renderer.js"', 'data-viewer-script="#offline-renderer"')
+    markup = ASSET.sub(lambda match: f'{match[1]}="{asset_data_url(match[2])}"', markup)
+    stylesheet = re.sub(r'url\("(assets/[^"]+)"\)',
+                        lambda match: f'url("{asset_data_url(match[1])}")', read("styles.css"))
+    markup = markup.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{stylesheet}</style>")
+    notices = sorted((SITE / "assets/fonts").glob("*.txt"))
+    notices += [SITE / "assets/Three-LICENSE.txt", SITE / "assets/KiCad-Model-LICENSE.md"]
+    notices += sorted((SITE / "assets/models").glob("*-LICENSE"))
+    license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in notices).replace("-->", "--&gt;")
+    markup = markup.replace("</head>", f"<!-- Bundled assets license notices\n{license_text}\n-->\n</head>")
+    blocks = [read(path) for path in ("interactions.js", "pcb-explorer.js")] + [ROUTER]
+    if any(re.search(r"</script", block, re.IGNORECASE) for block in blocks):
+        raise ValueError("A script contains an HTML end tag and cannot be inlined")
+    scripts = "".join(f"<script>\n{block}\n</script>\n" for block in blocks)
+    renderer = f'<template id="offline-renderer">{asset_data_url("assets/pcb-renderer.js")}</template>\n'
+    return markup.replace("</body>", renderer + scripts + "</body>")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="Path to write the standalone HTML file")
+    parser.add_argument("output", type=Path, help="Path to write the offline edition")
     args = parser.parse_args()
     args.output.write_text(create_preview(), encoding="utf-8")

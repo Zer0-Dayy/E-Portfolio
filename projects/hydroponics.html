@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ESP32-S3 controller that reads seven sensors and controls a grow lamp locally.">
+  <title>Hydroponics Monitoring | Mohamed Aziz Missaoui</title>
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../interactions.js" defer></script>
+  <script src="../pcb-explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#hydroponics">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="../index.html" class="wordmark"><span class="mark" aria-hidden="true">M</span><span>Mohamed Aziz Missaoui</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">About</a><a href="../projects.html" aria-current="page">Projects</a><a href="../cv.html">CV</a></nav>
+      <a class="header-contact" href="mailto:missaouiaziz05@gmail.com">Email me</a>
+    </div>
+  </header>
+  <main id="hydroponics" tabindex="-1" class="case-page theme-hydro">
+    <div class="wrap case-breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Hydroponics Monitoring</span></div>
+    <header class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div class="case-intro">
+          <p class="eyebrow">Electronics &amp; embedded systems</p>
+          <h1>Hydroponics Monitoring</h1>
+          <p class="hero-lead">An ESP32-S3 controller that reads seven sensors and controls a grow lamp locally.</p>
+          <p class="case-meta"><span>Project lead · PCB design</span><span>Sep 2026 – Present</span></p>
+          <a class="button button-primary" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System">View repository</a>
+        </div>
+        <figure class="project-figure"><img src="../assets/hydro-fit.webp" width="1500" height="923" alt="Rev 2.0 PCB aligned to the lower enclosure’s mounting posts, with USB-C positions labeled" fetchpriority="high"><figcaption>CAD fit drawing of the Rev 2.0 board in its lower shell.</figcaption></figure>
+      </div>
+    </header>
+    <div class="wrap case-body">
+
+      <section class="editorial-split">
+        <h2>One controller for seven sensors</h2>
+        <div class="prose"><p>I led the PCB design and review our C firmware. I designed the interfaces for water and air measurements, including the analog conditioning for pH, dissolved solids, and light, and the power stage for the 3S backup battery.</p>
+        <p>FreeRTOS schedules acquisition. A local safety task owns the grow-lamp relay, and the Windows and Linux desktop app uses BLE for live readings, calibration, and SQLite history.</p></div>
+      </section>
+      <section class="model-gallery" id="hardware-explorer" data-tabs>
+        <h2>Explore the hardware</h2>
+        <div class="gallery-tabs" data-tab-list role="tablist" aria-label="Hydroponics hardware" hidden>
+          <button type="button" role="tab" id="gallery-tab-pcb" aria-controls="gallery-pcb">PCB</button>
+          <button type="button" role="tab" id="gallery-tab-controller" aria-controls="gallery-controller">Controller enclosure</button>
+          <button type="button" role="tab" id="gallery-tab-sensor" aria-controls="gallery-sensor">Sensor housing</button>
+        </div>
+        <section id="gallery-pcb" aria-labelledby="gallery-tab-pcb">
+          <figure class="case-figure board-explorer" id="pcb-explorer" aria-labelledby="pcb-viewer-caption" tabindex="-1" data-tabs data-board-explorer data-board-payload="../assets/pcb-model.js" data-viewer-script="../assets/pcb-renderer.js" data-model-label="Rev 2.0 PCB">
+          <figcaption id="pcb-viewer-caption">PCB explorer · Rev 2.0</figcaption>
+          <div class="board-toolbar" data-board-toolbar hidden>
+            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
+            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
+            <span class="board-instructions" data-board-instructions>Select a marker or choose a component below</span>
+          </div>
+          <div class="board-image" data-board-image>
+            <img src="../assets/hydroponics-pcb.webp" width="1600" height="960" alt="Top view of the Rev 2.0 hydroponics controller PCB" fetchpriority="high">
+            <div class="board-canvas" data-board-canvas hidden></div>
+            <div class="board-markers" data-tab-list role="tablist" aria-label="Board components" hidden>
+              <button class="board-marker" style="--x: 7.99%; --y: 51.06%"
+                data-pcb-at="72.39 100.40" data-pcb-nodes="U1" type="button" role="tab" id="tab-board-cpu"
+                aria-label="1. ESP32-S3 module" aria-controls="board-cpu"><span aria-hidden="true">1</span></button>
+              <button class="board-marker" style="--x: 42.50%; --y: 13.24%"
+                data-pcb-at="134.50 59.55" data-pcb-nodes="J14" type="button" role="tab" id="tab-board-ph"
+                aria-label="2. pH sensor input" aria-controls="board-ph"><span aria-hidden="true">2</span></button>
+              <button class="board-marker" style="--x: 29.47%; --y: 13.24%"
+                data-pcb-at="111.04 59.55" data-pcb-nodes="J5" type="button" role="tab" id="tab-board-tds"
+                aria-label="3. TDS sensor input" aria-controls="board-tds"><span aria-hidden="true">3</span></button>
+              <button class="board-marker" style="--x: 56.39%; --y: 13.24%"
+                data-pcb-at="159.500 59.550" data-pcb-nodes="J7" type="button" role="tab" id="tab-board-ultrasonic"
+                aria-label="4. Ultrasonic sensor input" aria-controls="board-ultrasonic"><span aria-hidden="true">4</span></button>
+              <button class="board-marker" style="--x: 45.39%; --y: 86.76%"
+                data-pcb-at="139.710 138.950" data-pcb-nodes="J4" type="button" role="tab" id="tab-board-temperature"
+                aria-label="5. Water temperature input" aria-controls="board-temperature"><span aria-hidden="true">5</span></button>
+              <button class="board-marker" style="--x: 25.47%; --y: 86.76%"
+                data-pcb-at="103.850 138.950" data-pcb-nodes="J2" type="button" role="tab" id="tab-board-environment"
+                aria-label="6. BME280 input" aria-controls="board-environment"><span aria-hidden="true">6</span></button>
+              <button class="board-marker" style="--x: 58.31%; --y: 86.76%"
+                data-pcb-at="162.96 138.95" data-pcb-nodes="J8" type="button" role="tab" id="tab-board-light"
+                aria-label="7. Ambient light input" aria-controls="board-light"><span aria-hidden="true">7</span></button>
+              <button class="board-marker" style="--x: 77.08%; --y: 86.99%"
+                data-pcb-at="196.75 139.20" data-pcb-nodes="J11" type="button" role="tab" id="tab-board-air"
+                aria-label="8. Air quality input" aria-controls="board-air"><span aria-hidden="true">8</span></button>
+              <button class="board-marker" style="--x: 18.36%; --y: 13.24%"
+                data-pcb-at="91.04 59.55" data-pcb-nodes="J13" type="button" role="tab" id="tab-board-relay"
+                aria-label="9. Relay output" aria-controls="board-relay"><span aria-hidden="true">9</span></button>
+              <button class="board-marker" style="--x: 70.88%; --y: 13.01%"
+                data-pcb-at="185.58 59.30" data-pcb-nodes="J6" type="button" role="tab" id="tab-board-battery"
+                aria-label="10. Battery input" aria-controls="board-battery"><span aria-hidden="true">10</span></button>
+              <button class="board-marker" style="--x: 85.42%; --y: 31.71%"
+                data-pcb-at="211.75 79.50" data-pcb-nodes="" type="button" role="tab" id="tab-board-charger"
+                aria-label="11. USB-C charger footprint" aria-controls="board-charger"><span aria-hidden="true">11</span></button>
+              <button class="board-marker" style="--x: 65.94%; --y: 43.10%"
+                data-pcb-at="176.70 91.80" data-pcb-nodes="" type="button" role="tab" id="tab-board-backup"
+                aria-label="12. 5V backup regulator footprint" aria-controls="board-backup"><span aria-hidden="true">12</span></button>
+              <button class="board-marker" style="--x: 44.06%; --y: 65.82%"
+                data-pcb-at="137.30 116.34" data-pcb-nodes="" type="button" role="tab" id="tab-board-logic-power"
+                aria-label="13. 3.3V regulator footprint" aria-controls="board-logic-power"><span aria-hidden="true">13</span></button>
+              <button class="board-marker" style="--x: 59.00%; --y: 63.38%"
+                data-pcb-at="164.20 113.70" data-pcb-nodes="Q1 Q2 D1 D2" type="button" role="tab" id="tab-board-switching"
+                aria-label="14. Power switchover" aria-controls="board-switching"><span aria-hidden="true">14</span></button>
+              <button class="board-marker" style="--x: 66.37%; --y: 29.36%"
+                data-pcb-at="177.460 76.960" data-pcb-nodes="F1" type="button" role="tab" id="tab-board-fuse"
+                aria-label="15. Battery charging fuse" aria-controls="board-fuse"><span aria-hidden="true">15</span></button>
+              <button class="board-marker" style="--x: 13.89%; --y: 90.47%"
+                data-pcb-at="83.000 142.960" data-pcb-nodes="J1" type="button" role="tab" id="tab-board-usb"
+                aria-label="16. USB-C data port" aria-controls="board-usb"><span aria-hidden="true">16</span></button>
+              <button class="board-marker" style="--x: 6.53%; --y: 34.58%"
+                data-pcb-at="69.75 82.60" data-pcb-nodes="SW2" type="button" role="tab" id="tab-board-buttons"
+                aria-label="17. Reset and boot buttons" aria-controls="board-buttons"><span aria-hidden="true">17</span></button>
+              <button class="board-marker" style="--x: 35.44%; --y: 90.47%"
+                data-pcb-at="121.800 142.960" data-pcb-nodes="J3" type="button" role="tab" id="tab-board-power-usb"
+                aria-label="18. USB-C 5V input" aria-controls="board-power-usb"><span aria-hidden="true">18</span></button>
+              <button class="board-marker" style="--x: 14.59%; --y: 72.45%"
+                data-pcb-at="84.265 123.500" data-pcb-nodes="J15" type="button" role="tab" id="tab-board-usb-backup"
+                aria-label="19. Backup USB data socket" aria-controls="board-usb-backup"><span aria-hidden="true">19</span></button>
+              <button class="board-marker" style="--x: 89.17%; --y: 66.36%"
+                data-pcb-at="218.500 116.920" data-pcb-nodes="J16" type="button" role="tab" id="tab-board-power-backup"
+                aria-label="20. Backup 5V socket" aria-controls="board-power-backup"><span aria-hidden="true">20</span></button>
+              <button class="board-marker" style="--x: 12.06%; --y: 36.62%"
+                data-pcb-at="79.71 84.80" data-pcb-nodes="J17" type="button" role="tab" id="tab-board-uart"
+                aria-label="21. UART recovery header" aria-controls="board-uart"><span aria-hidden="true">21</span></button>
+              <button class="board-marker" style="--x: 21.44%; --y: 70.96%"
+                data-pcb-at="96.600 121.882" data-pcb-nodes="J18" type="button" role="tab" id="tab-board-esp-isolation"
+                aria-label="22. ESP32-S3 power shunt" aria-controls="board-esp-isolation"><span aria-hidden="true">22</span></button>
+              <button class="board-marker" style="--x: 77.06%; --y: 52.08%"
+                data-pcb-at="196.70 101.50" data-pcb-nodes="D4" type="button" role="tab" id="tab-board-indicators"
+                aria-label="23. Diagnostic LEDs" aria-controls="board-indicators"><span aria-hidden="true">23</span></button>
+            </div>
+          </div>
+          <div class="board-component-details">
+            <div class="board-chooser" data-board-chooser hidden>
+              <label for="board-component">Component</label>
+              <select id="board-component" data-board-select></select>
+            </div>
+            <p class="board-message" data-board-message role="status" hidden></p>
+            <div class="board-panels" aria-live="polite">
+              <div class="board-detail" id="board-cpu" aria-labelledby="tab-board-cpu">
+                <h3>U1 · ESP32-S3 module</h3>
+                <p>The ESP32-S3 samples the sensors, runs the local control tasks, and sends telemetry to the desktop app over BLE.</p>
+              </div>
+              <div class="board-detail" id="board-ph" aria-labelledby="tab-board-ph">
+                <h3>J14 · pH sensor input</h3>
+                <p>The pH-4502C interface connects here. Its analog output is scaled and filtered before the ESP32-S3 samples it.</p>
+              </div>
+              <div class="board-detail" id="board-tds" aria-labelledby="tab-board-tds">
+                <h3>J5 · TDS sensor input</h3>
+                <p>The SEN0244 input reads total dissolved solids (TDS) in the nutrient solution.</p>
+              </div>
+              <div class="board-detail" id="board-ultrasonic" aria-labelledby="tab-board-ultrasonic">
+                <h3>J7 · Ultrasonic sensor input</h3>
+                <p>The HC-SR04 measures distance to the water surface. The firmware uses that distance to track the reservoir level.</p>
+              </div>
+              <div class="board-detail" id="board-temperature" aria-labelledby="tab-board-temperature">
+                <h3>J4 · Water temperature input</h3>
+                <p>A DS18B20 probe connects here to report the nutrient solution temperature over a 1-Wire interface.</p>
+              </div>
+              <div class="board-detail" id="board-environment" aria-labelledby="tab-board-environment">
+                <h3>J2 · BME280 input</h3>
+                <p>The BME280 measures air temperature, humidity, and pressure. It communicates with the controller over I²C.</p>
+              </div>
+              <div class="board-detail" id="board-light" aria-labelledby="tab-board-light">
+                <h3>J8 · Ambient light input</h3>
+                <p>The DFR0026 sensor sends an analog signal that varies with ambient light.</p>
+              </div>
+              <div class="board-detail" id="board-air" aria-labelledby="tab-board-air">
+                <h3>J11 · Air quality input</h3>
+                <p>The SGP30 connects over I²C and reports air quality readings, including total volatile organic compounds and estimated CO₂ equivalent.</p>
+              </div>
+              <div class="board-detail" id="board-relay" aria-labelledby="tab-board-relay">
+                <h3>J13 · Relay output</h3>
+                <p>This terminal connects the controller to the external relay module.</p>
+              </div>
+              <div class="board-detail" id="board-battery" aria-labelledby="tab-board-battery">
+                <h3>J6 · Battery input</h3>
+                <p>The protected 3S battery connects to the controller’s backup power stage at this terminal.</p>
+              </div>
+              <div class="board-detail" id="board-charger" aria-labelledby="tab-board-charger">
+                <h3>J10 · USB-C charger footprint</h3>
+                <p>The outline reserves space for the MRB045 module that charges the 3S battery.</p>
+              </div>
+              <div class="board-detail" id="board-backup" aria-labelledby="tab-board-backup">
+                <h3>J9 · 5V backup regulator footprint</h3>
+                <p>The MP1584 module at this footprint steps the battery supply down to 5V for backup operation.</p>
+              </div>
+              <div class="board-detail" id="board-logic-power" aria-labelledby="tab-board-logic-power">
+                <h3>J12 · 3.3V regulator footprint</h3>
+                <p>A second MP1584 module produces the 3.3V logic rail from the selected 5V supply.</p>
+              </div>
+              <div class="board-detail" id="board-switching" aria-labelledby="tab-board-switching">
+                <h3>Q1, Q2 · D1, D2 · Power switchover</h3>
+                <p>The MOSFET stage controls the battery path. The two 1N5822 Schottky diodes isolate the 5V power paths.</p>
+              </div>
+              <div class="board-detail" id="board-fuse" aria-labelledby="tab-board-fuse">
+                <h3>F1 · Battery charging fuse</h3>
+                <p>This fuse sits in the battery charging section near the charger module.</p>
+              </div>
+              <div class="board-detail" id="board-usb" aria-labelledby="tab-board-usb">
+                <h3>J1 · USB-C data port</h3>
+                <p>This bottom-edge USB-C port carries native USB 2.0 data to the ESP32-S3 in either plug orientation.</p>
+              </div>
+              <div class="board-detail" id="board-buttons" aria-labelledby="tab-board-buttons">
+                <h3>SW1, SW2 · Reset and boot buttons</h3>
+                <p>SW1 resets the ESP32-S3. SW2 sets its boot mode for firmware loading.</p>
+              </div>
+              <div class="board-detail" id="board-power-usb" aria-labelledby="tab-board-power-usb">
+                <h3>J3 · USB-C 5V input</h3>
+                <p>This USB-C port supplies the external 5V rail. The external rail powers the relay interface and three of the seven sensor inputs.</p>
+              </div>
+              <div class="board-detail" id="board-usb-backup" aria-labelledby="tab-board-usb-backup">
+                <h3>J15 · Backup USB data socket</h3>
+                <p>This socket accepts a USB breakout for native ESP32-S3 data. The primary J1 data path can be isolated using its two 0Ω links.</p>
+              </div>
+              <div class="board-detail" id="board-power-backup" aria-labelledby="tab-board-power-backup">
+                <h3>J16 · Backup 5V socket</h3>
+                <p>This socket accepts a 5V power breakout. The primary J3 input can be isolated using its 0Ω link.</p>
+              </div>
+              <div class="board-detail" id="board-uart" aria-labelledby="tab-board-uart">
+                <h3>J17 · UART recovery header</h3>
+                <p>This header exposes the ESP32-S3’s 3.3V UART for ROM-loader programming and diagnostics.</p>
+              </div>
+              <div class="board-detail" id="board-esp-isolation" aria-labelledby="tab-board-esp-isolation">
+                <h3>J18 · ESP32-S3 power shunt</h3>
+                <p>The shunt connects the ESP32-S3 to the board’s 3.3V rail for normal operation. Opening it isolates the ESP32-S3 supply for bench programming.</p>
+              </div>
+              <div class="board-detail" id="board-indicators" aria-labelledby="tab-board-indicators">
+                <h3>D3–D7 · Diagnostic LEDs</h3>
+                <p>D3 indicates external 5V, D4 indicates battery 5V, D5 indicates the selected input supply, D6 indicates the ESP32-S3’s 3.3V rail, and D7 shows firmware activity.</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        </section>
+        <section id="gallery-controller" aria-labelledby="gallery-tab-controller">
+        <figure class="case-figure board-explorer mechanical-explorer" aria-labelledby="controller-case-caption" data-tabs data-board-explorer data-model-url="../assets/models/controller-case.glb.gz" data-viewer-script="../assets/pcb-renderer.js" data-model-label="Rev 2.0 controller enclosure">
+          <figcaption id="controller-case-caption">Rev 2.0 controller enclosure</figcaption>
+          <div class="board-toolbar" data-board-toolbar hidden>
+            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
+            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
+            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
+          </div>
+          <div class="board-image" data-board-image>
+            <img src="../assets/models/controller-case.webp" width="1100" height="660" alt="CAD view of rev 2.0 controller enclosure" loading="lazy">
+            <div class="board-canvas" data-board-canvas hidden></div>
+            <div class="board-markers" data-tab-list role="tablist" aria-label="Rev 2.0 controller enclosure parts" hidden>
+              <button class="board-marker" type="button" role="tab" id="tab-controller-case-part-1" aria-label="Lower PCB Cover" aria-controls="controller-case-part-1" data-model-part="Lower PCB Cover" style="--x:43.0%;--y:63.94%"><span aria-hidden="true">1</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-controller-case-part-2" aria-label="Upper PCB Cover" aria-controls="controller-case-part-2" data-model-part="Upper PCB Cover" style="--x:57.0%;--y:33.05%"><span aria-hidden="true">2</span></button>
+            </div>
+          </div>
+          <div class="board-chooser" data-board-chooser hidden>
+            <label for="controller-case-select">Part</label>
+            <select id="controller-case-select" data-board-select></select>
+          </div>
+          <p class="board-message" data-board-message role="status" hidden></p>
+          <div class="board-panels">
+            <div class="board-detail" id="controller-case-part-1" aria-labelledby="tab-controller-case-part-1">
+              <h3>Lower PCB Cover</h3>
+              <p>Mounting feet secure the shell and four posts support the controller PCB. The fit drawing shows where the connector edges land.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/PCB%20Cover/Lower%20PCB%20Cover.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="controller-case-part-2" aria-labelledby="tab-controller-case-part-2">
+              <h3>Upper PCB Cover</h3>
+              <p>The lid provides access to BOOT, RST, J1 USB-C data, and J3 USB-C power. The CAD view places the lid beside the base.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/PCB%20Cover/Upper%20PCB%20Cover.stl">Original design file</a>
+            </div>
+          </div>
+        </figure>
+          <p class="model-caption">The lower shell supports the PCB and the upper shell provides access to both USB-C ports and the service controls. <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/4c295cef4/3D%20Models/PCB%20Cover">Controller enclosure guide</a></p>
+        </section>
+        <section id="gallery-sensor" aria-labelledby="gallery-tab-sensor">
+        <figure class="case-figure board-explorer mechanical-explorer" aria-labelledby="sensor-housing-caption" data-tabs data-board-explorer data-model-url="../assets/models/sensor-housing.glb.gz" data-viewer-script="../assets/pcb-renderer.js" data-model-label="Hydroponics sensor housing">
+          <figcaption id="sensor-housing-caption">Hydroponics sensor housing</figcaption>
+          <div class="board-toolbar" data-board-toolbar hidden>
+            <button class="board-mode" type="button" data-board-mode aria-pressed="false">3D view</button>
+            <button class="board-reset" type="button" data-board-reset hidden>Reset angle</button>
+            <span class="board-instructions" data-board-instructions>Select a marker or use the picker below.</span>
+          </div>
+          <div class="board-image" data-board-image>
+            <img src="../assets/models/sensor-housing.webp" width="1100" height="660" alt="CAD view of hydroponics sensor housing" loading="lazy">
+            <div class="board-canvas" data-board-canvas hidden></div>
+            <div class="board-markers" data-tab-list role="tablist" aria-label="Hydroponics sensor housing parts" hidden>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-1" aria-label="Sensor Case Body" aria-controls="sensor-housing-part-1" data-model-part="Sensor Case Body" style="--x:44.21%;--y:60.23%"><span aria-hidden="true">1</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-2" aria-label="Sensor Case Lid" aria-controls="sensor-housing-part-2" data-model-part="Sensor Case Lid" style="--x:57.91%;--y:35.23%"><span aria-hidden="true">2</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-3" aria-label="Lower Dry PCB Plate" aria-controls="sensor-housing-part-3" data-model-part="Lower Dry PCB Plate" style="--x:34.59%;--y:50.89%"><span aria-hidden="true">3</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-4" aria-label="Upper Dry PCB Plate" aria-controls="sensor-housing-part-4" data-model-part="Upper Dry PCB Plate" style="--x:33.95%;--y:45.85%"><span aria-hidden="true">4</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-5" aria-label="Lower Vented PCB Plate" aria-controls="sensor-housing-part-5" data-model-part="Lower Vented PCB Plate" style="--x:42.59%;--y:75.15%"><span aria-hidden="true">5</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-6" aria-label="Upper Vented PCB Plate" aria-controls="sensor-housing-part-6" data-model-part="Upper Vented PCB Plate" style="--x:42.14%;--y:72.23%"><span aria-hidden="true">6</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-7" aria-label="Lower pH BNC Plate" aria-controls="sensor-housing-part-7" data-model-part="Lower pH BNC Plate" style="--x:30.88%;--y:66.03%"><span aria-hidden="true">7</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-8" aria-label="Upper pH BNC Plate" aria-controls="sensor-housing-part-8" data-model-part="Upper pH BNC Plate" style="--x:30.88%;--y:62.23%"><span aria-hidden="true">8</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-9" aria-label="Lower TDS Plate" aria-controls="sensor-housing-part-9" data-model-part="Lower TDS Plate" style="--x:36.96%;--y:70.6%"><span aria-hidden="true">9</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-10" aria-label="Upper TDS Plate" aria-controls="sensor-housing-part-10" data-model-part="Upper TDS Plate" style="--x:36.51%;--y:67.23%"><span aria-hidden="true">10</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-11" aria-label="pH Probe Holder" aria-controls="sensor-housing-part-11" data-model-part="pH Probe Holder" style="--x:27.0%;--y:58.96%"><span aria-hidden="true">11</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-12" aria-label="TDS Probe Clip" aria-controls="sensor-housing-part-12" data-model-part="TDS Probe Clip" style="--x:35.63%;--y:66.15%"><span aria-hidden="true">12</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-13" aria-label="DS18B20 Holder" aria-controls="sensor-housing-part-13" data-model-part="DS18B20 Holder" style="--x:42.54%;--y:73.51%"><span aria-hidden="true">13</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-14" aria-label="HC-SR04 Bracket" aria-controls="sensor-housing-part-14" data-model-part="HC-SR04 Bracket" style="--x:46.99%;--y:69.01%"><span aria-hidden="true">14</span></button>
+              <button class="board-marker" type="button" role="tab" id="tab-sensor-housing-part-15" aria-label="pH Calibration Plug" aria-controls="sensor-housing-part-15" data-model-part="pH Calibration Plug" style="--x:45.87%;--y:32.24%"><span aria-hidden="true">15</span></button>
+            </div>
+          </div>
+          <div class="board-chooser" data-board-chooser hidden>
+            <label for="sensor-housing-select">Part</label>
+            <select id="sensor-housing-select" data-board-select></select>
+          </div>
+          <p class="board-message" data-board-message role="status" hidden></p>
+          <div class="board-panels">
+            <div class="board-detail" id="sensor-housing-part-1" aria-labelledby="tab-sensor-housing-part-1">
+              <h3>Sensor Case Body</h3>
+              <p>The body carries the interface boards on standoffs and separates wiring into compartments.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Body.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-2" aria-labelledby="tab-sensor-housing-part-2">
+              <h3>Sensor Case Lid</h3>
+              <p>A removable cover closes the housing. The opening above the pH probe accepts a calibration plug.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Lid.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-3" aria-labelledby="tab-sensor-housing-part-3">
+              <h3>Lower Dry PCB Plate</h3>
+              <p>Seats in the lower half of the opening for the dry electronics.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Dry%20PCB%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-4" aria-labelledby="tab-sensor-housing-part-4">
+              <h3>Upper Dry PCB Plate</h3>
+              <p>Completes the matching two-piece opening for the dry electronics.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Dry%20PCB%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-5" aria-labelledby="tab-sensor-housing-part-5">
+              <h3>Lower Vented PCB Plate</h3>
+              <p>Seats in the lower half of the opening for the vented electronics.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Vented%20PCB%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-6" aria-labelledby="tab-sensor-housing-part-6">
+              <h3>Upper Vented PCB Plate</h3>
+              <p>Completes the matching two-piece opening for the vented electronics.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Vented%20PCB%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-7" aria-labelledby="tab-sensor-housing-part-7">
+              <h3>Lower pH BNC Plate</h3>
+              <p>Seats in the lower half of the opening for the pH probe’s BNC connector.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20pH%20BNC%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-8" aria-labelledby="tab-sensor-housing-part-8">
+              <h3>Upper pH BNC Plate</h3>
+              <p>Completes the matching two-piece opening for the pH probe’s BNC connector.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20pH%20BNC%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-9" aria-labelledby="tab-sensor-housing-part-9">
+              <h3>Lower TDS Plate</h3>
+              <p>Seats in the lower half of the opening for the TDS probe cable.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20TDS%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-10" aria-labelledby="tab-sensor-housing-part-10">
+              <h3>Upper TDS Plate</h3>
+              <p>Completes the matching two-piece opening for the TDS probe cable.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20TDS%20Plate.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-11" aria-labelledby="tab-sensor-housing-part-11">
+              <h3>pH Probe Holder</h3>
+              <p>Carries the pH probe outside the housing.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Probe%20Holder.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-12" aria-labelledby="tab-sensor-housing-part-12">
+              <h3>TDS Probe Clip</h3>
+              <p>Clips the dissolved-solids probe in its external position.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/TDS%20Probe%20Clip.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-13" aria-labelledby="tab-sensor-housing-part-13">
+              <h3>DS18B20 Holder</h3>
+              <p>Supports the water-temperature probe at the reservoir.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/DS18B20%20Holder.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-14" aria-labelledby="tab-sensor-housing-part-14">
+              <h3>HC-SR04 Bracket</h3>
+              <p>Positions the ultrasonic distance sensor toward the water surface.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/HC-SR04%20Bracket.stl">Original design file</a>
+            </div>
+            <div class="board-detail" id="sensor-housing-part-15" aria-labelledby="tab-sensor-housing-part-15">
+              <h3>pH Calibration Plug</h3>
+              <p>Closes the removable access opening in the lid.</p>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Calibration%20Plug.stl">Original design file</a>
+            </div>
+          </div>
+        </figure>
+          <p class="model-caption">The 15 parts include four pairs of cable plates, four sensor mounts, and the pH calibration plug. <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/4c295cef4/3D%20Models/Sensor%20Holder">Sensor housing guide</a></p>
+        </section>
+      </section>
+      <section class="story-section">
+        <section class="flow" data-tabs aria-labelledby="hydro-flow-title">
+        <div class="flow-header">
+          <h3 id="hydro-flow-title">Follow an analog reading</h3>
+          <button class="flow-play" type="button" data-flow-play hidden>
+            <span class="play-icon" aria-hidden="true"></span><span data-play-label>Play steps</span>
+          </button>
+        </div>
+        <div class="flow-tabs" data-tab-list role="tablist" aria-label="Analog reading stages" hidden>
+          <button class="flow-tab" type="button" role="tab" id="tab-hydro-sensor" aria-controls="step-hydro-sensor"><span>Sensor</span></button>
+          <button class="flow-tab" type="button" role="tab" id="tab-hydro-condition" aria-controls="step-hydro-condition"><span>Condition</span></button>
+          <button class="flow-tab" type="button" role="tab" id="tab-hydro-sample" aria-controls="step-hydro-sample"><span>Sample</span></button>
+          <button class="flow-tab" type="button" role="tab" id="tab-hydro-firmware" aria-controls="step-hydro-firmware"><span>Firmware</span></button>
+        </div>
+        <div class="flow-panels">
+          <section class="flow-panel" id="step-hydro-sensor" aria-labelledby="tab-hydro-sensor">
+            <h4>Sensor output</h4>
+            <p>An analog sensor produces a voltage that varies with the physical quantity it measures.</p>
+          </section>
+          <section class="flow-panel" id="step-hydro-condition" aria-labelledby="tab-hydro-condition">
+            <h4>Scale and filter</h4>
+            <p>The interface scales the voltage to the ADC input range and filters unwanted variation before sampling.</p>
+          </section>
+          <section class="flow-panel" id="step-hydro-sample" aria-labelledby="tab-hydro-sample">
+            <h4>Sample on the ESP32-S3</h4>
+            <p>The analog-to-digital converter (ADC) turns the conditioned voltage into a number the firmware can read.</p>
+          </section>
+          <section class="flow-panel" id="step-hydro-firmware" aria-labelledby="tab-hydro-firmware">
+            <h4>Process in firmware</h4>
+            <p>The firmware applies the probe calibration and records the reading with its unit, age, and sensor status. The desktop app receives this snapshot over BLE.</p>
+          </section>
+        </div>
+        <span class="sr-only" data-flow-status aria-live="polite"></span>
+      </section>
+        <figure class="project-figure app-figure">
+          <img src="../assets/hydro-dashboard.webp" width="1200" height="833" alt="Hydroponics Control dashboard showing simulated probe readings and controller status" loading="lazy">
+          <figcaption>Desktop app simulator from the team’s November 2026 demo. <a href="https://yassine511.github.io/projects/hydroponics.html">Screenshot via Yassine El Gares</a>.</figcaption>
+        </figure>
+      </section>
+      <section class="story-section">
+        <h2>Routing, fit, and validation</h2>
+        <div class="copper-grid">
+          <figure class="project-figure"><img src="../assets/copper-front.webp" width="1400" height="766" alt="Copper tracks on the front of the controller PCB" loading="lazy"><figcaption>Front copper · Rev 2.0</figcaption></figure>
+          <figure class="project-figure"><img src="../assets/copper-back.webp" width="1400" height="766" alt="Copper tracks on the back of the controller PCB, viewed through the board from the front" loading="lazy"><figcaption>Back copper · aligned to the front view</figcaption></figure>
+        </div>
+        <section class="revision-notes" id="pcb-revision" tabindex="-1" aria-labelledby="revision-title">
+        <div>
+          <h3 id="revision-title">Rev 2.0 service ports and diagnostics</h3>
+          <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. Connector fit, USB operation, and battery handover still need testing on the assembled board.</p>
+          <div class="revision-links">
+            <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/README.md">Rev 2.0 hardware guide</a>
+            <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Validation/Revision%20Checks.json">Board check results</a>
+            <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/BOM/KiCad%20BOM.csv">PCB component list</a>
+            <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main">Hydroponics repository</a>
+          </div>
+        </div>
+        <figure class="case-figure revision-map">
+          <a href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Documentation/Port%20And%20LED%20Map.pdf" aria-label="Open the full Rev 2.0 port and LED map (PDF on GitHub)">
+            <img src="../assets/rev-2-0-service-map.webp" loading="lazy" width="1548" height="876" alt="Component-side layout showing USB-C data and power ports along the bottom edge, backup sockets, UART header, and five indicator LEDs.">
+          </a>
+          <figcaption>Rev 2.0 · Component-side service map</figcaption>
+        </figure>
+      </section>
+        <div class="editorial-split power-note"><h3>Behavior on backup power</h3><div class="prose"><p>The board is designed to retain the 3.3 V branch for the controller and four sensors. The relay and the three external 5 V sensors depend on the external supply. Firmware 0.11.0 reports external power state and ships with automatic grow-lamp control enabled. Full power-mode transitions are disabled by default.</p><p><a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main/Firmware#power-and-safety-policy">Firmware power policy</a> · <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main/BluetoothControlApp">Desktop app and simulator</a></p></div></div>
+        <figure class="project-figure"><img src="../assets/hydro-sensor-fit.webp" width="1500" height="947" alt="Annotated sensor housing with the sensor mounts, cable plates, and standoffs" loading="lazy"><figcaption>Sensor housing fit drawing from the project repository.</figcaption></figure>
+      </section>
+      <nav class="project-pager" aria-label="More projects">
+        <a class="text-link" href="../projects.html">All projects</a>
+        <a class="text-link" href="droplock.html">Next project · DropLock</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Mohamed Aziz Missaoui</strong><p>Computer Systems Engineering · Tunis, Tunisia</p></div>
+      <nav class="footer-links" aria-label="Contact and downloads">
+        <a href="mailto:missaouiaziz05@gmail.com">Email</a>
+        <a href="https://github.com/Zer0-Dayy/">GitHub</a>
+        <a href="../offline.html" download data-offline-download>Offline edition</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
