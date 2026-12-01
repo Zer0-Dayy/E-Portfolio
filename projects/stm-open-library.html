@@ -40,8 +40,8 @@
       </section>
       <div class="story-section"><section class="driver-directory" aria-labelledby="directory-title">
             <h3 id="directory-title">Explore the drivers</h3>
-            <details name="stm-drivers" open>
-              <summary><span>BME280 environmental sensor</span><span class="driver-bus">I²C</span></summary>
+            <details name="stm-drivers">
+              <summary><span><strong class="driver-name">BME280</strong> environmental sensor</span><span class="driver-bus">I²C</span></summary>
               <div class="driver-notes">
                 <p>A read triggers a measurement. The driver uses the sensor’s calibration data to return temperature, humidity, and pressure.</p>
                 <div class="driver-links">
@@ -51,7 +51,7 @@
               </div>
             </details>
             <details name="stm-drivers">
-              <summary><span>HC-SR04 and HY-SRF05</span><span class="driver-bus">Timers</span></summary>
+              <summary><span><strong class="driver-name">HC-SR04 and HY-SRF05</strong></span><span class="driver-bus">Timers</span></summary>
               <div class="driver-notes">
                 <p>One STM32 timer sends the trigger pulse. A second measures the echo duration so the driver can calculate distance.</p>
                 <div class="driver-links">
@@ -61,7 +61,7 @@
               </div>
             </details>
             <details name="stm-drivers">
-              <summary><span>MQ-2 gas sensor</span><span class="driver-bus">ADC</span></summary>
+              <summary><span><strong class="driver-name">MQ-2</strong> gas sensor</span><span class="driver-bus">ADC</span></summary>
               <div class="driver-notes">
                 <p>The driver averages voltage samples and compares the sensor resistance with a clean-air baseline.</p>
                 <div class="driver-links">
@@ -71,7 +71,7 @@
               </div>
             </details>
             <details name="stm-drivers">
-              <summary><span>ESP-01 Wi-Fi</span><span class="driver-bus">UART</span></summary>
+              <summary><span><strong class="driver-name">ESP-01</strong> Wi-Fi</span><span class="driver-bus">UART</span></summary>
               <div class="driver-notes">
                 <p>Interrupts handle serial communication with the Wi-Fi module, leaving the main loop available while data moves.</p>
                 <div class="driver-links">
@@ -81,7 +81,7 @@
               </div>
             </details>
             <details name="stm-drivers">
-              <summary><span>28BYJ-48 stepper motors</span><span class="driver-bus">Timer interrupt</span></summary>
+              <summary><span><strong class="driver-name">28BYJ-48</strong> stepper motors</span><span class="driver-bus">Timer interrupt</span></summary>
               <div class="driver-notes">
                 <p>A shared timer advances two motors through a half-step sequence. The program can continue working while the motors move.</p>
                 <div class="driver-links">
