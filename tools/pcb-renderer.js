@@ -100,8 +100,8 @@ async function createPortfolioViewer(host, markers, { modelUrl, copperUrl, label
     }
   });
   if (copper) {
-    // Use a flat copper finish so tracks stay legible on both faces under orbit lighting.
-    const finish = new MeshBasicMaterial({ color: 0xc7a66a });
+    // Tint the tracks like copper seen through green solder mask.
+    const finish = new MeshBasicMaterial({ color: 0x234f37 });
     copper.traverse((node) => {
       if (!node.isMesh) return;
       node.material.dispose();
