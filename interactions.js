@@ -95,7 +95,7 @@ function setUpTabs(group) {
 
     function queueNextStep() {
       const words = panels[selectedIndex].textContent.trim().split(/\s+/).length;
-      const readingTime = Math.min(10500, Math.max(4400, 900 + words * 250));
+      const readingTime = Math.min(4200, Math.max(1760, 360 + words * 100));
       playback = window.setTimeout(() => {
         selectTab(selectedIndex + 1, true);
         if (selectedIndex === lastIndex) stopPlayback();

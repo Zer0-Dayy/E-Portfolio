@@ -593,6 +593,12 @@
   transform: rotate(225deg);
 }
 
+.driver-name {
+  color: var(--green-deep);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
 .driver-bus {
   color: var(--muted);
   font-size: 0.76rem;
@@ -896,7 +902,7 @@
   --green-deep: #173b2d;
   --sage: #edf1e7;
   --gold: #89620d;
-  --gold-light: #efc86e;
+  --gold-light: #d9bd86;
   --gold-tint: #f3ecd7;
   --cover: #18372f;
   --front-art: url("assets/copper-front.webp");
@@ -1010,7 +1016,7 @@ figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.85rem; }
 .theme-locker { --case-accent: #794b24; --case-line: #d7c7b1; --case-tint: #f5ece0; --stage: #322a26; --stage-accent: #fac78e; }
 .theme-rover { --case-accent: #305878; --case-line: #bdcdd8; --case-tint: #e7eff4; --stage: #1c3244; --stage-accent: #c2ddf3; }
 .theme-library { --case-accent: #2d655c; --case-line: #bdcfca; --case-tint: #e5f0eb; --stage: #17312d; --stage-accent: #a8e5ce; }
-.theme-lockx { --case-accent: #3b5290; --case-line: #c4cbe4; --case-tint: #e9edfb; --stage: #14274d; --stage-accent: #bcceff; }
+.theme-lockx { --case-accent: #53436d; --case-line: #d4cedb; --case-tint: #f0edf4; --stage: #262330; --stage-accent: #d8c5e9; }
 .theme-day { --case-accent: #395d43; --case-line: #c9d7c6; --case-tint: #e9f0e3; --stage: #294837; --stage-accent: #d0e5b4; }
 .case-breadcrumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.48rem; padding-block: 1rem; color: var(--muted); font-size: 0.9rem; }
 .case-hero { background: var(--stage); color: #fffdf7; }
