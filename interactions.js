@@ -139,54 +139,6 @@ function setUpPhotoWalkthrough(walkthrough) {
 document.querySelectorAll(".locker-walkthrough").forEach(setUpPhotoWalkthrough);
 document.querySelectorAll("[data-tabs]").forEach(setUpTabs);
 
-function setUpProjectIndex(nav) {
-  const links = [...nav.querySelectorAll(".project-index-links a")];
-  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-  const picker = nav.querySelector(".project-picker");
-  const select = picker.querySelector("select");
-  for (const link of links) select.add(new Option(link.querySelector("strong").textContent, link.hash));
-  picker.hidden = false;
-  picker.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const section = document.getElementById(select.value.slice(1));
-    if (location.hash !== select.value) location.hash = select.value;
-    section.focus({ preventScroll: true });
-    section.scrollIntoView();
-  });
-
-  let pending = false;
-  let current = -1;
-  function markCurrent() {
-    pending = false;
-    if (!nav.getClientRects().length) return;
-    const threshold = nav.getBoundingClientRect().bottom + Math.min(85, window.innerHeight * 0.12);
-    let active = 0;
-    for (let i = 1; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= threshold) active = i;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active = sections.length - 1;
-    if (active === current) return;
-    current = active;
-    for (const [i, link] of links.entries()) {
-      if (i === active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-    if (!picker.contains(document.activeElement)) select.value = links[active].hash;
-  }
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(markCurrent);
-  }
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  window.addEventListener("hashchange", schedule);
-  window.addEventListener("pageshow", schedule);
-  schedule();
-}
-
-document.querySelectorAll(".project-nav").forEach(setUpProjectIndex);
-
 for (const button of document.querySelectorAll("[data-print-cv]")) {
   button.hidden = false;
   button.addEventListener("click", () => window.print());
