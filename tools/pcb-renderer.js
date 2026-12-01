@@ -16,7 +16,10 @@ async function decodeModel(stream) {
 async function loadAssembly(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
-  return decodeModel(response.body);
+  const bytes = await response.arrayBuffer();
+  // Some static hosts transparently apply Content-Encoding to .gz assets.
+  if (new Uint8Array(bytes)[0] === 0x1f) return decodeModel(new Blob([bytes]).stream());
+  return (await new GLTFLoader().parseAsync(bytes, "")).scene;
 }
 
 function decodeBoard(payload) {
@@ -41,13 +44,12 @@ function markOnBoard(board, marker) {
 }
 
 function markOnPart(model, marker) {
-  const part = model.getObjectsByProperty("isMesh", true)
-    .find((mesh) => mesh.userData.name === marker.dataset.modelPart);
+  let part;
+  model.traverse((node) => {
+    if (node.userData.name === marker.dataset.modelPart) part = node;
+  });
   if (!part) throw new Error(`Model part missing: ${marker.dataset.modelPart}`);
-  const bounds = new Box3().setFromObject(part);
-  const position = bounds.getCenter(new Vector3());
-  position.y = bounds.max.y + 0.002;
-  return { part, position };
+  return { part, position: new Vector3() };
 }
 
 function createRenderer(allowSoftware) {
@@ -131,7 +133,34 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
       if (node.isMesh) node.material = node.material.clone();
     });
   }
-  if (mechanical) camera.far = size.length() * 6;
+  const lids = points.filter(({ part }) => part?.userData.movableLid).map(({ part }) => ({
+    part, openPosition: part.position.clone(),
+  }));
+  let labelsVisible = !mechanical;
+  let spinning = false;
+  let lastFrame;
+  controls.autoRotateSpeed = 0.65;
+
+  function updateAssembly(open) {
+    for (const { part, openPosition } of lids) {
+      if (open) part.position.copy(openPosition);
+      else part.position.set(0, 0, 0);
+    }
+    board.updateMatrixWorld(true);
+    bounds.setFromObject(board).getSize(size);
+    bounds.getCenter(center);
+    for (const { part, position } of points) {
+      if (!part) continue;
+      const partBounds = new Box3().setFromObject(part);
+      partBounds.getCenter(position);
+      position.y = partBounds.max.y;
+    }
+  }
+
+  if (mechanical) {
+    camera.far = size.length() * 8;
+    updateAssembly(false);
+  }
   const projected = new Vector3();
   let paintScheduled = false;
 
@@ -150,9 +179,7 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
       const visible = (mechanical || aboveBoard) && x > 12 && y > 12 && x < width - 12 && y < height - 12 && !tooClose;
       marker.toggleAttribute("data-out-of-view", !visible);
       const selected = marker.getAttribute("aria-selected") === "true";
-      part?.traverse((node) => {
-        if (node.isMesh) node.material.emissive.setHex(selected ? 0x80521b : 0x000000);
-      });
+
       if (!visible) continue;
       seen.push([x, y]);
       marker.style.setProperty("--projected-x", `${x}px`);
@@ -163,14 +190,20 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
   function draw() {
     if (paintScheduled) return;
     paintScheduled = true;
-    requestAnimationFrame(() => {
+    requestAnimationFrame((time) => {
       paintScheduled = false;
       const width = host.clientWidth;
       const height = host.clientHeight;
       if (!width || !height) return;
+      if (spinning) {
+        const seconds = lastFrame === undefined ? 0 : Math.min((time - lastFrame) / 1000, 0.05);
+        controls.update(seconds);
+        lastFrame = time;
+      }
       camera.updateMatrixWorld();
-      positionMarkers(width, height);
+      if (labelsVisible) positionMarkers(width, height);
       renderer.render(scene, camera);
+      if (spinning) draw();
     });
   }
 
@@ -179,8 +212,10 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
     const height = host.clientHeight;
     if (!width || !height) return;
     const aspect = width / height;
+    // Fit the projected enclosure, including shallow lids that otherwise
+    // occupy only a small strip in the center of a wide viewport.
     const halfHeight = mechanical
-      ? size.length() * 0.53 / Math.min(aspect, 1)
+      ? Math.max(fitWidth / aspect, fitHeight) * 0.57
       : Math.max(size.x / aspect, size.z) * 0.61;
     camera.left = -halfHeight * aspect;
     camera.right = halfHeight * aspect;
@@ -191,13 +226,45 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
     draw();
   }
 
-  function reset() {
+  let fitWidth, fitHeight;
+  function setView(view = "iso") {
+    const direction = originalAngle.clone().normalize();
+    if (view === "top") direction.set(0, 1, 0.001);
+    if (view === "bottom") direction.set(0, -1, 0.001);
     controls.target.copy(center);
-    camera.position.copy(center).add(originalAngle);
+    const distance = mechanical ? size.length() * 1.9 : originalAngle.length();
+    camera.position.copy(center).addScaledVector(direction, distance);
     camera.zoom = 1;
-    camera.updateProjectionMatrix();
     controls.update();
+    if (mechanical) {
+      camera.updateMatrixWorld();
+      const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const up = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+      const extents = (axis) => Math.abs(axis.x) * size.x + Math.abs(axis.y) * size.y + Math.abs(axis.z) * size.z;
+      fitWidth = extents(right);
+      fitHeight = extents(up);
+    }
+    camera.updateProjectionMatrix();
+    resize();
     draw();
+  }
+
+  function setLabels(enabled) {
+    labelsVisible = enabled;
+    for (const { marker, part } of points) {
+      const selected = enabled && marker.getAttribute("aria-selected") === "true";
+      part?.traverse((node) => {
+        if (node.isMesh) node.material.emissive.setHex(selected ? 0x493815 : 0x000000);
+      });
+    }
+    draw();
+  }
+
+  function setSpinning(enabled) {
+    spinning = enabled;
+    controls.autoRotate = enabled;
+    lastFrame = undefined;
+    if (enabled) draw();
   }
 
   function useKeyboard(event) {
@@ -213,6 +280,7 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
       case "-": camera.zoom = Math.max(controls.minZoom, camera.zoom / 1.12); break;
       default: return;
     }
+    host.dispatchEvent(new Event("orbit-input"));
     event.preventDefault();
     angle.makeSafe();
     camera.position.copy(controls.target).add(offset.setFromSpherical(angle));
@@ -222,13 +290,24 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
   }
 
   renderer.domElement.addEventListener("keydown", useKeyboard);
+  controls.addEventListener("start", () => host.dispatchEvent(new Event("orbit-input")));
   controls.addEventListener("change", draw);
   const observer = new ResizeObserver(resize);
   observer.observe(host);
-  reset();
+  setView();
   return {
-    draw, resize, reset,
+    draw, resize, setView, setSpinning, setLabels,
+    hasLid: lids.length > 0,
+    openLid(open) {
+      updateAssembly(open);
+      setView();
+    },
+    setWireframe(enabled) {
+      board.traverse((node) => { if (node.isMesh) node.material.wireframe = enabled; });
+      draw();
+    },
     dispose() {
+      setSpinning(false);
       observer.disconnect();
       controls.dispose();
       scene.traverse((node) => {

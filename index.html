@@ -7,6 +7,7 @@
   <title>Engineering portfolio | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
+  <script src="interactions.js" defer></script>
   <script src="legacy-home.js" defer></script>
 </head>
 <body>
@@ -19,61 +20,105 @@
     </div>
   </header>
   <main id="about" tabindex="-1">
-    <section class="wrap home-hero">
-      <div class="home-title">
-        <p class="eyebrow">Computer Systems Engineering · Tunis</p>
-        <h1>Mohamed Aziz<br><em>Missaoui</em></h1>
-        <p class="hero-lead">I design sensor electronics, write embedded firmware, and lead teams building working prototypes.</p>
-        <div class="actions"><a class="button button-primary" href="projects.html">Explore projects</a><a class="button button-quiet" href="cv.html">View CV</a></div>
-      </div>
-      <figure class="hero-art">
-        <div class="hero-hardware">
-          <img src="assets/hydroponics-pcb.webp" width="1600" height="960" alt="Top view of my Rev 2.0 hydroponics PCB" fetchpriority="high" class="hero-pcb">
-          <img src="assets/models/controller-case.webp" width="1100" height="660" alt="The matching two-piece controller enclosure" fetchpriority="high" class="hero-case">
+    <section class="cover" id="home" aria-labelledby="about-name">
+      <div class="wrap about-hero">
+        <div class="about-heading">
+          <p class="about-kicker"><span>Engineering portfolio</span><i aria-hidden="true"></i><span>Tunis, Tunisia</span></p>
+          <h1 id="about-name" class="hero-name">Mohamed Aziz <em>Missaoui</em></h1>
         </div>
-        <figcaption><span>Hydroponics controller · Rev 2.0</span><a href="projects/hydroponics.html#hardware-explorer">Explore the hardware</a></figcaption>
-      </figure>
-    </section>
-    <section class="wrap section-spaced" id="featured">
-      <div class="section-heading"><h2>Selected work</h2><a class="text-link" href="projects.html">All six projects</a></div>
-      <div class="project-grid">
-      <article class="project-card theme-hydro" data-project-card>
-        <a class="card-visual" href="projects/hydroponics.html" aria-label="View Hydroponics Monitoring"><img src="assets/hydroponics-pcb.webp" width="1600" height="960" alt="Top view of the green Rev 2.0 controller PCB" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Electronics &amp; embedded systems</p>
-          <h3>Hydroponics Monitoring</h3>
-          <p>An ESP32-S3 controller that reads seven sensors and controls a grow lamp locally.</p>
-          <a class="learn-link" href="projects/hydroponics.html" data-case-link aria-label="Learn more about Hydroponics Monitoring">Learn More</a>
+        <div class="about-intro">
+          <p class="hero-role">Computer Systems Engineering student</p>
+          <p class="hero-intro">I study at South Mediterranean University, where I design sensor circuits and write the firmware that reads them. For our hydroponics controller, I designed the interfaces that connect seven sensors to one board.</p>
+          <p class="hero-intro">I came to engineering through mathematics at Pioneer High School of Jendouba. I enjoy testing circuits at the bench and 3D-printing parts to fit them. That work has drawn me toward electrical design and CPU architecture.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="projects.html">Explore projects</a>
+            <a class="button button-quiet" href="cv.html">View CV</a>
+          </div>
         </div>
-      </article>
-      <article class="project-card theme-locker" data-project-card>
-        <a class="card-visual" href="projects/droplock.html" aria-label="View DropLock"><img src="assets/droplock.webp" width="1450" height="967" alt="DropLock locker hardware beside the booking and operator screens" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Embedded systems &amp; web</p>
-          <h3>DropLock</h3>
-          <p>A Raspberry Pi locker that verifies parcel drop-off and pickup.</p>
-          <a class="learn-link" href="projects/droplock.html" data-case-link aria-label="Learn more about DropLock">Learn More</a>
+        <div class="portrait-mount">
+          <div class="portrait-paper">
+            <img src="assets/aziz-portrait.webp" width="1086" height="1448" alt="Portrait of Mohamed Aziz Missaoui" fetchpriority="high">
+          </div>
+          <a class="bench-note" href="projects/hydroponics.html#copper-routing">
+            <span class="bench-art" aria-hidden="true"></span>
+            <span class="bench-caption"><small>PCB revision 2.0</small><strong>Hydroponics PCB</strong></span>
+          </a>
         </div>
-      </article>
-      <article class="project-card theme-rover" data-project-card>
-        <a class="card-visual" href="projects/homeguard.html" aria-label="View HomeGuard"><img src="assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Black HomeGuard rover with front ultrasonic sensors" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Robotics &amp; firmware</p>
-          <h3>HomeGuard</h3>
-          <p>An STM32 rover that steers around obstacles and measures indoor air.</p>
-          <a class="learn-link" href="projects/homeguard.html" data-case-link aria-label="Learn more about HomeGuard">Learn More</a>
-        </div>
-      </article>
       </div>
     </section>
-    <section class="wrap profile section-spaced" id="profile">
-      <img src="assets/aziz-portrait.webp" width="1086" height="1448" alt="Portrait of Mohamed Aziz Missaoui" loading="lazy">
+
+    <section id="featured" class="wrap practice" data-tabs aria-labelledby="practice-title">
+      <div class="section-heading">
+        <h2 id="practice-title">Engineering practice</h2>
+        <div class="practice-tabs" role="tablist" data-tab-list aria-label="Engineering disciplines" hidden>
+          <button type="button" role="tab" id="tab-practice-circuits" aria-controls="practice-circuits">Circuit design</button>
+          <button type="button" role="tab" id="tab-practice-firmware" aria-controls="practice-firmware">Firmware</button>
+          <button type="button" role="tab" id="tab-practice-team" aria-controls="practice-team">Leadership</button>
+        </div>
+      </div>
+      <div class="practice-stories">
+        <article class="practice-story practice-story--circuits" id="practice-circuits" aria-labelledby="tab-practice-circuits">
+          <div class="copper-table">
+            <fieldset class="copper-switch">
+              <legend class="sr-only">Hydroponics PCB copper layer</legend>
+              <label><input type="radio" name="copper-layer" value="front" checked><span>Front copper</span></label>
+              <label><input type="radio" name="copper-layer" value="back"><span>Back copper</span></label>
+            </fieldset>
+            <div class="copper-window" role="img" aria-label="Routed tracks, pads, and vias on the hydroponics PCB" aria-describedby="copper-caption">
+              <div class="copper-board" aria-hidden="true">
+                <span class="copper-layer copper-layer--front"></span>
+                <span class="copper-layer copper-layer--back"></span>
+              </div>
+            </div>
+            <p class="copper-caption" id="copper-caption">
+              <span class="foil-key" aria-hidden="true"></span>
+              <span>
+                Rev 2.0 <span class="copper-caption-separator" aria-hidden="true">/</span>
+                <span class="copper-view--front">Copper traces viewed from the front</span>
+                <span class="copper-view--back">Copper traces viewed from the back</span>
+              </span>
+            </p>
+          </div>
+          <div class="story-copy">
+            <p class="eyebrow">Hydroponics Monitoring</p>
+            <h3>Seven sensors on one board</h3>
+            <p>I designed and bench-tested seven sensor interfaces for our hydroponics controller. For analog probes like pH, I scaled and filtered the voltage before the ESP32-S3 sampled it.</p>
+            <a class="text-link" href="projects/hydroponics.html">Explore the controller</a>
+          </div>
+        </article>
+        <article class="practice-story practice-story--firmware" id="practice-firmware" aria-labelledby="tab-practice-firmware">
+          <div class="story-image story-image--rover">
+            <img src="assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Assembled HomeGuard rover with front-mounted ultrasonic sensors" loading="lazy">
+          </div>
+          <div class="story-copy">
+            <p class="eyebrow">HomeGuard</p>
+            <h3>Motion control on the STM32</h3>
+            <p>I wrote the C firmware that turns ultrasonic echoes into distance readings and drives the rover’s stepper motors. The project includes bare-metal and FreeRTOS implementations.</p>
+            <a class="text-link" href="projects/homeguard.html">Explore the rover</a>
+          </div>
+        </article>
+        <article class="practice-story practice-story--team" id="practice-team" aria-labelledby="tab-practice-team">
+          <div class="story-image story-image--locker">
+            <img src="assets/droplock.webp" width="1450" height="967" alt="DropLock hardware with the booking and administration screens" loading="lazy">
+          </div>
+          <div class="story-copy">
+            <p class="eyebrow">DropLock</p>
+            <h3>A five-person smart locker project</h3>
+            <p>I led our DropLock team and worked on the booking API, operator dashboard, and tablet workflow. In our live demo, we followed a parcel from online booking to pickup.</p>
+            <a class="text-link" href="projects/droplock.html">Explore the locker</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap about-source" aria-labelledby="about-source-title">
       <div>
-        <p class="eyebrow">About me</p>
-        <h2>From the circuit to the system</h2>
-        <p>I study Computer Systems Engineering at South Mediterranean University after earning a mathematics baccalaureate at Pioneer High School of Jendouba. I enjoy designing circuits, testing them at the bench, and 3D-printing the parts that make them usable.</p>
-        <p>Working across hardware and firmware has made me curious about the processor itself. I want to design electrical systems and contribute to CPU architecture.</p>
-        <div class="actions"><a class="button button-quiet" href="cv.html">Education and experience</a><a class="text-link" href="mailto:missaouiaziz05@gmail.com">Get in touch</a></div>
+        <h2 id="about-source-title">Open-source work</h2>
+        <p>I share five STM32 drivers with wiring guides and C examples, from reading a BME280 sensor to driving two stepper motors with a timer.</p>
+      </div>
+      <div class="about-source-links">
+        <a class="button button-primary" href="https://github.com/Zer0-Dayy/STM-Open-Library">STM-Open-Library on GitHub</a>
+        <a class="text-link" href="projects/stm-open-library.html">Browse the five drivers</a>
       </div>
     </section>
   </main>

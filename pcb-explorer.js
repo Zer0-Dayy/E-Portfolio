@@ -59,17 +59,88 @@
       }
     }
 
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let autoLoad = Boolean(modelUrl) && !navigator.connection?.saveData;
+    let spinning = false;
+    let opened = false;
+    let labels = false;
+    const extra = document.createElement("div");
+    extra.className = "model-tools";
+    extra.hidden = true;
+    toolbar.insertBefore(extra, instructions);
+
+    function action(label, handler, toggle = false) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      if (toggle) button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        if (toggle) button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+        handler(button);
+      });
+      extra.append(button);
+      return button;
+    }
+
+    const lid = action("Open lid", (button) => {
+      opened = !opened;
+      stopRotation();
+      viewer.openLid(opened);
+      button.textContent = opened ? "Close lid" : "Open lid";
+    });
+    for (const view of ["Top", "Bottom"]) {
+      action(view, () => {
+        stopRotation();
+        viewer.setView(view.toLowerCase());
+      });
+    }
+    const wire = action("Wireframe", (button) => {
+      viewer.setWireframe(button.getAttribute("aria-pressed") === "true");
+    }, true);
+    const pins = action("Labels", (button) => {
+      showLabels(button.getAttribute("aria-pressed") === "true");
+    }, true);
+    const spin = action("Rotate", (button) => {
+      spinning = button.getAttribute("aria-pressed") === "true";
+      syncRotation();
+    }, true);
+
+    function showLabels(value) {
+      labels = value;
+      pins.setAttribute("aria-pressed", String(value));
+      explorer.toggleAttribute("data-hide-labels", in3D && !labels);
+      viewer?.setLabels(labels);
+    }
+
+    function syncRotation() {
+      viewer?.setSpinning(spinning && in3D && visible && !document.hidden);
+    }
+
+    function stopRotation() {
+      spinning = false;
+      spin.setAttribute("aria-pressed", "false");
+      syncRotation();
+    }
+
     function changeView(enabled) {
       in3D = enabled;
       image.hidden = enabled;
       host.hidden = !enabled;
       reset.hidden = !enabled;
+      extra.hidden = !enabled || !modelUrl;
+      lid.hidden = !viewer?.hasLid;
       mode.setAttribute("aria-pressed", String(enabled));
+      mode.textContent = modelUrl && enabled ? "2D drawing" : "3D view";
       instructions.textContent = enabled
-        ? "Drag or use arrow keys to rotate. Pinch, scroll, or use + and − to zoom."
+        ? "Drag to orbit. Pinch or scroll to zoom. Use the arrow keys and + or − on the model."
         : "Select a marker or use the picker below.";
+      if (modelUrl) showLabels(labels);
       if (enabled) viewer.resize();
-      else clearProjectedMarkers();
+      else {
+        stopRotation();
+        clearProjectedMarkers();
+      }
     }
 
     function showFallback() {
@@ -77,6 +148,9 @@
       changeView(false);
       viewer?.dispose();
       viewer = undefined;
+      opened = false;
+      lid.textContent = "Open lid";
+      wire.setAttribute("aria-pressed", "false");
       message.textContent = "3D preview is unavailable on this device. The annotated image and part details are available.";
       message.hidden = false;
       if (focusInside) mode.focus();
@@ -84,15 +158,23 @@
 
     explorer.addEventListener("tabchange", (event) => {
       select.value = markers[event.detail].id;
-      if (in3D) viewer.draw();
+      if (in3D) {
+        if (modelUrl) showLabels(true);
+        viewer.draw();
+      }
     });
     select.addEventListener("change", () => document.getElementById(select.value).click());
     host.addEventListener("viewer-unavailable", showFallback);
-    reset.addEventListener("click", () => viewer?.reset());
-
-    mode.addEventListener("click", async () => {
-      if (in3D || viewer) {
-        changeView(!in3D);
+    reset.addEventListener("click", () => {
+      stopRotation();
+      viewer?.setView();
+    });
+    host.addEventListener("orbit-input", stopRotation);
+    motion.addEventListener("change", stopRotation);
+    document.addEventListener("visibilitychange", syncRotation);
+    async function enter3D() {
+      if (viewer) {
+        changeView(true);
         return;
       }
       if (mode.hasAttribute("aria-busy")) return;
@@ -107,9 +189,27 @@
         showFallback();
       } finally {
         mode.removeAttribute("aria-busy");
-        mode.textContent = "3D view";
+        if (!in3D) mode.textContent = "3D view";
       }
+    }
+    mode.addEventListener("click", () => {
+      autoLoad = false;
+      if (in3D) changeView(false);
+      else enter3D();
     });
+    if (modelUrl && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && autoLoad) {
+          autoLoad = false;
+          enter3D();
+        }
+        syncRotation();
+      });
+      observer.observe(image.parentElement);
+    } else {
+      visible = true;
+    }
   }
 
   document.querySelectorAll("[data-board-explorer]").forEach(setUpExplorer);
