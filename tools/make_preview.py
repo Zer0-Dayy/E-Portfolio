@@ -17,7 +17,7 @@ PAGES = {
     **{path.relative_to(SITE).as_posix(): path.stem for path in sorted((SITE / "projects").glob("*.html"))},
 }
 SCRIPT_TAG = re.compile(r'^  <script src="[^"]+" defer></script>\n', re.MULTILINE)
-ASSET = re.compile(r'(src|href|data-model-url|data-board-payload|data-viewer-script)="(assets/[^"]+)"')
+ASSET = re.compile(r'(src|href|data-model-url|data-board-payload|data-copper-url|data-viewer-script)="(assets/[^"]+)"')
 PAGE_LINK = re.compile(r'href="([^"#]+\.html)(#[^"]+)?"')
 MAIN = re.compile(r"<main\b[\s\S]*?</main>")
 

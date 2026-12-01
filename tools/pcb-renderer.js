@@ -1,5 +1,5 @@
 import {
-  Box3, DirectionalLight, FrontSide, HemisphereLight, OrthographicCamera,
+  Box3, DirectionalLight, FrontSide, HemisphereLight, MeshBasicMaterial, OrthographicCamera,
   Scene, Spherical, Vector3, WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -13,7 +13,7 @@ async function decodeModel(stream) {
   return scene;
 }
 
-async function loadAssembly(url) {
+async function loadModel(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
   const bytes = await response.arrayBuffer();
@@ -69,17 +69,21 @@ function createRenderer(allowSoftware) {
   return renderer;
 }
 
-async function createPortfolioViewer(host, markers, { modelUrl, label }) {
+async function createPortfolioViewer(host, markers, { modelUrl, copperUrl, label }) {
   const mechanical = Boolean(modelUrl);
   const renderer = createRenderer(!mechanical);
   const software = renderer instanceof SVGRenderer;
   let board;
+  let copper;
   try {
-    board = mechanical
-      ? await loadAssembly(modelUrl)
-      : await decodeBoard(software && window.portfolioPcbLightModel
-        ? window.portfolioPcbLightModel
-        : window.portfolioPcbModel);
+    [board, copper] = await Promise.all([
+      mechanical
+        ? loadModel(modelUrl)
+        : decodeBoard(software && window.portfolioPcbLightModel
+          ? window.portfolioPcbLightModel
+          : window.portfolioPcbModel),
+      copperUrl && loadModel(copperUrl),
+    ]);
   } catch (error) {
     renderer.dispose?.();
     throw error;
@@ -95,6 +99,17 @@ async function createPortfolioViewer(host, markers, { modelUrl, label }) {
       node.material.side = FrontSide;
     }
   });
+  if (copper) {
+    // Use a flat copper finish so tracks stay legible on both faces under orbit lighting.
+    const finish = new MeshBasicMaterial({ color: 0xc7a66a });
+    copper.traverse((node) => {
+      if (!node.isMesh) return;
+      node.material.dispose();
+      node.material = finish;
+      if (software) deinterleaveGeometry(node.geometry);
+    });
+    scene.add(copper);
+  }
 
   const fill = new HemisphereLight(0xffffff, 0x858f80, 2.1);
   const key = new DirectionalLight(0xfff7e7, 2.25);

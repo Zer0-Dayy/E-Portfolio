@@ -29,7 +29,7 @@
     const image = explorer.querySelector("[data-board-image] img");
     const host = explorer.querySelector("[data-board-canvas]");
     const message = explorer.querySelector("[data-board-message]");
-    const { modelUrl, boardPayload, viewerScript, modelLabel } = explorer.dataset;
+    const { modelUrl, boardPayload, copperUrl, viewerScript, modelLabel } = explorer.dataset;
     const rendererUrl = viewerScript.startsWith("#")
       ? document.querySelector(viewerScript).content.textContent
       : viewerScript;
@@ -73,6 +73,7 @@
     function action(label, handler, toggle = false) {
       const button = document.createElement("button");
       button.type = "button";
+      button.className = "board-reset";
       button.textContent = label;
       if (toggle) button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => {
@@ -105,6 +106,7 @@
       spinning = button.getAttribute("aria-pressed") === "true";
       syncRotation();
     }, true);
+    for (const control of [wire, pins, spin]) control.hidden = !modelUrl;
 
     function showLabels(value) {
       labels = value;
@@ -128,7 +130,7 @@
       image.hidden = enabled;
       host.hidden = !enabled;
       reset.hidden = !enabled;
-      extra.hidden = !enabled || !modelUrl;
+      extra.hidden = !enabled;
       lid.hidden = !viewer?.hasLid;
       mode.setAttribute("aria-pressed", String(enabled));
       mode.textContent = modelUrl && enabled ? "2D drawing" : "3D view";
@@ -183,7 +185,7 @@
       mode.textContent = "Loading 3D…";
       try {
         await Promise.all([loadScript(rendererUrl), boardPayload && loadScript(boardPayload)]);
-        viewer = await window.createPortfolioViewer(host, markers, { modelUrl, label: modelLabel });
+        viewer = await window.createPortfolioViewer(host, markers, { modelUrl, copperUrl, label: modelLabel });
         changeView(true);
       } catch (error) {
         showFallback();

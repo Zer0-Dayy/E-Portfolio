@@ -25,6 +25,13 @@ The PCB explorer, copper comparison, and service map use [KiCad Rev 2.0](https:/
 
 To replace the PCB model, export a GLB from KiCad 10 with the board origin at X = 0 mm and Y = 0 mm. Preserve component names and use `python3 tools/pack_board_model.py board.glb assets/pcb-model.js`. Include `--light-model board-light.glb` when a lighter software-rendering model is available.
 
+Export the routed copper from the same board revision and origin. The viewer adds this mesh to both PCB models. The current copper asset contains the 424 front and back tracks and arcs from Rev 2.0. The board models supply the pads and components.
+
+```bash
+kicad-cli pcb export glb --no-board-body --no-components --include-tracks --user-origin 0x0mm -o pcb-copper.glb board.kicad_pcb
+gzip -n -c pcb-copper.glb > assets/models/pcb-copper.glb.gz
+```
+
 For the mechanical viewers, place checkouts of the three [pinned project revisions](assets/models/SOURCES.md) in a common directory. Render with Blender 4.3 or later.
 
 ```bash
