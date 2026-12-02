@@ -1,5 +1,5 @@
 import {
-  Box3, DirectionalLight, FrontSide, HemisphereLight, MeshBasicMaterial, OrthographicCamera,
+  Box3, DirectionalLight, FrontSide, HemisphereLight, MeshStandardMaterial, OrthographicCamera,
   Scene, Spherical, Vector3, WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -100,8 +100,8 @@ async function createPortfolioViewer(host, markers, { modelUrl, copperUrl, label
     }
   });
   if (copper) {
-    // Tint the tracks like copper seen through green solder mask.
-    const finish = new MeshBasicMaterial({ color: 0x234f37 });
+    // Use the board's matte finish with a slightly darker tint so both faces follow the same lighting.
+    const finish = new MeshStandardMaterial({ color: 0x406555, roughness: 0.8, flatShading: true });
     copper.traverse((node) => {
       if (!node.isMesh) return;
       node.material.dispose();
@@ -109,6 +109,11 @@ async function createPortfolioViewer(host, markers, { modelUrl, copperUrl, label
       if (software) deinterleaveGeometry(node.geometry);
     });
     scene.add(copper);
+
+    // Keep the underside readable when the main light is on the opposite face.
+    const undersideFill = new DirectionalLight(0xffffff, 0.8);
+    undersideFill.position.set(0, -1, 0);
+    scene.add(undersideFill);
   }
 
   const fill = new HemisphereLight(0xffffff, 0x858f80, 2.1);
