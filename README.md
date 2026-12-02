@@ -11,7 +11,7 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 | `index.html`, `projects.html`, `cv.html` | About, project index, and CV with a PDF download |
 | `projects/*.html` | Six case studies with project media, technical notes, and source links |
 | `styles.css` | Shared design, project palettes, responsive layouts, and CV print styles |
-| `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, CV printing, and lazy-loaded model controls |
+| `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, with models loaded when a visitor selects 3D View |
 | `dist/*.html`, `legacy-*.js` | Redirects for the former paths and project bookmarks |
 | `tools/pcb-renderer.js` | Source for the shared PCB and CAD renderer bundled in `assets/pcb-renderer.js` |
 

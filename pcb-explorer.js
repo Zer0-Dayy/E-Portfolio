@@ -61,7 +61,6 @@
 
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
-    let autoLoad = Boolean(modelUrl) && !navigator.connection?.saveData;
     let spinning = false;
     let opened = false;
     let labels = false;
@@ -84,11 +83,11 @@
       return button;
     }
 
-    const lid = action("Open lid", (button) => {
+    const lid = action("Open Lid", (button) => {
       opened = !opened;
       stopRotation();
       viewer.openLid(opened);
-      button.textContent = opened ? "Close lid" : "Open lid";
+      button.textContent = opened ? "Close Lid" : "Open Lid";
     });
     for (const view of ["Top", "Bottom"]) {
       action(view, () => {
@@ -133,7 +132,7 @@
       extra.hidden = !enabled;
       lid.hidden = !viewer?.hasLid;
       mode.setAttribute("aria-pressed", String(enabled));
-      mode.textContent = modelUrl && enabled ? "2D drawing" : "3D view";
+      mode.textContent = modelUrl && enabled ? "2D Drawing" : "3D View";
       instructions.textContent = enabled
         ? "Drag to orbit. Pinch or scroll to zoom. Use the arrow keys and + or − on the model."
         : "Select a marker or use the picker below.";
@@ -151,7 +150,7 @@
       viewer?.dispose();
       viewer = undefined;
       opened = false;
-      lid.textContent = "Open lid";
+      lid.textContent = "Open Lid";
       wire.setAttribute("aria-pressed", "false");
       message.textContent = "3D preview is unavailable on this device. The annotated image and part details are available.";
       message.hidden = false;
@@ -191,21 +190,16 @@
         showFallback();
       } finally {
         mode.removeAttribute("aria-busy");
-        if (!in3D) mode.textContent = "3D view";
+        if (!in3D) mode.textContent = "3D View";
       }
     }
     mode.addEventListener("click", () => {
-      autoLoad = false;
       if (in3D) changeView(false);
       else enter3D();
     });
     if (modelUrl && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (visible && autoLoad) {
-          autoLoad = false;
-          enter3D();
-        }
         syncRotation();
       });
       observer.observe(image.parentElement);
