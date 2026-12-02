@@ -859,7 +859,7 @@
     color: black;
   }
 
-  .masthead, .site-footer, .skip-link, .print-button {
+  .masthead, .site-footer, .skip-link, .cv-download {
     display: none !important;
   }
 
