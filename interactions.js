@@ -139,11 +139,6 @@ function setUpPhotoWalkthrough(walkthrough) {
 document.querySelectorAll(".locker-walkthrough").forEach(setUpPhotoWalkthrough);
 document.querySelectorAll("[data-tabs]").forEach(setUpTabs);
 
-for (const button of document.querySelectorAll("[data-print-cv]")) {
-  button.hidden = false;
-  button.addEventListener("click", () => window.print());
-}
-
 // External destinations may refuse to load inside a host site's embed.
 if (window.self !== window.top) {
   for (const link of document.querySelectorAll('a[href^="https://"], a[href^="http://"]')) {

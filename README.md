@@ -8,7 +8,7 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 
 | Path | Contents |
 | --- | --- |
-| `index.html`, `projects.html`, `cv.html` | About, project index, and printable CV |
+| `index.html`, `projects.html`, `cv.html` | About, project index, and CV with a PDF download |
 | `projects/*.html` | Six case studies with project media, technical notes, and source links |
 | `styles.css` | Shared design, project palettes, responsive layouts, and CV print styles |
 | `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, CV printing, and lazy-loaded model controls |
@@ -55,4 +55,4 @@ Run this after editing a page, style, script, or asset.
 python3 tools/make_preview.py offline.html
 ```
 
-The result includes every page, style, image, font, and 3D model in one file. Open it directly in a modern browser. External project repositories and documents are linked to their original URLs.
+The result includes every page, style, image, font, 3D model, and the downloadable CV PDF in one file. Open it directly in a modern browser. External project repositories and documents are linked to their original URLs.
