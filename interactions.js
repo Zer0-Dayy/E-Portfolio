@@ -15,7 +15,7 @@ function setUpTabs(group) {
     if (playing) {
       playLabel.textContent = "Pause";
     } else {
-      playLabel.textContent = selectedIndex === lastIndex ? "Replay steps" : "Play steps";
+      playLabel.textContent = selectedIndex === lastIndex ? "Replay Steps" : "Play Steps";
     }
   }
 
