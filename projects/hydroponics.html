@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An ESP32-S3 controller that reads seven sensors and controls a grow lamp locally.">
-  <title>Hydroponics Monitoring | Mohamed Aziz Missaoui</title>
+  <meta name="description" content="An ESP32-S3 controller that monitors a hydroponic garden and switches the grow lamp as light levels change.">
+  <title>Verdyra · Hydroponics Controller | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
   <script src="../interactions.js" defer></script>
@@ -20,16 +20,16 @@
     </div>
   </header>
   <main id="hydroponics" tabindex="-1" class="case-page theme-hydro">
-    <div class="wrap case-breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Hydroponics Monitoring</span></div>
+    <div class="wrap case-breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Verdyra</span></div>
     <header class="case-hero">
       <div class="wrap case-hero-grid">
         <div class="case-intro">
           <p class="eyebrow">Electronics &amp; embedded systems</p>
-          <h1>Hydroponics Monitoring</h1>
-          <p class="hero-lead">An ESP32-S3 controller that reads seven sensors and controls a grow lamp locally.</p>
+          <h1>Verdyra</h1>
+          <p class="hero-lead">An ESP32-S3 controller that monitors a hydroponic garden and switches the grow lamp as light levels change.</p>
           <p class="case-meta"><span>Project lead · PCB design</span><span>Sep 2026 – Present</span></p>
           <a class="button button-primary" href="#pcb-explorer">Explore The PCB</a>
-          <a class="hero-repo" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System">View Repository</a>
+          <a class="hero-repo" href="https://github.com/Zer0-Dayy/Verdyra">View Repository</a>
         </div>
         <a class="copper-table routing-preview" href="#copper-routing">
           <span class="copper-window" aria-hidden="true">
@@ -46,7 +46,7 @@
         <a href="#gallery-pcb">PCB Design</a>
         <a href="#copper-routing">Copper Routing</a>
         <a href="#sensor-workflow">Sensor Workflow</a>
-        <a href="#bluetooth-app">Bluetooth App</a>
+        <a href="#bluetooth-app">Desktop Demo</a>
         <a href="#hardware-explorer">3D Models</a>
       </nav>
 
@@ -245,11 +245,11 @@
         <h2>Copper routing and validation</h2>
         <div class="copper-table">
           <fieldset class="copper-switch">
-            <legend class="sr-only">Hydroponics PCB copper layer</legend>
+            <legend class="sr-only">Verdyra PCB copper layer</legend>
             <label><input type="radio" name="study-copper-layer" value="front" checked><span>Front Copper</span></label>
             <label><input type="radio" name="study-copper-layer" value="back"><span>Back Copper</span></label>
           </fieldset>
-          <div class="copper-window" role="img" aria-label="Routed tracks, pads, and vias on the hydroponics PCB" aria-describedby="study-copper-caption">
+          <div class="copper-window" role="img" aria-label="Routed tracks, pads, and vias on the Verdyra PCB" aria-describedby="study-copper-caption">
             <div class="copper-board" aria-hidden="true">
               <span class="copper-layer copper-layer--front"></span>
               <span class="copper-layer copper-layer--back"></span>
@@ -269,28 +269,35 @@
             <h3 id="revision-title">Rev 2.0 service ports and diagnostics</h3>
             <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. Connector fit, USB operation, and battery handover still need testing on the assembled board.</p>
             <div class="revision-links">
-              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/README.md">Rev 2.0 hardware guide</a>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Validation/Revision%20Checks.json">Board check results</a>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/BOM/KiCad%20BOM.csv">PCB component list</a>
-              <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main">Hydroponics repository</a>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/PCB%20Design/README.md">Rev 2.0 hardware guide</a>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Validation/Revision%20Checks.json">Board check results</a>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/BOM/KiCad%20BOM.csv">PCB component list</a>
+              <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/tree/main">Verdyra repository</a>
             </div>
           </div>
           <figure class="case-figure revision-map">
-            <a href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Documentation/Port%20And%20LED%20Map.pdf" aria-label="Open the full Rev 2.0 port and LED map (PDF on GitHub)">
+            <a href="https://github.com/Zer0-Dayy/Verdyra/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Documentation/Port%20And%20LED%20Map.pdf" aria-label="Open the full Rev 2.0 port and LED map (PDF on GitHub)">
               <img src="../assets/rev-2-0-service-map.webp" loading="lazy" width="1548" height="876" alt="Component-side layout showing USB-C data and power ports along the bottom edge, backup sockets, UART header, and five indicator LEDs.">
             </a>
             <figcaption>Rev 2.0 · Component-side service map</figcaption>
           </figure>
         </section>
-        <div class="editorial-split power-note"><h3>Behavior on backup power</h3><div class="prose"><p>The board is designed to retain the 3.3 V branch for the controller and four sensors. The relay and the three external 5 V sensors depend on the external supply. Firmware 0.11.0 reports external power state and ships with automatic grow-lamp control enabled. Full power-mode transitions are disabled by default.</p><p><a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main/Firmware#power-and-safety-policy">Firmware power policy</a></p></div></div>
+        <div class="editorial-split power-note">
+          <h3>What stays on during a power cut?</h3>
+          <div class="prose">
+            <p>I designed the battery backup to keep the ESP32-S3 and four sensors running on 3.3 V. The relay, pH probe, dissolved solids probe, and ultrasonic sensor all depend on external 5 V.</p>
+            <p>Firmware 0.12.0 reports the outage but keeps sampling by default. The three readings that depend on 5 V are unreliable until power returns. The desktop simulator shows how the optional low-power mode handles them.</p>
+            <p><a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy">Firmware power policy</a></p>
+          </div>
+        </div>
       </section>
 
       <section class="story-section" id="sensor-workflow" aria-labelledby="sensor-workflow-title">
         <h2 id="sensor-workflow-title">From sensor to firmware</h2>
-        <p class="lede-small">FreeRTOS schedules the sensor readings while a local safety task controls the grow-lamp relay.</p>
+        <p class="lede-small">Seven modules provide ten measurements. FreeRTOS schedules the readings, and the ESP32-S3 controls the lamp even when the desktop app is disconnected.</p>
         <section class="flow" data-tabs aria-labelledby="hydro-flow-title">
           <div class="flow-header">
-            <h3 id="hydro-flow-title">Follow an analog reading</h3>
+            <h3 id="hydro-flow-title">Follow the light sensor signal</h3>
             <button class="flow-play" type="button" data-flow-play hidden>
               <span class="play-icon" aria-hidden="true"></span><span data-play-label>Play Steps</span>
             </button>
@@ -304,7 +311,7 @@
           <div class="flow-panels">
             <section class="flow-panel" id="step-hydro-sensor" aria-labelledby="tab-hydro-sensor">
               <h4>Sensor output</h4>
-              <p>An analog sensor produces a voltage that varies with the physical quantity it measures.</p>
+              <p>The DFR0026 light sensor sends a voltage to connector J8. As the garden gets darker, the voltage drops.</p>
             </section>
             <section class="flow-panel" id="step-hydro-condition" aria-labelledby="tab-hydro-condition">
               <h4>Scale and filter</h4>
@@ -315,8 +322,8 @@
               <p>The analog-to-digital converter (ADC) turns the conditioned voltage into a number the firmware can read.</p>
             </section>
             <section class="flow-panel" id="step-hydro-firmware" aria-labelledby="tab-hydro-firmware">
-              <h4>Process in firmware</h4>
-              <p>The firmware applies the probe calibration and records the reading with its unit, age, and sensor status. The desktop app receives this snapshot over BLE.</p>
+              <h4>Decide when to switch the lamp</h4>
+              <p>By default, the lamp turns on below 40 mV and off above 120 mV. Between those thresholds it keeps its previous state, so small changes in light won’t make it flicker.</p>
             </section>
           </div>
           <span class="sr-only" data-flow-status aria-live="polite"></span>
@@ -325,9 +332,10 @@
 
       <section class="story-section media-story" id="bluetooth-app" aria-labelledby="bluetooth-app-title">
         <div class="prose">
-          <h2 id="bluetooth-app-title">Bluetooth desktop app</h2>
-          <p>Hydroponics Control connects to the ESP32-S3 over Bluetooth Low Energy on Windows and Linux. It shows live readings, supports probe calibration, and stores measurement history in SQLite.</p>
-          <p><a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/main/BluetoothControlApp">Desktop app and simulator</a></p>
+          <h2 id="bluetooth-app-title">Simulate a power cut</h2>
+          <p>Hydroponics Control runs on Windows and Linux. It connects to Verdyra over Bluetooth Low Energy, saves readings in SQLite, and exports them as CSV or JSON. Firmware 0.12.0 can also publish readings over Wi-Fi to an MQTT broker every ten seconds.</p>
+          <p>To try it without hardware, launch the app in demo mode and connect to <strong>Hydro-ESP1 (demo)</strong>. Under Connection, switch off <strong>External 5 V present</strong>. On the dashboard, pH, dissolved solids, and water distance show “Unpowered” while water temperature keeps updating.</p>
+          <p><a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/BluetoothControlApp/Readme.md#install-and-run">Set up the desktop demo</a></p>
         </div>
         <figure class="project-figure app-figure">
           <img src="../assets/hydro-dashboard.webp" width="1200" height="833" alt="Hydroponics Control dashboard showing simulated probe readings and controller status" loading="lazy">
@@ -367,17 +375,17 @@
                 <div class="board-detail" id="controller-case-part-1" aria-labelledby="tab-controller-case-part-1">
                   <h3>Lower PCB Cover</h3>
                   <p>Mounting feet secure the shell and four posts support the controller PCB. The fit drawing shows where the connector edges land.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/PCB%20Cover/Lower%20PCB%20Cover.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/PCB%20Cover/Lower%20PCB%20Cover.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="controller-case-part-2" aria-labelledby="tab-controller-case-part-2">
                   <h3>Upper PCB Cover</h3>
                   <p>The lid provides access to BOOT, RST, J1 USB-C data, and J3 USB-C power. Open the lid to inspect the base and mounting posts.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/PCB%20Cover/Upper%20PCB%20Cover.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/PCB%20Cover/Upper%20PCB%20Cover.stl">Original design file</a>
                 </div>
               </div>
             </div>
           </figure>
-          <p class="model-caption">The lower shell supports the PCB and the upper shell provides access to both USB-C ports and the service controls. <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/4c295cef4/3D%20Models/PCB%20Cover">Controller enclosure guide</a></p>
+          <p class="model-caption">The lower shell supports the PCB and the upper shell provides access to both USB-C ports and the service controls. <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/tree/main/3D%20Models/PCB%20Cover">Controller enclosure guide</a></p>
           <details class="fit-drawing">
             <summary>PCB Fit Drawing</summary>
             <figure class="project-figure"><img src="../assets/hydro-fit.webp" width="1500" height="923" alt="Rev 2.0 PCB aligned to the lower enclosure’s mounting posts, with USB-C positions labeled" loading="lazy"><figcaption>CAD fit drawing of the Rev 2.0 board in its lower shell.</figcaption></figure>
@@ -422,82 +430,82 @@
                 <div class="board-detail" id="sensor-housing-part-1" aria-labelledby="tab-sensor-housing-part-1">
                   <h3>Sensor Case Body</h3>
                   <p>The body carries the interface boards on standoffs and separates wiring into compartments.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Body.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Body.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-2" aria-labelledby="tab-sensor-housing-part-2">
                   <h3>Sensor Case Lid</h3>
                   <p>A removable cover closes the housing. The opening above the pH probe accepts a calibration plug.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Lid.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Sensor%20Case%20Lid.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-3" aria-labelledby="tab-sensor-housing-part-3">
                   <h3>Lower Dry PCB Plate</h3>
                   <p>Seats in the lower half of the opening for the dry electronics.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Dry%20PCB%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Dry%20PCB%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-4" aria-labelledby="tab-sensor-housing-part-4">
                   <h3>Upper Dry PCB Plate</h3>
                   <p>Completes the matching two-piece opening for the dry electronics.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Dry%20PCB%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Dry%20PCB%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-5" aria-labelledby="tab-sensor-housing-part-5">
                   <h3>Lower Vented PCB Plate</h3>
                   <p>Seats in the lower half of the opening for the vented electronics.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Vented%20PCB%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20Vented%20PCB%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-6" aria-labelledby="tab-sensor-housing-part-6">
                   <h3>Upper Vented PCB Plate</h3>
                   <p>Completes the matching two-piece opening for the vented electronics.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Vented%20PCB%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20Vented%20PCB%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-7" aria-labelledby="tab-sensor-housing-part-7">
                   <h3>Lower pH BNC Plate</h3>
                   <p>Seats in the lower half of the opening for the pH probe’s BNC connector.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20pH%20BNC%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20pH%20BNC%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-8" aria-labelledby="tab-sensor-housing-part-8">
                   <h3>Upper pH BNC Plate</h3>
                   <p>Completes the matching two-piece opening for the pH probe’s BNC connector.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20pH%20BNC%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20pH%20BNC%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-9" aria-labelledby="tab-sensor-housing-part-9">
                   <h3>Lower TDS Plate</h3>
                   <p>Seats in the lower half of the opening for the TDS probe cable.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20TDS%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Lower%20TDS%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-10" aria-labelledby="tab-sensor-housing-part-10">
                   <h3>Upper TDS Plate</h3>
                   <p>Completes the matching two-piece opening for the TDS probe cable.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20TDS%20Plate.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/Upper%20TDS%20Plate.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-11" aria-labelledby="tab-sensor-housing-part-11">
                   <h3>pH Probe Holder</h3>
                   <p>Carries the pH probe outside the housing.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Probe%20Holder.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Probe%20Holder.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-12" aria-labelledby="tab-sensor-housing-part-12">
                   <h3>TDS Probe Clip</h3>
                   <p>Clips the dissolved-solids probe in its external position.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/TDS%20Probe%20Clip.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/TDS%20Probe%20Clip.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-13" aria-labelledby="tab-sensor-housing-part-13">
                   <h3>DS18B20 Holder</h3>
                   <p>Supports the water-temperature probe at the reservoir.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/DS18B20%20Holder.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/DS18B20%20Holder.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-14" aria-labelledby="tab-sensor-housing-part-14">
                   <h3>HC-SR04 Bracket</h3>
                   <p>Positions the ultrasonic distance sensor toward the water surface.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/HC-SR04%20Bracket.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/HC-SR04%20Bracket.stl">Original design file</a>
                 </div>
                 <div class="board-detail" id="sensor-housing-part-15" aria-labelledby="tab-sensor-housing-part-15">
                   <h3>pH Calibration Plug</h3>
                   <p>Closes the removable access opening in the lid.</p>
-                  <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Calibration%20Plug.stl">Original design file</a>
+                  <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/4c295cef4/3D%20Models/Sensor%20Holder/pH%20Calibration%20Plug.stl">Original design file</a>
                 </div>
               </div>
             </div>
           </figure>
-          <p class="model-caption">The 15 parts include four pairs of cable plates, four sensor mounts, and the pH calibration plug. <a class="text-link" href="https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/4c295cef4/3D%20Models/Sensor%20Holder">Sensor housing guide</a></p>
+          <p class="model-caption">The 15 parts include four pairs of cable plates, four sensor mounts, and the pH calibration plug. <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/tree/main/3D%20Models/Sensor%20Holder">Sensor housing guide</a></p>
         </section>
       </section>
       <nav class="project-pager" aria-label="More projects">

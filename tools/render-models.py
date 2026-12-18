@@ -19,7 +19,7 @@ from mathutils import Vector
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "models"
 SOURCES = Path(sys.argv[sys.argv.index("--") + 1])
 
-HYDRO = SOURCES / "Hydroponics-Monitoring-System" / "3D Models"
+HYDRO = SOURCES / "Verdyra" / "3D Models"
 DROPOFF = SOURCES / "DropLock" / "3D Models"
 ROVER = SOURCES / "HomeGuard" / "3D Models"
 COLORS = {

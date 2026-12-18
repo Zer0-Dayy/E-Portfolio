@@ -17,11 +17,11 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 
 The header and footer markup are repeated so each page works independently. Keep their links consistent. Use globally unique IDs across the HTML pages because the offline export combines their contents. In a `data-tabs` group each button's `aria-controls` identifies its panel. Keep the descriptions and images in the HTML so they are available with JavaScript disabled.
 
-HomeGuard field media and the hydroponics simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
+HomeGuard field media and the Verdyra simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
 
 ## Update the models
 
-The PCB explorer, copper comparison, and service map use [KiCad Rev 2.0](https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design). The PCB’s 2D coordinates are percentages of the top-view image. The image spans 180 × 108 mm from board coordinate (58 mm, 45.25 mm) at its top left. The 3D markers reference KiCad component names or fall back to board coordinates in millimeters.
+The PCB explorer, copper comparison, and service map use [KiCad Rev 2.0](https://github.com/Zer0-Dayy/Verdyra/tree/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design). The PCB’s 2D coordinates are percentages of the top-view image. The image spans 180 × 108 mm from board coordinate (58 mm, 45.25 mm) at its top left. The 3D markers reference KiCad component names or fall back to board coordinates in millimeters.
 
 To replace the PCB model, export a GLB from KiCad 10 with the board origin at X = 0 mm and Y = 0 mm. Preserve component names and use `python3 tools/pack_board_model.py board.glb assets/pcb-model.js`. Include `--light-model board-light.glb` when a lighter software-rendering model is available.
 
