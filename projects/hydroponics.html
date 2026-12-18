@@ -28,7 +28,7 @@
           <p class="eyebrow">Electronics &amp; embedded systems</p>
           <h1>Verdyra</h1>
           <p class="hero-lead">An ESP32-S3 controller that monitors a hydroponic garden and switches the grow lamp as light levels change.</p>
-          <p class="case-meta"><span>Project lead · PCB design</span><span>Sep 2026 – Present</span></p>
+          <p class="case-meta"><span>Project lead · PCB design</span><span>Sep 2026 – Dec 2026</span></p>
           <a class="button button-primary" href="#pcb-explorer">Explore The PCB</a>
           <a class="hero-repo" href="https://github.com/Zer0-Dayy/Verdyra">View Repository</a>
         </div>
@@ -57,7 +57,7 @@
       <section id="gallery-pcb" aria-labelledby="hydro-pcb-title">
         <div class="editorial-split pcb-intro">
           <h2 id="hydro-pcb-title">One controller for seven sensors</h2>
-          <div class="prose"><p>I lead PCB design and review our C firmware. I designed the analog interfaces for pH, dissolved solids, and light, along with the power stage for the 3S backup battery.</p></div>
+          <div class="prose"><p>I led PCB design and reviewed our C firmware. I designed the analog interfaces for pH, dissolved solids, and light, along with the power stage for the 3S backup battery.</p></div>
         </div>
         <figure class="case-figure board-explorer" id="pcb-explorer" aria-labelledby="pcb-viewer-caption" tabindex="-1" data-tabs data-board-explorer data-board-payload="../assets/pcb-model.js" data-copper-url="../assets/models/pcb-copper.glb.gz" data-viewer-script="../assets/pcb-renderer.js" data-model-label="Rev 2.0 PCB">
           <figcaption id="pcb-viewer-caption">PCB explorer · Rev 2.0</figcaption>
@@ -271,7 +271,7 @@
         <section class="revision-notes" id="pcb-revision" tabindex="-1" aria-labelledby="revision-title">
           <div>
             <h3 id="revision-title">Rev 2.0 service ports and diagnostics</h3>
-            <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. Those checks cover the design files. Connector fit, USB operation and reliable battery handover still need verification on Rev 2.0.</p>
+            <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. These checks covered the design files. They could not confirm connector fit, USB operation or reliable battery handover on Rev 2.0.</p>
             <div class="revision-links">
               <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/PCB%20Design/README.md">Rev 2.0 hardware guide</a>
               <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Validation/Revision%20Checks.json">Board check results</a>
@@ -455,7 +455,7 @@
             <button type="button" data-ma="30" aria-pressed="false" disabled><span>Sleep between readings</span><b>30 mA</b><i></i></button>
             <button type="button" data-ma="3" aria-pressed="false" disabled><span>Adaptive scheduling + sleep</span><b>3 mA</b><i></i></button>
           </div>
-          <figcaption>These estimates cover only the ESP32 supply. At 5 V for 8,760 hours, a constant 300 mA would use 13.14 kWh. We still need current and voltage measurements under the same radio load to confirm any savings.</figcaption>
+          <figcaption>These estimates cover only the ESP32 supply. At 5 V for 8,760 hours, a constant 300 mA would use 13.14 kWh. Confirming the projected savings would require current and voltage measurements under the same radio load.</figcaption>
         </figure>
       </section>
 
@@ -500,7 +500,7 @@
       <section class="story-section media-story" id="bluetooth-app" aria-labelledby="bluetooth-app-title">
         <div class="prose">
           <h2 id="bluetooth-app-title">Bluetooth dashboard</h2>
-          <p>Hydroponics Control connects to Verdyra over Bluetooth Low Energy on Windows and Linux. We use it to calibrate probes, save readings in SQLite and export them as CSV or JSON.</p>
+          <p>Hydroponics Control connects to Verdyra over Bluetooth Low Energy on Windows and Linux. We used it to calibrate probes, save readings in SQLite and export them as CSV or JSON.</p>
           <p>With firmware 0.12.0, the controller can also publish readings over Wi-Fi to an MQTT broker every ten seconds.</p>
         </div>
         <figure class="project-figure app-figure">
