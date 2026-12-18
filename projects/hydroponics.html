@@ -292,19 +292,28 @@
         <h2 id="power-title">What stays on when power fails?</h2>
         <p class="lede-small">I kept the relay and three 5 V sensors off the battery supply. Q2 controls the gate of Q1, which connects the battery path to the 3.3 V regulator. <span id="power-hint" hidden>Switch off external power to follow the change.</span></p>
 
-        <div class="power-lab" data-power="external" data-animate>
+        <div class="power-lab" data-power="external">
           <div class="power-head">
             <h3 id="power-state">Normal operation</h3>
-            <button type="button" role="switch" aria-checked="true" aria-label="External 5 V" aria-controls="power-path power-plot power-summary" id="power-switch" hidden>
-              External 5 V <span class="power-rocker"></span><span id="power-value">On</span>
-            </button>
+            <div class="power-controls">
+              <button type="button" role="switch" aria-checked="true" aria-label="External 5 V" aria-controls="power-path power-plot power-summary" id="power-switch" hidden>
+                External 5 V <span class="power-rocker"></span><span id="power-value">On</span>
+              </button>
+              <button type="button" id="power-motion" aria-label="Pause animation" title="Pause animation" hidden>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2h3.5v14H4zm6.5 0H14v14h-3.5z"/>
+                  <path d="M4 2L16 9 4 16Z"/>
+                </svg>
+              </button>
+            </div>
           </div>
           <div class="power-views">
             <svg id="power-path" viewBox="0 0 468 230" role="img" aria-labelledby="path-title path-desc">
               <title id="path-title">Power paths on the Rev 2.0 board</title>
               <desc id="path-desc">External power feeds the 5 V loads directly and the controller through D2. The battery can feed only the 3.3 V regulator through J9, Q1 and D1.</desc>
               <g class="path-external">
-                <path class="wire" d="M119 45H298 M153 45V116Q153 126 163 126H260V155"/>
+                <path class="wire" id="direct-wire" d="M119 45H298"/>
+                <path class="wire" id="diode-wire" d="M153 45V116Q153 126 163 126H260V155"/>
                 <circle cx="153" cy="45" r="4"/>
                 <rect class="power-node" x="1" y="8" width="118" height="74" rx="10"/>
                 <path class="power-icon" d="M55 20v7m10-7v7m-15 0h20m-18 0v4a8 8 0 0 0 16 0v-4m-8 12v6"/>
@@ -316,15 +325,23 @@
                 <text x="382" y="62">Relay coil</text>
               </g>
               <g class="path-battery">
-                <path class="wire" d="M119 192H250Q260 192 260 182V155"/>
+                <path class="wire" id="backup-wire" d="M119 192H250Q260 192 260 182V155"/>
                 <rect class="power-node" x="1" y="155" width="118" height="74" rx="10"/>
                 <path class="power-icon" d="M46 170h25v14H46z M75 174v6 M51 174v6m5-6v6m5-6v6"/>
                 <text x="60" y="211">J6 · Battery</text>
                 <text x="188" y="181" class="wire-label">J9 · Q1 · D1</text>
               </g>
               <g class="path-retained">
+                <path class="wire" id="retained-wire" d="M260 155H298"/>
+              </g>
+              <g class="power-flow" aria-hidden="true">
+                <use href="#direct-wire" class="path-external"/>
+                <use href="#diode-wire" class="path-external"/>
+                <use href="#backup-wire" class="path-battery"/>
+                <use href="#retained-wire" class="path-retained"/>
+              </g>
+              <g class="path-retained">
                 <circle cx="260" cy="155" r="5"/>
-                <path class="wire" d="M260 155H298"/>
                 <rect class="power-node" x="298" y="112" width="169" height="116" rx="10"/>
                 <text x="382" y="139">J12 · 3.3 V</text>
                 <path class="power-icon" d="M315 153H450" opacity=".4"/>
@@ -349,10 +366,10 @@
                   <circle id="reading-dot" cx="321" cy="20" r="5" fill="currentColor"/>
                 </g>
                 <g class="sensor-series">
-                  <path id="sensor-line" d="M30 68H321" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>
+                  <path id="sensor-line" transform="translate(0 48)" d="M30 20H321" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>
                   <circle id="sensor-dot" cx="321" cy="68" r="5" fill="currentColor"/>
                 </g>
-                <text x="30" y="140">Before</text><text x="321" y="140" text-anchor="end">Now</text>
+                <text x="30" y="140" id="power-window">Steady</text><text x="321" y="140" text-anchor="end">Now</text>
               </svg>
             </div>
           </div>
@@ -366,32 +383,102 @@
 
       <section class="story-section" id="rtos" aria-labelledby="rtos-title">
         <h2 id="rtos-title">From one loop to FreeRTOS tasks</h2>
-        <p class="lede-small">The original Arduino sketch ran on FreeRTOS, but a failed MQTT connection held up the whole application loop for five seconds per retry. We split sensing, safety and communication into independent tasks.</p>
-        <figure class="task-chart" data-animate>
-          <div class="chart-heading">
-            <h3>One failed MQTT connection</h3>
-            <button type="button" id="retry-replay" hidden>Replay 5 s</button>
+        <p class="lede-small">One failed MQTT connection used to stall every sensor for five seconds. The Arduino sketch already ran on FreeRTOS. We split the loop into independent tasks so the sensors keep working while Wi-Fi reconnects.</p>
+
+        <div class="firmware-compare" data-animate>
+          <div class="firmware-old">
+            <div>
+              <p class="firmware-label">Arduino · Single loop</p>
+              <h3>Old Version</h3>
+            </div>
+            <pre aria-label="Simplified Arduino loop"><code><span>void</span> loop() {
+  <mark>reconnectIfNeeded();</mark>
+  readSensors();
+  publishReadings();
+}</code></pre>
+            <dl class="loop-cost">
+              <div>
+                <dt>CPU activity</dt><dd>Constant polling</dd>
+              </div>
+              <div>
+                <dt>Energy model</dt><dd>13.14 kWh/yr</dd>
+              </div>
+              <div>
+                <dt>MQTT retry</dt><dd>5 s delay</dd>
+              </div>
+            </dl>
+            <p class="firmware-detail">While connected, the loop keeps checking for work. During a retry, sensor reads wait behind the network call.</p>
           </div>
-          <div class="schedule">
-            <div></div>
-            <div class="time-axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 s</span></div>
-            <b>Original loop</b>
-            <div class="retry-wait original-loop">Waiting for MQTT</div>
-            <b>Core 0 <small>Network</small></b>
-            <div class="retry-wait network-task">Retry pending</div>
-            <b>Core 1 <small>Sensors</small></b>
-            <div class="frame-track" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
-            <div class="playhead" aria-hidden="true"></div>
+
+          <div class="firmware-new">
+            <div class="firmware-head">
+              <div>
+                <p class="firmware-label">FreeRTOS · 2 cores</p>
+                <h3>Verdyra</h3>
+              </div>
+              <div class="firmware-views" role="group" aria-label="FreeRTOS chart" hidden>
+                <button type="button" aria-controls="task-activity" aria-pressed="true">Task activity</button>
+                <button type="button" aria-controls="sensor-timing" aria-pressed="false">Sensor timing</button>
+              </div>
+            </div>
+            <div class="firmware-charts">
+              <figure id="task-activity">
+                <p>Core 0 handles Wi-Fi. On core 1, Safety can interrupt a sensor read, check the relay and let the read resume.</p>
+                <svg class="task-lanes" preserveAspectRatio="none" viewBox="0 0 1000 270" role="img" aria-labelledby="activity-title activity-desc">
+                  <title id="activity-title">Independent FreeRTOS tasks</title>
+                  <desc id="activity-desc">Acquisition runs periodically. Safety wakes on events. Communication runs in its own time slots.</desc>
+                  <g class="lane-grid">
+                    <rect width="1000" height="50" y="10"/>
+                    <rect width="1000" height="50" y="110"/>
+                    <rect width="1000" height="50" y="210"/>
+                  </g>
+                  <g class="acquisition">
+                    <rect x="0" y="10" width="80" height="50"/>
+                    <rect x="220" y="10" width="80" height="50"/>
+                    <rect x="530" y="10" width="80" height="50"/>
+                    <rect x="740" y="10" width="80" height="50"/>
+                  </g>
+                  <g class="safety">
+                    <rect x="80" y="110" width="30" height="50"/>
+                    <rect x="610" y="110" width="30" height="50"/>
+                  </g>
+                  <g class="communication">
+                    <rect x="350" y="210" width="110" height="50"/>
+                    <rect x="850" y="210" width="110" height="50"/>
+                  </g>
+                </svg>
+                <div class="lane-names" aria-hidden="true"><span>Acquisition</span><span>Safety</span><span>Communication</span></div>
+                <figcaption>Illustrative schedule. Colored blocks show when each task runs. While tasks wait, the CPU can idle.</figcaption>
+              </figure>
+              <figure id="sensor-timing">
+                <p>In sequence, the water temperature and dissolved solids (TDS) readings would take 1.31 s. We overlap them to fit both into one second.</p>
+                <div class="sensor-lanes">
+                  <div class="sensor-scale" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000</span></div>
+                  <span>Water · 750 ms</span><i style="--duration: 75%"></i>
+                  <span>TDS · 560 ms</span><i style="--duration: 56%"></i>
+                  <span>Air · 250 ms slots</span><i class="air-slots"></i>
+                  <span>pH · 270 ms</span><i style="--duration: 27%"></i>
+                  <span>Light · 99 ms</span><i style="--duration: 9.9%"></i>
+                  <span>Echo · 30 ms</span><i style="--duration: 3%"></i>
+                </div>
+                <figcaption>Durations in milliseconds. Start times vary. White ticks mark the air sensor’s sampling intervals.</figcaption>
+              </figure>
+            </div>
+            <dl class="firmware-results">
+              <div><dt>Bench cycles on time</dt><dd><span data-counter>276</span><small>/276</small></dd></div>
+              <div><dt>Planned spare time</dt><dd><span data-counter>85</span>%</dd></div>
+              <div><dt>Projected energy savings</dt><dd><span data-counter>50</span>%</dd></div>
+            </dl>
           </div>
-          <figcaption>Illustrative five-second retry window. Each numbered interval marks one sensor cycle. The network task can wait independently while acquisition continues.</figcaption>
-        </figure>
+        </div>
         <div class="power-notes">
-          <p><strong>Two cores, ten task definitions.</strong> We put Wi-Fi on core 0 and normal sensor acquisition on core 1. On core 1, Safety has priority 6 and acquisition has priority 4. When an event arrives, Safety can interrupt acquisition, decide whether to switch the relay, then let acquisition resume.</p>
-          <p><strong>Two readings in one second.</strong> We collect about 560 ms of total dissolved solids (TDS) samples during the thermometer’s 750 ms conversion. Running them in sequence would take 1.31 s. All 276 cycles finished on time in the bench run.</p>
+          <p><strong>Ten task definitions, two cores.</strong> Safety runs at priority 6, above acquisition at 4. We reserved 150 ms of each second for sensor work and publishing, leaving 850 ms for other tasks or idle time. The bench test recorded zero late or skipped cycles.</p>
+          <p><strong>Where the savings come from.</strong> Waiting for a notification lets the CPU idle between events. At 5 V, reducing average ESP32 current from 300 to 150 mA would cut annual energy use from 13.14 to 6.57 kWh. The model uses assumed currents. The bench tests didn’t measure CPU utilization or energy use.</p>
         </div>
         <div class="revision-links">
-          <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Project%20Handover/Source%20Code/src/main.cpp#L68-L86">Original loop</a>
+          <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Project%20Handover/Source%20Code/src/main.cpp#L68-L109">Original loop</a>
           <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/include/app_config.h#L48-L60">FreeRTOS task table</a>
+          <a class="text-link" href="#energy-model">Explore the energy model</a>
         </div>
       </section>
 

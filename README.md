@@ -15,7 +15,7 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 | `projects.js` | Field filters on the Projects page. Skills use the shared tabs in `interactions.js` |
 | `daycraft.js`, `gymcraft.js` | Self-hosted app previews with in-memory sample data |
 | `field-demos.js`, `timing.js` | HomeGuard motion, DropLock parcel handoff and STM32 signal diagrams |
-| `verdyra.js` | Verdyra power switch, FreeRTOS timeline, bench charts and energy estimates |
+| `verdyra.js` | Verdyra power switch, FreeRTOS charts, bench charts and energy estimates |
 | `dist/*.html`, `legacy-*.js` | Redirects for the former paths and project bookmarks |
 | `tools/pcb-renderer.js` | Source for the shared PCB and CAD renderer bundled in `assets/pcb-renderer.js` |
 
@@ -27,7 +27,9 @@ When adding a case study, add its card to `projects.html` with space-separated f
 
 ## Verdyra figures
 
-The power diagram follows slides 20–21 of the Verdyra keynote. The switch simulates the [optional firmware policy](https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy). The first physical handover briefly reset the controller.
+The Verdyra card uses slide 7 of the keynote. The power diagram follows slides 20–21, with a rolling 12-second history of the simulated handovers. The switch simulates the [optional firmware policy](https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy). The first physical handover briefly reset the controller.
+
+Slides 30 and 33 show the simplified loop and illustrative task activity. Slide 36 reserves 150 ms per second for work. The remaining 85% is a planning margin. The project has no measured CPU utilization baseline. Slide 38 shows sensor durations and the result of the 276-cycle test.
 
 The [bench notes](https://github.com/Zer0-Dayy/Verdyra/blob/278e78a/Firmware/docs/bench-notes.md) document the startup and water tests. Slides 42–43 give the peak startup delays of 109.8 ms and 167 µs. Slides 26–27 compare the ranges of the three TDS estimates. Slide 41 models four assumed average currents for the ESP32 supply. Annual kWh equals current in mA × 5 V × 8,760 hours ÷ 1,000,000. Keep these projections separate from bench results.
 

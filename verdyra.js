@@ -19,25 +19,64 @@
   }
 
   const powerSwitch = byId("power-switch");
-  const line = byId("reading-line");
+  const motion = byId("power-motion");
   const state = byId("power-state");
+  const windowMs = 12000;
+  const samples = [{ time: 0, readings: 10 }];
+  let pausedAt = null;
+  let visible = true;
+  let plotFrame;
   let handover;
 
-  function plotReadings(before, after) {
-    const y = (count) => 20 + (10 - count) * 16;
-    animate(line, 850, (progress) => {
-      const count = before + (after - before) * progress;
-      const end = y(count);
-      const corner = 321 - 155 * progress;
-      const path = `M30 ${y(before)}H${corner}V${end}H321`;
-      line.setAttribute("d", path);
-      byId("reading-area").setAttribute("d", path + "V128H30Z");
-      byId("reading-dot").setAttribute("cy", end);
-      // Three more readings than sensors in either mode (BME280 and SGP30).
-      byId("sensor-line").setAttribute("d", `M30 ${y(before - 3)}H${corner}V${y(count - 3)}H321`);
-      byId("sensor-dot").setAttribute("cy", y(count - 3));
-    });
+  // Keep each handover on the plot until it leaves the 12-second window.
+  // Both modes produce three more readings than the number of powered sensors.
+  function plotReadings(now) {
+    const fixed = reduced.matches || (pausedAt !== null && samples.at(-1).time > pausedAt);
+    if (!fixed && pausedAt !== null) now = pausedAt;
+    const label = fixed ? "Before" : "12 s ago";
+    if (byId("power-window").textContent !== label) byId("power-window").textContent = label;
+    const start = now - windowMs;
+    while (samples.length > 1 && samples[1].time <= start) samples.shift();
+    const points = fixed ? samples.slice(-2) : samples;
+    const y = (point) => 20 + (10 - point.readings) * 16;
+    let path = `M30 ${y(points[0])}`;
+    for (let i = 1; i < points.length; i++) {
+      const x = fixed ? 175 : 30 + 291 * (points[i].time - start) / windowMs;
+      path += `H${x.toFixed(2)}V${y(points[i])}`;
+    }
+    path += "H321";
+    const end = y(points.at(-1));
+    byId("reading-line").setAttribute("d", path);
+    byId("reading-area").setAttribute("d", path + "V128H30Z");
+    byId("reading-dot").setAttribute("cy", end);
+    byId("sensor-line").setAttribute("d", path);
+    byId("sensor-dot").setAttribute("cy", end + 48);
+    if (lab.classList.contains("flowing") && points.length > 1) plotFrame = requestAnimationFrame(plotReadings);
   }
+
+  function updateMotion() {
+    cancelAnimationFrame(plotFrame);
+    const paused = pausedAt !== null;
+    motion.hidden = reduced.matches;
+    const label = paused ? "Resume animation" : "Pause animation";
+    motion.setAttribute("aria-label", label);
+    motion.title = label;
+    lab.classList.toggle("paused", paused);
+    lab.classList.toggle("flowing", visible && !paused && !reduced.matches);
+    plotReadings(performance.now());
+  }
+  motion.addEventListener("click", () => {
+    pausedAt = pausedAt === null ? performance.now() : null;
+    updateMotion();
+  });
+  reduced.addEventListener("change", updateMotion);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(lab);
+  }
+  updateMotion();
 
   powerSwitch.hidden = false;
   byId("power-hint").hidden = false;
@@ -47,30 +86,38 @@
     powerSwitch.setAttribute("aria-checked", String(external));
     byId("power-value").textContent = external ? "On" : "Off";
     lab.dataset.power = external ? "external" : "battery";
-    state.textContent = external ? "Checking supply…" : "Switching to battery…";
+    lab.classList.toggle("checking", external);
 
     // Firmware waits for 50 ms of loss or 500 ms of stable return.
     handover = setTimeout(() => {
+      lab.classList.remove("checking");
       const readings = external ? 10 : 7;
-      plotReadings(Number(byId("reading-count").textContent), readings);
+      if (samples.at(-1).readings !== readings) {
+        samples.push({ time: performance.now(), readings });
+        updateMotion();
+      }
       byId("reading-count").textContent = readings;
       byId("sensor-count").textContent = external ? 7 : 4;
       state.textContent = external ? "Normal operation" : "Low-power mode";
       byId("power-summary").textContent = external
         ? "External 5 V is stable. Core 1 resumes sampling all seven sensors for ten readings. The relay has power and Wi-Fi can reconnect."
         : "On battery, core 0 collects seven readings from four sensors. Bluetooth stays on. Wi-Fi shuts down, and pH, TDS, distance and the relay lose power.";
-    }, reduced.matches ? 0 : external ? 500 : 50);
+    }, external ? 500 : 50);
   });
 
-  const replay = byId("retry-replay");
-  replay.hidden = reduced.matches;
-  reduced.addEventListener("change", () => { replay.hidden = reduced.matches; });
-  replay.addEventListener("click", () => {
-    const chart = replay.closest("figure");
-    chart.classList.remove("in-view");
-    void chart.offsetWidth;
-    chart.classList.add("in-view");
-  });
+  const views = document.querySelector(".firmware-views");
+  function selectChart(selected) {
+    for (const button of views.querySelectorAll("button")) {
+      const active = button === selected;
+      button.setAttribute("aria-pressed", String(active));
+      byId(button.getAttribute("aria-controls")).setAttribute("aria-hidden", String(!active));
+    }
+  }
+  views.hidden = false;
+  for (const button of views.querySelectorAll("button")) {
+    button.addEventListener("click", () => selectChart(button));
+  }
+  selectChart(views.querySelector("button"));
 
   const bars = [...document.querySelectorAll(".energy-bars button")];
   const baseline = Number(bars[0].dataset.ma);
@@ -97,10 +144,9 @@
 
   function reveal(chart) {
     chart.classList.add("in-view");
-    const counter = chart.querySelector("[data-counter]");
-    if (counter) {
+    for (const counter of chart.querySelectorAll("[data-counter]")) {
       const value = counter.textContent;
-      const decimals = value.split(".")[1].length;
+      const decimals = value.split(".")[1]?.length || 0;
       animate(counter, 1450, (progress) => {
         counter.textContent = (Number(value) * progress).toFixed(decimals);
       });
