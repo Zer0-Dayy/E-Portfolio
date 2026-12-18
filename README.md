@@ -9,12 +9,13 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 | Path | Contents |
 | --- | --- |
 | `index.html`, `projects.html`, `cv.html` | About, project index, and CV with a PDF download |
-| `projects/*.html` | Seven case studies with project media, technical notes, and source links |
+| `projects/*.html` | Eight case studies with project media, technical notes, and source links |
 | `styles.css` | Shared design, project palettes, responsive layouts, and CV print styles |
 | `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, with models loaded when a visitor selects 3D View |
 | `projects.js` | Field filters on the Projects page. Skills use the shared tabs in `interactions.js` |
 | `daycraft.js`, `gymcraft.js` | Self-hosted app previews with in-memory sample data |
 | `field-demos.js`, `timing.js` | HomeGuard motion, DropLock parcel handoff and STM32 signal diagrams |
+| `filament.js`, `filament.css` | Internship photo viewer, shredding yield and thermistor input diagram |
 | `verdyra.js` | Verdyra power switch, FreeRTOS charts, bench charts and energy estimates |
 | `dist/*.html`, `legacy-*.js` | Redirects for the former paths and project bookmarks |
 | `tools/pcb-renderer.js` | Source for the shared PCB and CAD renderer bundled in `assets/pcb-renderer.js` |
@@ -32,6 +33,10 @@ The Verdyra card uses slide 7 of the keynote. The power diagram follows slides 2
 Slides 30 and 33 show the simplified loop and illustrative task activity. Slide 36 reserves 150 ms per second for work. The remaining 85% is a planning margin. The project has no measured CPU utilization baseline. Slide 38 shows sensor durations and the result of the 276-cycle test.
 
 The [bench notes](https://github.com/Zer0-Dayy/Verdyra/blob/278e78a/Firmware/docs/bench-notes.md) document the startup and water tests. Slides 42–43 give the peak startup delays of 109.8 ms and 167 µs. Slides 26–27 compare the ranges of the three TDS estimates. Slide 41 models four assumed average currents for the ESP32 supply. Annual kWh equals current in mA × 5 V × 8,760 hours ÷ 1,000,000. Keep these projections separate from bench results.
+
+## Filament recycling sources
+
+The internship photos are from the MK3S and Shredder sets. The board detail is figure 20 of the internship report. The original jar, housing, failed print, cover and ring are figures 22, 23, 26, 27 and 28. Section 7.2 covers the MK3S assembly. Section 7.4 describes the temperature error and the Benchy printed from pellet-based filament. Section 7.7 reports a shredding yield of 92 g of usable pieces per 100 g of PLA and a separate extrusion test with 100 g of shredded PLA.
 
 ## Update the models
 

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How I helped turn PLA scraps into filament during a 3D printing internship, from printing MK3S parts to tracing a thermistor fault.">
+  <title>From PLA Waste to Filament | Mohamed Aziz Missaoui</title>
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../filament.css">
+  <script src="../interactions.js" defer></script>
+  <script src="../filament.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#filament">Skip To Content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="../index.html" class="wordmark"><span class="mark" aria-hidden="true">M</span><span>Mohamed Aziz Missaoui</span></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">About</a><a href="../projects.html" aria-current="page">Projects</a><a href="../cv.html">CV</a></nav>
+      <a class="header-contact" href="mailto:missaouiaziz05@gmail.com">Email Me</a>
+    </div>
+  </header>
+  <main id="filament" tabindex="-1" class="case-page theme-filament">
+    <div class="wrap case-breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Filament recycling</span></div>
+    <header class="case-hero">
+      <div class="wrap case-hero-grid">
+        <div class="case-intro">
+          <p class="eyebrow">Embedded systems &amp; prototyping internship</p>
+          <h1>From PLA waste <em>to filament</em></h1>
+          <p class="hero-lead">Our print farm produced piles of plastic scraps. I helped build the machines that turned them back into filament.</p>
+          <p class="case-meta"><span>Infinite Dimensions</span><span>Jun – Aug 2025</span></p>
+          <a class="button button-primary" href="#pla-yield">Follow the material <span aria-hidden="true">↓</span></a>
+          <a class="hero-repo" href="#thermistor">Trace the fault</a>
+        </div>
+        <div class="extruder" data-tabs>
+          <div class="extruder-photo">
+            <img src="../assets/filament/mk3s.webp" width="960" height="1280" fetchpriority="high" alt="Assembled ARTME3D MK3S with its hopper at the top, spool on the left and electronics in the base.">
+            <div role="tablist" data-tab-list aria-label="Inspect the extruder" hidden>
+              <button type="button" id="mk-feed" role="tab" aria-controls="mk-hopper" aria-label="1. Feed hopper">1</button>
+              <button type="button" id="mk-drive" role="tab" aria-controls="mk-winder" aria-label="2. Spool drive">2</button>
+              <button type="button" id="mk-board" role="tab" aria-controls="mk-control" aria-label="3. Controller">3</button>
+            </div>
+          </div>
+          <div class="extruder-inspect">
+            <p>ARTME3D MK3S</p>
+            <div class="filament-panels">
+              <figure id="mk-hopper" aria-labelledby="mk-feed">
+                <img src="../assets/filament/hopper.webp" width="720" height="540" alt="Shredded multicolored PLA in the hopper.">
+                <figcaption><strong>01 &nbsp; Feed hopper</strong>The screw draws small pieces of PLA into the heated barrel.</figcaption>
+              </figure>
+              <figure id="mk-winder" aria-labelledby="mk-drive">
+                <img src="../assets/filament/winder.webp" width="760" height="570" alt="Belt and drive wheel beside the spool shaft.">
+                <figcaption><strong>02 &nbsp; Spool drive</strong>A motor turns the spool to collect the cooled filament.</figcaption>
+              </figure>
+              <figure id="mk-control" aria-labelledby="mk-board">
+                <img src="../assets/filament/controller.webp" width="720" height="960" alt="MKS Gen L V2.1 board with wiring exposed inside the base.">
+                <figcaption><strong>03 &nbsp; Controller</strong>The board reads the thermistor and controls the heater and motors.</figcaption>
+              </figure>
+            </div>
+            <small>Select a number to inspect a part.</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap case-body">
+      <div class="filament-role">
+        <p class="eyebrow">My contribution</p>
+        <p>I adapted ARTME3D’s designs and printed more than <strong>95 parts</strong> for the MK3S. I studied its Marlin firmware and worked with a teammate to assemble and test the extruder and our <a href="#shredder">prototype shredder</a>.</p>
+      </div>
+
+      <section class="story-section pla-batch" id="pla-yield" aria-labelledby="pla-heading">
+        <div class="batch-result">
+          <p class="eyebrow">Shredding test · 100 g of PLA</p>
+          <h2 id="pla-heading">How much could we use?</h2>
+          <p class="yield-value"><span>92</span>%</p>
+          <div class="yield-chart" aria-hidden="true"><i></i></div>
+          <div class="yield-key"><span>92 g usable</span><span>8 g remaining</span></div>
+          <p>For every 100 g we shredded, 92 g came out in pieces small enough to feed into the MK3S. We measured that yield <strong>before extrusion</strong>.</p>
+        </div>
+        <div class="pla-flow" data-tabs>
+          <div class="flow-header">
+            <h3>From scraps to spool</h3>
+            <button type="button" class="flow-play" data-flow-play hidden>
+              <span class="play-icon" aria-hidden="true"></span><span data-play-label>Play Steps</span>
+            </button>
+          </div>
+          <div class="flow-tabs" data-tab-list role="tablist" aria-label="PLA recycling stages" hidden>
+            <button type="button" class="flow-tab" id="pla-collect" role="tab" aria-controls="pla-scrap">Collect</button>
+            <button type="button" class="flow-tab" id="pla-cut" role="tab" aria-controls="pla-blades">Shred</button>
+            <button type="button" class="flow-tab" id="pla-sort" role="tab" aria-controls="pla-grains">Sort</button>
+            <button type="button" class="flow-tab" id="pla-wind" role="tab" aria-controls="pla-filament">Extrude</button>
+          </div>
+          <div class="pla-stages filament-panels">
+            <figure id="pla-scrap" aria-labelledby="pla-collect">
+              <img loading="lazy" src="../assets/filament/scrap.webp" width="920" height="1227" alt="Pile of multicolored PLA fragments on the workbench.">
+              <figcaption>Our samples included discarded filament and curls of PLA that printers purged during color changes.</figcaption>
+            </figure>
+            <figure id="pla-blades" aria-labelledby="pla-cut">
+              <img loading="lazy" src="../assets/filament/blades.webp" width="900" height="1200" alt="Interior of the printed housing with the cutting blades at its base.">
+              <figcaption>Long strands wouldn’t feed through the hopper. We adapted a blender to cut them into smaller pieces.</figcaption>
+            </figure>
+            <figure id="pla-grains" aria-labelledby="pla-sort">
+              <img loading="lazy" src="../assets/filament/grains.webp" width="920" height="1636" alt="Small grains from the transparent PLA spool in a collection tray.">
+              <figcaption>We separated the pieces the extruder could accept. This sample came from a transparent PLA spool.</figcaption>
+            </figure>
+            <figure id="pla-filament" aria-labelledby="pla-wind">
+              <img loading="lazy" src="../assets/filament/recycled.webp" width="920" height="1227" alt="A strand of dark filament winding onto a spool.">
+              <figcaption>In a separate run, we fed 100 g of shredded PLA into the MK3S. The machine melted the pieces and wound the new filament onto a spool.</figcaption>
+            </figure>
+          </div>
+          <span class="sr-only" data-flow-status aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="story-section" id="thermistor" aria-labelledby="fault-heading">
+        <p class="eyebrow">Firmware troubleshooting</p>
+        <h2 id="fault-heading">Tracing a MINTEMP error</h2>
+        <div class="fault-study">
+          <div class="fault-investigation">
+            <p>During nozzle maintenance, the heater block rotated and the display reported a temperature fault. We needed to check both the sensor and the board input.</p>
+            <img src="../assets/filament/mintemp.webp" width="682" height="252" alt="Blue MK3S display showing the MINTEMP error and a zero temperature reading." loading="lazy">
+            <h3>Testing the thermistor</h3>
+            <p>We tried a different 100 kΩ thermistor. I adapted the lookup table that converts its readings to degrees Celsius. The table worked only up to 100 °C, too low for extrusion.</p>
+            <h3>Checking the board</h3>
+            <p>We found a burnt resistor near TH0. On the original board, we reassigned the thermistor to the spare TH1 input in Marlin and moved the sensor connection to match.</p>
+          </div>
+          <div class="input-map" data-tabs>
+            <div class="map-head">
+              <h3>Thermistor input</h3>
+              <div data-tab-list role="tablist" aria-label="Compare thermistor connections" hidden>
+                <button type="button" role="tab" id="input-old" aria-controls="input-fault">Original</button>
+                <button type="button" role="tab" id="input-new" aria-controls="input-remap">Remapped</button>
+              </div>
+            </div>
+            <div class="map-graphic" aria-hidden="true">
+              <svg viewBox="0 0 420 178" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <g class="sensor-source">
+                  <rect x="4" y="48" width="128" height="82" rx="8"/>
+                  <path d="M37 80h14m34 0h14M51 72h34v16H51zM48 94h7l25-28"/>
+                  <text x="68" y="114">Sensor</text>
+                </g>
+                <g class="input-zero">
+                  <path class="map-wire" d="M132 89H185Q195 89 195 79V48Q195 38 205 38H287"/>
+                  <rect x="287" y="9" width="129" height="58" rx="7"/>
+                  <text x="351" y="45">TH0</text>
+                </g>
+                <g class="input-one">
+                  <path class="map-wire" d="M132 89H185Q195 89 195 99V130Q195 140 205 140H287"/>
+                  <rect x="287" y="111" width="129" height="58" rx="7"/>
+                  <text x="351" y="147">TH1</text>
+                </g>
+              </svg>
+            </div>
+            <div class="filament-panels">
+              <p id="input-fault" aria-labelledby="input-old"><strong>TH0 · Original</strong> The firmware read the temperature through the damaged input.</p>
+              <p id="input-remap" aria-labelledby="input-new"><strong>TH1 · Remapped</strong> The firmware now reads the spare input. This change bypasses the damaged circuit.</p>
+            </div>
+            <figure>
+              <img src="../assets/filament/board.webp" width="780" height="1387" alt="Magnified detail of the controller’s thermistor connectors and nearby components." loading="lazy">
+              <figcaption>Controller detail<br><strong>MKS Gen L V2.1</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section" id="shredder" aria-labelledby="shredder-heading">
+        <p class="eyebrow">Mechanical design · SolidWorks &amp; Fusion</p>
+        <h2 id="shredder-heading">The jar cracked on the second test</h2>
+        <p class="lede-small">The MK3S could handle pellets, but we needed a way to break up print waste on a tight budget. We started with a household blender. The first part to fail was the container.</p>
+        <div class="housing-sequence">
+          <figure>
+            <img loading="lazy" src="../assets/filament/crack.webp" width="660" height="880" alt="A long crack in the wall of the original clear plastic jar.">
+            <figcaption><strong>01 &nbsp; Escaping shards</strong>Fragments of PLA struck the jar and flew out through the damaged wall. We stopped the test.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../assets/filament/failed.webp" width="660" height="880" alt="The uneven, unfinished section of the one-piece black TPU housing.">
+            <figcaption><strong>02 &nbsp; A failed print</strong>We chose flexible TPU to absorb impacts. Partway through the one-piece print, the walls started to deform.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="../assets/filament/assembled.webp" width="760" height="1013" alt="Assembled prototype with a black and white housing on the blender base.">
+            <figcaption><strong>03 &nbsp; A multipart housing</strong>We printed smaller sections and joined them. A rigid PLA cover supported the body and a ring closed the gap around the shaft.</figcaption>
+          </figure>
+        </div>
+        <details class="housing-cad">
+          <summary>Inspect the three CAD parts</summary>
+          <div class="housing-sequence">
+            <figure>
+              <img loading="lazy" src="../assets/filament/housing.webp" width="520" height="402" alt="CAD rendering of the tall tapered housing.">
+              <figcaption>Flexible body · TPU</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" src="../assets/filament/cover.webp" width="520" height="402" alt="CAD rendering of the white shell that surrounds the jar.">
+              <figcaption>Outer cover · PLA</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" src="../assets/filament/ring.webp" width="520" height="416" alt="CAD rendering of the thin ring around the blade shaft.">
+              <figcaption>Shaft ring · PLA</figcaption>
+            </figure>
+          </div>
+        </details>
+        <p class="housing-note">The prototype would need separate impact testing before we could rely on the housing to contain flying fragments.</p>
+      </section>
+
+      <section class="story-section" id="filament-trials" aria-labelledby="trials-heading">
+        <p class="eyebrow">What we verified</p>
+        <h2 id="trials-heading">Two trials, two different results</h2>
+        <div class="trial-photos">
+          <figure>
+            <img src="../assets/filament/benchy.webp" width="960" height="720" alt="A translucent Benchy test boat sitting on a spool." loading="lazy">
+            <figcaption><strong>PLA pellets → printed boat</strong>We made two transparent spools from pellets and used that filament to print a Benchy on a Creality Ender-6.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/filament/recycled.webp" width="920" height="1227" alt="Dark recycled filament collected on the MK3S spool during the shredded PLA test." loading="lazy">
+            <figcaption><strong>Shredded PLA → wound filament</strong>The MK3S turned shredded waste into a strand we could wind onto a spool. This trial demonstrated extrusion. The print quality of this material remains untested.</figcaption>
+          </figure>
+        </div>
+        <p class="filament-lesson">I’d next measure the diameter at several points along the recycled strand to check the 1.75 mm target, then print the same boat with both materials.</p>
+      </section>
+
+      <dialog class="part-view" aria-labelledby="part-title">
+        <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+        <p id="part-title"></p>
+      </dialog>
+
+      <nav class="project-pager" aria-label="More projects">
+        <a class="text-link" href="../projects.html">All Projects</a>
+        <a class="text-link" href="daycraft.html">Next Project · Daycraft</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Mohamed Aziz Missaoui</strong><p>Computer Systems Engineering · Tunis, Tunisia</p></div>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="mailto:missaouiaziz05@gmail.com">Email</a>
+        <a href="https://github.com/Zer0-Dayy/">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

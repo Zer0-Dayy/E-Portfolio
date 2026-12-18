@@ -73,7 +73,7 @@ function setUpTabs(group) {
     }
   });
 
-  // Only the two process diagrams have timed playback.
+  // Only process diagrams have timed playback.
   if (playButton) {
     tabList.style.setProperty("--step-count", tabs.length);
     group.addEventListener("focusin", (event) => {
