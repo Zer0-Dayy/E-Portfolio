@@ -12,12 +12,19 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 | `projects/*.html` | Six case studies with project media, technical notes, and source links |
 | `styles.css` | Shared design, project palettes, responsive layouts, and CV print styles |
 | `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, with models loaded when a visitor selects 3D View |
+| `verdyra.js` | Verdyra power switch, FreeRTOS timeline, bench charts and energy estimates |
 | `dist/*.html`, `legacy-*.js` | Redirects for the former paths and project bookmarks |
 | `tools/pcb-renderer.js` | Source for the shared PCB and CAD renderer bundled in `assets/pcb-renderer.js` |
 
 The header and footer markup are repeated so each page works independently. Keep their links consistent. Use globally unique IDs across the HTML pages because the offline export combines their contents. In a `data-tabs` group each button's `aria-controls` identifies its panel. Keep the descriptions and images in the HTML so they are available with JavaScript disabled.
 
 HomeGuard field media and the Verdyra simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
+
+## Verdyra figures
+
+The power diagram follows slides 20–21 of the Verdyra keynote. The switch simulates the [optional firmware policy](https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy). The first physical handover briefly reset the controller.
+
+The [bench notes](https://github.com/Zer0-Dayy/Verdyra/blob/278e78a/Firmware/docs/bench-notes.md) document the startup and water tests. Slides 42–43 give the peak startup delays of 109.8 ms and 167 µs. Slides 26–27 compare the ranges of the three TDS estimates. Slide 41 models four assumed average currents for the ESP32 supply. Annual kWh equals current in mA × 5 V × 8,760 hours ÷ 1,000,000. Keep these projections separate from bench results.
 
 ## Update the models
 

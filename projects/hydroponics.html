@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles.css">
   <script src="../interactions.js" defer></script>
   <script src="../pcb-explorer.js" defer></script>
+  <script src="../verdyra.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#hydroponics">Skip To Content</a>
@@ -45,8 +46,11 @@
       <nav class="section-links hydro-sections" aria-label="Case study sections">
         <a href="#gallery-pcb">PCB Design</a>
         <a href="#copper-routing">Copper Routing</a>
+        <a href="#power-mode">Power Switch</a>
+        <a href="#rtos">FreeRTOS</a>
+        <a href="#bench-results">Bench Results</a>
+        <a href="#energy-model">Energy</a>
         <a href="#sensor-workflow">Sensor Workflow</a>
-        <a href="#bluetooth-app">Desktop Demo</a>
         <a href="#hardware-explorer">3D Models</a>
       </nav>
 
@@ -267,7 +271,7 @@
         <section class="revision-notes" id="pcb-revision" tabindex="-1" aria-labelledby="revision-title">
           <div>
             <h3 id="revision-title">Rev 2.0 service ports and diagnostics</h3>
-            <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. Connector fit, USB operation, and battery handover still need testing on the assembled board.</p>
+            <p>In Rev 2.0, I switched the primary data and 5V inputs to USB-C and updated the board routing. The backup sockets, UART recovery header, and five diagnostic LEDs are still available for bench testing. KiCad 10.0.8 reported zero electrical-rule violations, design-rule violations, or unconnected items. Those checks cover the design files. Connector fit, USB operation and reliable battery handover still need verification on Rev 2.0.</p>
             <div class="revision-links">
               <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/PCB%20Design/README.md">Rev 2.0 hardware guide</a>
               <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design/Validation/Revision%20Checks.json">Board check results</a>
@@ -282,14 +286,177 @@
             <figcaption>Rev 2.0 · Component-side service map</figcaption>
           </figure>
         </section>
-        <div class="editorial-split power-note">
-          <h3>What stays on during a power cut?</h3>
-          <div class="prose">
-            <p>I designed the battery backup to keep the ESP32-S3 and four sensors running on 3.3 V. The relay, pH probe, dissolved solids probe, and ultrasonic sensor all depend on external 5 V.</p>
-            <p>Firmware 0.12.0 reports the outage but keeps sampling by default. The three readings that depend on 5 V are unreliable until power returns. The desktop simulator shows how the optional low-power mode handles them.</p>
-            <p><a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy">Firmware power policy</a></p>
+      </section>
+
+      <section class="story-section" id="power-mode" aria-labelledby="power-title">
+        <h2 id="power-title">What stays on when power fails?</h2>
+        <p class="lede-small">I kept the relay and three 5 V sensors off the battery supply. Q2 controls the gate of Q1, which connects the battery path to the 3.3 V regulator. <span id="power-hint" hidden>Switch off external power to follow the change.</span></p>
+
+        <div class="power-lab" data-power="external" data-animate>
+          <div class="power-head">
+            <h3 id="power-state">Normal operation</h3>
+            <button type="button" role="switch" aria-checked="true" aria-label="External 5 V" aria-controls="power-path power-plot power-summary" id="power-switch" hidden>
+              External 5 V <span class="power-rocker"></span><span id="power-value">On</span>
+            </button>
           </div>
+          <div class="power-views">
+            <svg id="power-path" viewBox="0 0 468 230" role="img" aria-labelledby="path-title path-desc">
+              <title id="path-title">Power paths on the Rev 2.0 board</title>
+              <desc id="path-desc">External power feeds the 5 V loads directly and the controller through D2. The battery can feed only the 3.3 V regulator through J9, Q1 and D1.</desc>
+              <g class="path-external">
+                <path class="wire" d="M119 45H298 M153 45V116Q153 126 163 126H260V155"/>
+                <circle cx="153" cy="45" r="4"/>
+                <rect class="power-node" x="1" y="8" width="118" height="74" rx="10"/>
+                <path class="power-icon" d="M55 20v7m10-7v7m-15 0h20m-18 0v4a8 8 0 0 0 16 0v-4m-8 12v6"/>
+                <text x="60" y="66">J3 · 5 V</text>
+                <text x="222" y="34" class="wire-label">Direct</text>
+                <text x="209" y="115" class="wire-label">D2</text>
+                <rect class="power-node" x="298" y="8" width="169" height="74" rx="10"/>
+                <text x="382" y="38">pH · TDS · Distance</text>
+                <text x="382" y="62">Relay coil</text>
+              </g>
+              <g class="path-battery">
+                <path class="wire" d="M119 192H250Q260 192 260 182V155"/>
+                <rect class="power-node" x="1" y="155" width="118" height="74" rx="10"/>
+                <path class="power-icon" d="M46 170h25v14H46z M75 174v6 M51 174v6m5-6v6m5-6v6"/>
+                <text x="60" y="211">J6 · Battery</text>
+                <text x="188" y="181" class="wire-label">J9 · Q1 · D1</text>
+              </g>
+              <g class="path-retained">
+                <circle cx="260" cy="155" r="5"/>
+                <path class="wire" d="M260 155H298"/>
+                <rect class="power-node" x="298" y="112" width="169" height="116" rx="10"/>
+                <text x="382" y="139">J12 · 3.3 V</text>
+                <path class="power-icon" d="M315 153H450" opacity=".4"/>
+                <text x="382" y="181">ESP32-S3</text>
+                <text x="382" y="206">4 sensors</text>
+              </g>
+            </svg>
+            <div id="power-plot">
+              <p><span><strong id="reading-count">10</strong> Readings</span><span><strong id="sensor-count">7</strong> Sensors</span></p>
+              <svg viewBox="0 0 336 144" aria-hidden="true">
+                <defs>
+                  <linearGradient id="power-fill" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M30 20H321M30 68H321M30 116H321" stroke="currentColor" opacity=".3" stroke-dasharray="3 5"/>
+                <text x="0" y="25">10</text><text x="7" y="73">7</text><text x="7" y="121">4</text>
+                <g class="reading-series">
+                  <path id="reading-area" fill="url(#power-fill)" d="M30 20H321V128H30Z"/>
+                  <path id="reading-line" d="M30 20H321" fill="none" stroke="currentColor" stroke-width="3"/>
+                  <circle id="reading-dot" cx="321" cy="20" r="5" fill="currentColor"/>
+                </g>
+                <g class="sensor-series">
+                  <path id="sensor-line" d="M30 68H321" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>
+                  <circle id="sensor-dot" cx="321" cy="68" r="5" fill="currentColor"/>
+                </g>
+                <text x="30" y="140">Before</text><text x="321" y="140" text-anchor="end">Now</text>
+              </svg>
+            </div>
+          </div>
+          <p id="power-summary" role="status">Core 1 samples all seven sensors. External power supplies the relay, and the controller can send readings over Wi-Fi and Bluetooth.</p>
         </div>
+        <div class="power-notes">
+          <p><strong>First handover test.</strong> A voltage dip reset the controller for about a second, then Bluetooth reconnected. Four modules still provided seven readings on battery, including water temperature, light and five measures of air conditions.</p>
+          <p><strong>Firmware simulation.</strong> With automatic transitions enabled, the controller drops Wi-Fi and hands sampling to core 0. It waits for 500 ms of stable power before switching back. Firmware 0.12.0 ships with this <a href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy">policy</a> disabled.</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="rtos" aria-labelledby="rtos-title">
+        <h2 id="rtos-title">From one loop to FreeRTOS tasks</h2>
+        <p class="lede-small">The original Arduino sketch ran on FreeRTOS, but a failed MQTT connection held up the whole application loop for five seconds per retry. We split sensing, safety and communication into independent tasks.</p>
+        <figure class="task-chart" data-animate>
+          <div class="chart-heading">
+            <h3>One failed MQTT connection</h3>
+            <button type="button" id="retry-replay" hidden>Replay 5 s</button>
+          </div>
+          <div class="schedule">
+            <div></div>
+            <div class="time-axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 s</span></div>
+            <b>Original loop</b>
+            <div class="retry-wait original-loop">Waiting for MQTT</div>
+            <b>Core 0 <small>Network</small></b>
+            <div class="retry-wait network-task">Retry pending</div>
+            <b>Core 1 <small>Sensors</small></b>
+            <div class="frame-track" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+            <div class="playhead" aria-hidden="true"></div>
+          </div>
+          <figcaption>Illustrative five-second retry window. Each numbered interval marks one sensor cycle. The network task can wait independently while acquisition continues.</figcaption>
+        </figure>
+        <div class="power-notes">
+          <p><strong>Two cores, ten task definitions.</strong> We put Wi-Fi on core 0 and normal sensor acquisition on core 1. On core 1, Safety has priority 6 and acquisition has priority 4. When an event arrives, Safety can interrupt acquisition, decide whether to switch the relay, then let acquisition resume.</p>
+          <p><strong>Two readings in one second.</strong> We collect about 560 ms of total dissolved solids (TDS) samples during the thermometer’s 750 ms conversion. Running them in sequence would take 1.31 s. All 276 cycles finished on time in the bench run.</p>
+        </div>
+        <div class="revision-links">
+          <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Project%20Handover/Source%20Code/src/main.cpp#L68-L86">Original loop</a>
+          <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/include/app_config.h#L48-L60">FreeRTOS task table</a>
+        </div>
+      </section>
+
+      <section class="story-section" id="bench-results" aria-labelledby="bench-title">
+        <h2 id="bench-title">What changed on the bench?</h2>
+        <div class="bench-plots">
+          <figure data-animate>
+            <h3>Faster safety decisions</h3>
+            <p class="chart-stat"><span data-counter>99.85</span>%</p>
+            <p>lower peak delay during Wi-Fi startup</p>
+            <p class="latency-legend">Longest delay from event to decision</p>
+            <div class="latency-plot">
+              <p>Safety on core 0 <strong>109.8 ms</strong></p>
+              <div><i></i></div>
+              <p>Safety on core 1 <strong>167 µs</strong></p>
+              <div><i></i></div>
+            </div>
+            <figcaption>Wi-Fi startup held up Safety on core 0. We moved Safety to core 1 and measured peaks of 97, 167 and 96 µs across three boots. Timing starts when software submits an event and ends at the decision, before the relay moves.</figcaption>
+          </figure>
+          <figure data-animate>
+            <h3>More consistent water readings</h3>
+            <p class="chart-stat"><span data-counter>74.4</span>%</p>
+            <p>smaller spread in dissolved solids estimates</p>
+            <div class="tds-legend"><span class="tds-original">Original · ppm</span><span class="tds-revised">Revised · ppm</span></div>
+            <svg class="tds-plot" viewBox="0 0 400 180" role="img" aria-labelledby="tds-title tds-description">
+              <title id="tds-title">Estimated dissolved solids in parts per million</title>
+              <desc id="tds-description">At 11.4, 33.6 and 11.6 degrees Celsius, the original estimates were 683, 584 and 713 ppm. Recalculating them gave 631, 620 and 653 ppm.</desc>
+              <path class="tds-grid" d="M10 31H390M10 87H390M10 143H390"/>
+              <g class="tds-original">
+                <path d="M39 55L200 134.2L361 31" pathLength="1"/>
+                <circle cx="39" cy="55" r="4"/><circle cx="200" cy="134.2" r="4"/><circle cx="361" cy="31" r="4"/>
+                <text x="39" y="42">683</text><text x="200" y="153">584</text><text x="361" y="19">713</text>
+              </g>
+              <g class="tds-revised">
+                <path d="M39 96.6L200 105.4L361 79" pathLength="1"/>
+                <circle cx="39" cy="96.6" r="4"/><circle cx="200" cy="105.4" r="4"/><circle cx="361" cy="79" r="4"/>
+                <text x="39" y="117">631</text><text x="200" y="92">620</text><text x="361" y="99">653</text>
+              </g>
+              <text x="39" y="177">11.4 °C</text><text x="200" y="177">33.6 °C</text><text x="361" y="177">11.6 °C</text>
+            </svg>
+            <figcaption>We warmed and cooled one tap-water sample. Applying temperature compensation after converting voltage to ppm narrowed the range from <b class="tds-original">129 ppm</b> to <b class="tds-revised">33 ppm</b>. This test measures consistency. Absolute accuracy needs a reference solution.</figcaption>
+          </figure>
+        </div>
+        <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/docs/bench-notes.md">Firmware bench notes</a>
+      </section>
+
+      <section class="story-section" id="energy-model" aria-labelledby="energy-title">
+        <h2 id="energy-title">A year on 5 volts</h2>
+        <p class="lede-small">When a task waits for a notification, the processor can do other work or idle. Compare the four average currents below to see what a lower clock speed or sleep between readings could save.</p>
+        <figure class="energy-chart" data-animate>
+          <div class="energy-output">
+            <h3 id="energy-name">Idle optimization</h3>
+            <p class="chart-stat" id="energy-percent">50%</p>
+            <p>projected savings vs. always on</p>
+            <span class="sr-only" id="energy-summary" role="status"></span>
+            <p class="energy-total"><strong id="energy-year">6.57</strong> kWh per year</p>
+          </div>
+          <div class="energy-bars" role="group" aria-label="Compare average current targets">
+            <button type="button" data-ma="300" aria-pressed="false" disabled><span>Always on</span><b>300 mA</b><i></i></button>
+            <button type="button" data-ma="150" aria-pressed="true" disabled><span>Idle optimization</span><b>150 mA</b><i></i></button>
+            <button type="button" data-ma="30" aria-pressed="false" disabled><span>Sleep between readings</span><b>30 mA</b><i></i></button>
+            <button type="button" data-ma="3" aria-pressed="false" disabled><span>Adaptive scheduling + sleep</span><b>3 mA</b><i></i></button>
+          </div>
+          <figcaption>These estimates cover only the ESP32 supply. At 5 V for 8,760 hours, a constant 300 mA would use 13.14 kWh. We still need current and voltage measurements under the same radio load to confirm any savings.</figcaption>
+        </figure>
       </section>
 
       <section class="story-section" id="sensor-workflow" aria-labelledby="sensor-workflow-title">
@@ -332,10 +499,9 @@
 
       <section class="story-section media-story" id="bluetooth-app" aria-labelledby="bluetooth-app-title">
         <div class="prose">
-          <h2 id="bluetooth-app-title">Simulate a power cut</h2>
-          <p>Hydroponics Control runs on Windows and Linux. It connects to Verdyra over Bluetooth Low Energy, saves readings in SQLite, and exports them as CSV or JSON. Firmware 0.12.0 can also publish readings over Wi-Fi to an MQTT broker every ten seconds.</p>
-          <p>To try it without hardware, launch the app in demo mode and connect to <strong>Hydro-ESP1 (demo)</strong>. Under Connection, switch off <strong>External 5 V present</strong>. On the dashboard, pH, dissolved solids, and water distance show “Unpowered” while water temperature keeps updating.</p>
-          <p><a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/BluetoothControlApp/Readme.md#install-and-run">Set up the desktop demo</a></p>
+          <h2 id="bluetooth-app-title">Bluetooth dashboard</h2>
+          <p>Hydroponics Control connects to Verdyra over Bluetooth Low Energy on Windows and Linux. We use it to calibrate probes, save readings in SQLite and export them as CSV or JSON.</p>
+          <p>With firmware 0.12.0, the controller can also publish readings over Wi-Fi to an MQTT broker every ten seconds.</p>
         </div>
         <figure class="project-figure app-figure">
           <img src="../assets/hydro-dashboard.webp" width="1200" height="833" alt="Hydroponics Control dashboard showing simulated probe readings and controller status" loading="lazy">

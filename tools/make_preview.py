@@ -108,7 +108,7 @@ def create_preview():
     notices += sorted((SITE / "assets/models").glob("*-LICENSE"))
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in notices).replace("-->", "--&gt;")
     markup = markup.replace("</head>", f"<!-- Bundled assets license notices\n{license_text}\n-->\n</head>")
-    blocks = [read(path) for path in ("interactions.js", "pcb-explorer.js")] + [ROUTER]
+    blocks = [read(path) for path in ("interactions.js", "pcb-explorer.js", "verdyra.js")] + [ROUTER]
     if any(re.search(r"</script", block, re.IGNORECASE) for block in blocks):
         raise ValueError("A script contains an HTML end tag and cannot be inlined")
     scripts = "".join(f"<script>\n{block}\n</script>\n" for block in blocks)
