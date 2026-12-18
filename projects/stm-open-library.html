@@ -7,7 +7,9 @@
   <title>STM-Open-Library | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
-
+  <link rel="stylesheet" href="../timing.css">
+  <script src="../interactions.js" defer></script>
+  <script src="../timing.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#stm-open-library">Skip To Content</a>
@@ -28,6 +30,7 @@
           <p class="hero-lead">Five STM32 HAL drivers with wiring guides and C examples.</p>
           <p class="case-meta"><span>STM32 HAL driver development</span><span>2025 – 2026</span></p>
           <a class="button button-primary" href="https://github.com/Zer0-Dayy/STM-Open-Library">View Repository</a>
+          <a class="hero-repo" href="#stm-timing">Read the signals</a>
         </div>
         <div class="code-visual"><p>Ultrasonic ranging</p><code>Trigger pulse<br>    ↓<br>Echo capture<br>    ↓<br>Timer ticks → distance</code><span>STM32 HAL · Input capture</span></div>
       </div>
@@ -37,6 +40,68 @@
       <section class="editorial-split">
         <h2>Start with a tested peripheral</h2>
         <div class="prose"><p>I built and documented reusable STM32 HAL drivers so a peripheral can be brought up on the bench before it becomes part of a larger system. Each module includes a wiring guide, setup notes, and a C example.</p><p>The ultrasonic driver sends a trigger pulse with a timer and measures the echo with input capture. That keeps the timing work in the peripheral while the rest of the firmware continues running. The <a class="text-link" href="homeguard.html">HomeGuard case study</a> shows where it fits in a working rover.</p></div>
+      </section>
+      <section class="story-section" id="stm-timing" aria-labelledby="stm-timing-title" data-tabs>
+        <h2 id="stm-timing-title">Read the signals</h2>
+        <div class="stm-lab">
+          <div class="stm-controls">
+            <div class="stm-tabs" role="tablist" data-tab-list aria-label="Timing diagrams" hidden>
+              <button id="stm-tab-echo" type="button" role="tab" aria-controls="stm-echo">Ultrasonic</button>
+              <button id="stm-tab-pwm" type="button" role="tab" aria-controls="stm-pwm">PWM</button>
+              <button id="stm-tab-uart" type="button" role="tab" aria-controls="stm-uart">UART</button>
+            </div>
+            <section id="stm-echo" aria-labelledby="stm-tab-echo">
+              <h3>Measure the round trip</h3>
+              <p>On the HC-SR04, TIM2 captures both edges of the echo pulse. Sound travels to the object and back, so I halve the travel time to find the distance.</p>
+              <div class="stm-inputs" hidden>
+                <label for="stm-distance">Object distance <output for="stm-distance"></output></label>
+                <input id="stm-distance" type="range" min="5" max="200" value="75" step="1">
+              </div>
+            </section>
+            <section id="stm-pwm" aria-labelledby="stm-tab-pwm">
+              <h3>Set the trigger width</h3>
+              <p>TIM1 uses pulse-width modulation to generate a 10 µs trigger. In this example each timer tick takes 1 µs. The compare value sets how many ticks the output stays high.</p>
+              <div class="stm-inputs" hidden>
+                <label for="stm-compare">Compare value <output for="stm-compare"></output></label>
+                <input id="stm-compare" type="range" min="1" max="40" value="10">
+              </div>
+            </section>
+            <section id="stm-uart" aria-labelledby="stm-tab-uart">
+              <h3>Send one byte</h3>
+              <p>The ESP-01 driver sends commands over UART. In this 8N1 example, a low start bit precedes eight data bits, least significant first. A high stop bit ends the frame.</p>
+              <div class="stm-inputs" hidden>
+                <label for="stm-byte">Byte <output for="stm-byte"></output></label>
+                <input id="stm-byte" type="range" min="0" max="255" value="65">
+                <label for="stm-baud">Baud rate
+                  <select id="stm-baud">
+                    <option value="9600">9,600</option>
+                    <option value="57600">57,600</option>
+                    <option value="115200" selected>115,200</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+          </div>
+          <figure class="stm-scope" hidden>
+            <div class="stm-heading">
+              <div>
+                <p id="stm-channel"></p>
+                <strong id="stm-readout"></strong>
+              </div>
+              <button id="stm-replay" type="button">Replay</button>
+            </div>
+            <div class="stm-plot" aria-hidden="true">
+              <span class="stm-high">1</span><span class="stm-low">0</span>
+              <div class="stm-bits" hidden></div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="stm-fill"/>
+                <path class="stm-line"/>
+              </svg>
+              <div class="stm-axis"><span>0</span><span></span><span></span></div>
+            </div>
+            <figcaption id="stm-caption" role="status"></figcaption>
+          </figure>
+        </div>
       </section>
       <div class="story-section"><section class="driver-directory" aria-labelledby="directory-title">
             <h3 id="directory-title">Explore the drivers</h3>

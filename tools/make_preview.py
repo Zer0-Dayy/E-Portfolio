@@ -16,7 +16,8 @@ PAGES = {
     "cv.html": "cv",
     **{path.relative_to(SITE).as_posix(): path.stem for path in sorted((SITE / "projects").glob("*.html"))},
 }
-SCRIPT_TAG = re.compile(r'^  <script src="[^"]+" defer></script>\n', re.MULTILINE)
+SCRIPT_TAG = re.compile(r'^  <script src="(?:\.\./)?([\w-]+\.js)" defer></script>\n', re.MULTILINE)
+STYLE_TAG = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?([\w-]+\.css)">')
 ASSET = re.compile(r'(src|href|data-model-url|data-board-payload|data-copper-url|data-viewer-script)="(assets/[^"]+)"')
 PAGE_LINK = re.compile(r'href="([^"#]+\.html)(#[^"]+)?"')
 MAIN = re.compile(r"<main\b[\s\S]*?</main>")
@@ -100,15 +101,19 @@ def create_preview():
     # All five viewers use the same renderer. Store its payload once.
     markup = markup.replace('data-viewer-script="assets/pcb-renderer.js"', 'data-viewer-script="#offline-renderer"')
     markup = ASSET.sub(lambda match: f'{match[1]}="{asset_data_url(match[2])}"', markup)
+    # Collect each page's resources once in declaration order.
+    styles = dict.fromkeys(name for page in pages.values() for name in STYLE_TAG.findall(page))
+    script_paths = dict.fromkeys(name for page in pages.values() for name in SCRIPT_TAG.findall(page)
+                                  if not name.startswith("legacy-"))
     stylesheet = re.sub(r'url\("(assets/[^"]+)"\)',
-                        lambda match: f'url("{asset_data_url(match[1])}")', read("styles.css"))
+                        lambda match: f'url("{asset_data_url(match[1])}")', "\n".join(map(read, styles)))
     markup = markup.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{stylesheet}</style>")
     notices = sorted((SITE / "assets/fonts").glob("*.txt"))
     notices += [SITE / "assets/Three-LICENSE.txt", SITE / "assets/KiCad-Model-LICENSE.md"]
     notices += sorted((SITE / "assets/models").glob("*-LICENSE"))
     license_text = "\n\n".join(path.read_text(encoding="utf-8") for path in notices).replace("-->", "--&gt;")
     markup = markup.replace("</head>", f"<!-- Bundled assets license notices\n{license_text}\n-->\n</head>")
-    blocks = [read(path) for path in ("interactions.js", "pcb-explorer.js", "verdyra.js")] + [ROUTER]
+    blocks = [read(path) for path in script_paths] + [ROUTER]
     if any(re.search(r"</script", block, re.IGNORECASE) for block in blocks):
         raise ValueError("A script contains an HTML end tag and cannot be inlined")
     scripts = "".join(f"<script>\n{block}\n</script>\n" for block in blocks)

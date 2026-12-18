@@ -1,0 +1,86 @@
+.day-lab {
+  --day-shadow: #306249;
+  --day-step: #ecefe7;
+  padding: clamp(0.9rem, 2.5vw, 1.9rem);
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--case-line);
+}
+.day-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.day-heading h3 { color: var(--stage); font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--serif); letter-spacing: -0.04em; }
+.day-heading span, .day-lab > p { font-size: 0.94rem; color: var(--muted); }
+.day-lab > p { margin-top: 0.6rem; }
+.day-scroll { overflow-x: auto; margin-block: 1rem; padding: 0.3rem; }
+#daycraft-week {
+  display: grid;
+  min-width: 55rem;
+  grid-template-columns: 3.1rem repeat(12, 1fr);
+  grid-template-rows: 1.8rem repeat(7, 2.85rem);
+  align-items: center;
+  border-bottom: 1px solid var(--case-line);
+  background: repeating-linear-gradient(to top, var(--day-step) 0 1px, transparent 1px 2.85rem);
+}
+#daycraft-week span { color: var(--muted); font-size: 0.85rem; padding-left: 0.3rem; }
+#daycraft-week span:nth-of-type(n+13) { font-weight: 600; position: sticky; left: 0; z-index: 1; background: var(--surface); line-height: 2.7rem; }
+.day-slot {
+  --block: #e3edc5;
+  --edge: #779c2f;
+  cursor: pointer;
+  text-align: left;
+  background: var(--block);
+  color: var(--ink);
+  border: none;
+  border-left: 3px solid var(--edge);
+  border-radius: 0.3rem;
+  font: 600 0.875rem/1.25 var(--sans);
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 0.45rem;
+  margin: 0.22rem;
+  transition: box-shadow 200ms, transform 200ms;
+}
+.day-slot[data-color="violet"] { --block: #e7e2f7; --edge: #8c75bc; }
+.day-slot[data-color="sky"] { --block: #d4ecf4; --edge: #538ca6; }
+.day-slot[data-color="amber"] { --block: #faedcf; --edge: #ac7829; }
+.day-slot[data-color="coral"] { --block: #f8ded7; --edge: #bf7263; }
+.day-slot:hover { transform: translateY(-2px); }
+.day-slot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--day-shadow); }
+#daycraft-edit { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr 1fr auto; gap: 0.8rem; align-items: end; }
+#daycraft-edit label { min-width: 0; font-size: 0.9rem; font-weight: 600; }
+#daycraft-edit select { display: block; margin-top: 0.25rem; padding-inline: 0.45rem; width: 100%; height: 2.9rem; border-radius: 0.4rem; border: 1px solid var(--case-line); background: var(--paper); font: 400 1rem var(--sans); color: var(--ink); }
+#daycraft-feedback { min-height: 1.7em; color: var(--case-accent); font-weight: 600; }
+.day-map { display: grid; grid-template-columns: 2.5rem 1fr; min-width: 58rem; }
+#daycraft-calendar, .day-labels { display: grid; grid-template-rows: 1.55rem repeat(7, 1fr); gap: 0.22rem; color: var(--muted); font-size: 0.77rem; line-height: 1.15; }
+#daycraft-calendar { grid-template-columns: repeat(53, minmax(0,1fr)); }
+.day-labels { align-items: center; position: sticky; left: 0; background: var(--surface); }
+.day-labels span:nth-child(1) { grid-row: 2; }
+.day-labels span:nth-child(2) { grid-row: 4; }
+.day-labels span:nth-child(3) { grid-row: 6; }
+.day-labels span:nth-child(4) { grid-row: 8; }
+#daycraft-calendar button, .day-legend i { padding: 0; aspect-ratio: 1; background: var(--day-step); border: 0; border-radius: 20%; }
+#daycraft-calendar button { cursor: pointer; transition: transform 140ms; }
+#daycraft-calendar button:hover { transform: scale(1.22); }
+#daycraft-calendar [aria-pressed="true"] { box-shadow: 0 0 0 1px var(--surface), 0 0 0 3px var(--ink); }
+#daycraft-calendar [data-level="1"], .day-legend i:nth-of-type(2) { background: #dae9ad; }
+#daycraft-calendar [data-level="2"], .day-legend i:nth-of-type(3) { background: #a3c45d; }
+#daycraft-calendar [data-level="3"], .day-legend i:nth-of-type(4) { background: #699024; }
+#daycraft-calendar [data-level="4"], .day-legend i:nth-of-type(5) { background: #37551f; }
+.day-legend { display: inline-flex; align-items: center; gap: 0.24rem; }
+.day-legend i { width: 0.95rem; }
+#daycraft-date { color: var(--stage); }
+@media (max-width: 55rem) {
+  #daycraft-edit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #daycraft-edit button { grid-column: 1 / -1; }
+}
+@media (min-width: 69rem) {
+  .day-scroll-hint { display: none; }
+}
+@media (pointer: coarse) {
+  .day-map { min-width: 98rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-slot:hover, #daycraft-calendar button:hover { transform: none; }
+}

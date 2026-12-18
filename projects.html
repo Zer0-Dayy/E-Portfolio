@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Six engineering and software projects by Mohamed Aziz Missaoui.">
+  <meta name="description" content="Explore Mohamed Aziz Missaoui’s electronics, embedded systems, mechanical designs and self-hosted applications by project or skill.">
   <title>Projects | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="legacy-links.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script src="projects.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip To Content</a>
@@ -25,61 +27,191 @@
         <p class="hero-lead">Circuits, enclosures, and firmware from my workbench, alongside the software I build for everyday use.</p>
       </div>
     </header>
-    <div class="wrap project-grid" data-project-index>
-      <article class="project-card theme-hydro" data-project-card id="card-hydroponics">
-        <a class="card-visual" href="projects/hydroponics.html" aria-label="View Verdyra"><img src="assets/hydroponics-pcb.webp" width="1600" height="960" alt="Top view of the green Rev 2.0 controller PCB" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Electronics &amp; embedded systems</p>
-          <h2>Verdyra</h2>
-          <p>An ESP32-S3 controller that monitors a hydroponic garden and switches the grow lamp as light levels change.</p>
-          <a class="learn-link" href="projects/hydroponics.html" data-case-link aria-label="Learn more about Verdyra">Learn More</a>
+    <div class="wrap" data-project-index>
+      <div class="project-tools">
+        <div class="project-filters" role="group" aria-label="Filter projects by field" hidden>
+          <button type="button" data-field="all" aria-pressed="true">All</button>
+          <button type="button" data-field="embedded" aria-pressed="false">Embedded Systems</button>
+          <button type="button" data-field="electronics" aria-pressed="false">Electronics</button>
+          <button type="button" data-field="software" aria-pressed="false">Software</button>
+          <button type="button" data-field="mechanical" aria-pressed="false">Mechanical Design</button>
+          <span class="sr-only" id="project-count" role="status"></span>
         </div>
-      </article>
-      <article class="project-card theme-locker" data-project-card id="card-droplock">
-        <a class="card-visual" href="projects/droplock.html" aria-label="View DropLock"><img src="assets/droplock.webp" width="1450" height="967" alt="DropLock locker hardware beside the booking and operator screens" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Embedded systems &amp; web</p>
-          <h2>DropLock</h2>
-          <p>A Raspberry Pi locker that verifies parcel drop-off and pickup.</p>
-          <a class="learn-link" href="projects/droplock.html" data-case-link aria-label="Learn more about DropLock">Learn More</a>
+        <a class="text-link" href="#project-skills">Browse by skill <span aria-hidden="true">↓</span></a>
+      </div>
+      <div id="project-groups">
+        <section class="catalog-group" id="catalog-hardware" aria-labelledby="catalog-hardware-title">
+          <h2 id="catalog-hardware-title">Hardware and firmware</h2>
+          <div class="project-grid">
+            <article class="project-card theme-hydro" data-project-card="embedded electronics mechanical software" id="card-hydroponics">
+              <a class="card-visual" href="projects/hydroponics.html" aria-label="View Verdyra"><img src="assets/hydroponics-pcb.webp" width="1600" height="960" alt="Top view of the green Rev 2.0 controller PCB" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Project lead · In progress</p>
+                <h3><a href="projects/hydroponics.html" data-case-link>Verdyra</a></h3>
+                <p>I designed seven sensor interfaces for a hydroponic controller. The Rev 2.0 backup circuit powers four of them during an outage.</p>
+                <div class="project-stack">ESP32-S3 · KiCad · FreeRTOS</div>
+                <div class="card-actions">
+                  <a href="projects/hydroponics.html" aria-label="View Verdyra case study">Case study</a>
+                  <a href="projects/hydroponics.html#power-mode">Switch power <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card theme-locker" data-project-card="embedded electronics mechanical software" id="card-droplock">
+              <a class="card-visual" href="projects/droplock.html" aria-label="View DropLock"><img src="assets/droplock.webp" width="1450" height="967" alt="DropLock locker hardware beside the booking and operator screens" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Project lead · Prototype</p>
+                <h3><a href="projects/droplock.html" data-case-link>DropLock</a></h3>
+                <p>I built the booking API and tablet workflow for a parcel locker. Our five-person team won a University Best Project Award.</p>
+                <div class="project-stack">Raspberry Pi · FastAPI · MQTT</div>
+                <div class="card-actions">
+                  <a href="projects/droplock.html" aria-label="View DropLock case study">Case study</a>
+                  <a href="projects/droplock.html#locker-journey">Follow a parcel <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card theme-rover" data-project-card="embedded electronics mechanical" id="card-homeguard">
+              <a class="card-visual" href="projects/homeguard.html" aria-label="View HomeGuard"><img src="assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Black HomeGuard rover with front ultrasonic sensors" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Project lead · Prototype</p>
+                <h3><a href="projects/homeguard.html" data-case-link>HomeGuard</a></h3>
+                <p>I wrote the firmware for a rover that avoids obstacles and measures air quality. We placed first in our real-time systems course.</p>
+                <div class="project-stack">STM32F439 · C · FreeRTOS</div>
+                <div class="card-actions">
+                  <a href="projects/homeguard.html" aria-label="View HomeGuard case study">Case study</a>
+                  <a href="projects/homeguard.html#rover-motion">Steer the rover <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card theme-library" data-project-card="embedded" id="card-stm-open-library">
+              <a class="card-visual" href="projects/stm-open-library.html" aria-label="View STM-Open-Library">
+                <svg class="firmware-thumb" viewBox="0 0 516 300" aria-hidden="true">
+                  <defs><pattern id="scope-grid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M0 24V0H24" fill="none" stroke="#38574e"/></pattern></defs>
+                  <rect width="516" height="300" fill="#18372f"/>
+                  <rect width="516" height="300" fill="url(#scope-grid)"/>
+                  <g fill="#dec28c" font-weight="600" font-size="18">
+                    <text x="30" y="74">TRIG</text><text x="30" y="156">ECHO</text><text x="30" y="238">PWM</text>
+                  </g>
+                  <g stroke="#9ceed1" fill="none" stroke-width="3" stroke-linejoin="round">
+                    <path d="M110 89H145V49H161V89H486"/>
+                    <path d="M110 171H185V131H366V171H486"/>
+                    <path d="M110 253H136V213H168V253H216V213H248V253H296V213H328V253H376V213H408V253H456V213H486"/>
+                  </g>
+                </svg>
+              </a>
+              <div class="card-body">
+                <p class="eyebrow">Author · Published</p>
+                <h3><a href="projects/stm-open-library.html" data-case-link>STM-Open-Library</a></h3>
+                <p>I published five reusable drivers with wiring guides and C examples for sensors, Wi-Fi and stepper motors.</p>
+                <div class="project-stack">STM32 HAL · UART · PWM</div>
+                <div class="card-actions">
+                  <a href="projects/stm-open-library.html" aria-label="View STM-Open-Library case study">Case study</a>
+                  <a href="projects/stm-open-library.html#stm-timing">Explore timing <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card theme-lockx" data-project-card="embedded electronics software" id="card-lockx">
+              <a class="card-visual" href="projects/lockx.html" aria-label="View LockX"><img src="assets/lockx-locker.webp" width="1536" height="1024" alt="LockX locker with a keypad and RFID reader beside a laptop displaying the locker dashboard" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Project lead · Prototype</p>
+                <h3><a href="projects/lockx.html" data-case-link>LockX</a></h3>
+                <p>I led the five-person team behind this PIN-operated locker. We won a University Best Project Award and carried the booking workflow into DropLock.</p>
+                <div class="project-stack">ESP32 · Flask · MySQL</div>
+                <div class="card-actions">
+                  <a href="projects/lockx.html" aria-label="View LockX case study">Case study</a>
+                  <a href="projects/lockx.html#lockx-access">See access control <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="catalog-group" id="catalog-apps" aria-labelledby="catalog-apps-title">
+          <h2 id="catalog-apps-title">Self-hosted applications</h2>
+          <p class="lede-small">I run both apps on CasaOS. Each uses a Flask server and a SQLite database, with Docker images for AMD64 and ARM64 machines.</p>
+          <div class="project-grid">
+            <article class="project-card theme-day" data-project-card="software" id="card-daycraft">
+              <a class="card-visual" href="projects/daycraft.html" aria-label="View Daycraft"><img src="assets/daycraft-schedule.webp" width="1480" height="1050" alt="Daycraft weekly timetable with color-coded study, lab and training sessions" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Developer · Released v2.1.0</p>
+                <h3><a href="projects/daycraft.html" data-case-link>Daycraft</a></h3>
+                <p>I built a weekly timetable editor and a habit tracker that shows a year of completions in one view.</p>
+                <div class="project-stack">Flask · SQLite · Docker</div>
+                <div class="card-actions">
+                  <a href="projects/daycraft.html" aria-label="View Daycraft case study">Case study</a>
+                  <a href="projects/daycraft.html#daycraft-builder">Edit a timetable <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card theme-gym" data-project-card="software" id="card-gymcraft">
+              <a class="card-visual" href="projects/gymcraft.html" aria-label="View Gymcraft"><img src="assets/gymcraft-plan.webp" width="1440" height="960" alt="Gymcraft workout planner with an example training week" loading="lazy"></a>
+              <div class="card-body">
+                <p class="eyebrow">Developer · Released v1.0.6</p>
+                <h3><a href="projects/gymcraft.html" data-case-link>Gymcraft</a></h3>
+                <p>I built a four-week workout planner that fits sessions to available time and equipment, with a mobile log for the gym.</p>
+                <div class="project-stack">Flask · SQLite · Docker</div>
+                <div class="card-actions">
+                  <a href="projects/gymcraft.html" aria-label="View Gymcraft case study">Case study</a>
+                  <a href="projects/gymcraft.html#gym-planner">Plan a workout <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section id="project-skills" aria-labelledby="project-skills-heading" data-tabs>
+        <h2 id="project-skills-heading">Skills in practice</h2>
+        <div class="skill-tabs" data-tab-list role="tablist" aria-label="Skills" hidden>
+          <button type="button" role="tab" id="skill-tab-rtos" aria-controls="skill-rtos">FreeRTOS</button>
+          <button type="button" role="tab" id="skill-tab-pcb" aria-controls="skill-pcb">KiCad</button>
+          <button type="button" role="tab" id="skill-tab-python" aria-controls="skill-python">Python &amp; Flask</button>
+          <button type="button" role="tab" id="skill-tab-hal" aria-controls="skill-hal">STM32 HAL</button>
+          <button type="button" role="tab" id="skill-tab-docker" aria-controls="skill-docker">Docker</button>
+          <button type="button" role="tab" id="skill-tab-cad" aria-controls="skill-cad">Mechanical design</button>
         </div>
-      </article>
-      <article class="project-card theme-rover" data-project-card id="card-homeguard">
-        <a class="card-visual" href="projects/homeguard.html" aria-label="View HomeGuard"><img src="assets/homeguard-robot-1200.webp" width="1200" height="760" alt="Black HomeGuard rover with front ultrasonic sensors" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Robotics &amp; firmware</p>
-          <h2>HomeGuard</h2>
-          <p>An STM32 rover that steers around obstacles and measures indoor air.</p>
-          <a class="learn-link" href="projects/homeguard.html" data-case-link aria-label="Learn more about HomeGuard">Learn More</a>
+        <div class="skill-examples" id="skill-rtos" aria-labelledby="skill-tab-rtos">
+          <div><p class="eyebrow">FreeRTOS</p><h3>Scheduling work across tasks</h3></div>
+          <ul>
+            <li><a href="projects/hydroponics.html#rtos"><strong>Verdyra</strong> Keep sampling while a network connection retries.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/homeguard.html#rover-motion"><strong>HomeGuard</strong> Coordinate distance checks and motor steps.<span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-      </article>
-      <article class="project-card theme-library" data-project-card id="card-stm-open-library">
-        <a class="card-visual" href="projects/stm-open-library.html" aria-label="View STM-Open-Library"><div class="firmware-thumb" aria-hidden="true"><span>STM32 HAL</span><span>I²C · TIMER · ADC · UART</span><code>void HAL_TIM_IC_CaptureCallback(…)</code></div></a>
-        <div class="card-body">
-          <p class="eyebrow">Open-source firmware</p>
-          <h2>STM-Open-Library</h2>
-          <p>Five STM32 HAL drivers with wiring guides and C examples.</p>
-          <a class="learn-link" href="projects/stm-open-library.html" data-case-link aria-label="Learn more about STM-Open-Library">Learn More</a>
+        <div class="skill-examples" id="skill-pcb" aria-labelledby="skill-tab-pcb">
+          <div><p class="eyebrow">KiCad</p><h3>Designing a serviceable circuit board</h3></div>
+          <ul>
+            <li><a href="projects/hydroponics.html#pcb-explorer"><strong>Board layout</strong> Inspect the ESP32-S3, sensor inputs and power paths on Verdyra.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/hydroponics.html#copper-routing"><strong>Copper routing</strong> Compare both copper layers and review the board checks.<span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-      </article>
-      <article class="project-card theme-lockx" data-project-card id="card-lockx">
-        <a class="card-visual" href="projects/lockx.html" aria-label="View LockX"><img src="assets/lockx-locker.webp" width="1536" height="1024" alt="LockX locker with a keypad and RFID reader beside a laptop displaying the locker dashboard" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">IoT prototype</p>
-          <h2>LockX</h2>
-          <p>An ESP32 locker for rentable storage and the first generation of DropLock.</p>
-          <a class="learn-link" href="projects/lockx.html" data-case-link aria-label="Learn more about LockX">Learn More</a>
+        <div class="skill-examples" id="skill-python" aria-labelledby="skill-tab-python">
+          <div><p class="eyebrow">Python &amp; Flask</p><h3>Building tools for daily use</h3></div>
+          <ul>
+            <li><a href="projects/daycraft.html#daycraft-builder"><strong>Daycraft</strong> Edit a timetable and track habits by date.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/gymcraft.html#gym-planner"><strong>Gymcraft</strong> Plan training around equipment and time limits.<span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-      </article>
-      <article class="project-card theme-day" data-project-card id="card-daycraft">
-        <a class="card-visual" href="projects/daycraft.html" aria-label="View Daycraft"><img src="assets/daycraft-schedule.webp" width="1480" height="1050" alt="Daycraft schedule and day progress with example data" loading="lazy"></a>
-        <div class="card-body">
-          <p class="eyebrow">Self-hosted software</p>
-          <h2>Daycraft</h2>
-          <p>A local-first checklist for repeating tasks, habits, and a year of activity.</p>
-          <a class="learn-link" href="projects/daycraft.html" data-case-link aria-label="Learn more about Daycraft">Learn More</a>
+        <div class="skill-examples" id="skill-hal" aria-labelledby="skill-tab-hal">
+          <div><p class="eyebrow">STM32 HAL</p><h3>Controlling hardware with timers</h3></div>
+          <ul>
+            <li><a href="projects/stm-open-library.html#stm-timing"><strong>STM-Open-Library</strong> Inspect a UART frame, echo pulse and PWM cycle.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/homeguard.html#rover-motion"><strong>HomeGuard</strong> Use ultrasonic echoes to decide when to steer.<span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-      </article>
+        <div class="skill-examples" id="skill-docker" aria-labelledby="skill-tab-docker">
+          <div><p class="eyebrow">Docker</p><h3>Running software on a home server</h3></div>
+          <ul>
+            <li><a href="projects/daycraft.html#daycraft-docker"><strong>Daycraft</strong> Keep the SQLite database when replacing a container.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/gymcraft.html#gym-docker"><strong>Gymcraft</strong> Build images for AMD64 and ARM64 on a release tag.<span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+        <div class="skill-examples" id="skill-cad" aria-labelledby="skill-tab-cad">
+          <div><p class="eyebrow">Mechanical design</p><h3>Fitting electronics inside printed parts</h3></div>
+          <ul>
+            <li><a href="projects/hydroponics.html#hardware-explorer"><strong>Verdyra</strong> Inspect the two-piece controller enclosure and sensor housing.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/droplock.html#locker-hardware"><strong>DropLock</strong> Explore how individual parts fit around the locker hardware.<span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/homeguard.html#rover-hardware"><strong>HomeGuard</strong> Open the rover chassis and inspect its cover.<span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+      </section>
     </div>
   </main>
   <footer class="site-footer">

@@ -7,8 +7,10 @@
   <title>DropLock | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../field-demos.css">
   <script src="../interactions.js" defer></script>
   <script src="../pcb-explorer.js" defer></script>
+  <script src="../field-demos.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#droplock">Skip To Content</a>
@@ -50,7 +52,7 @@
           <li><strong>Recipient</strong><span>Receives a pickup QR once the drop-off is verified.</span></li>
         </ol>
         <p><a class="text-link" href="https://github.com/Zer0-Dayy/DropLock/tree/master/System-Architecture">System architecture and full sequence diagrams</a></p>
-        <div class="locker-walkthrough">
+        <div class="locker-walkthrough" id="locker-journey">
           <figure class="case-figure case-figure--locker">
             <div class="locker-photo">
               <div class="locker-image-plane">
@@ -73,10 +75,47 @@
               <button class="flow-tab" type="button" role="tab" id="tab-locker-verify" aria-controls="step-locker-verify" data-part="Admin dashboard" data-x="37%" data-y="49%"><span>Verify</span></button>
               <button class="flow-tab" type="button" role="tab" id="tab-locker-pickup" aria-controls="step-locker-pickup" data-part="Pickup door" data-x="74%" data-y="52.5%"><span>Pick Up</span></button>
             </div>
+            <div class="parcel-demo" data-stage="book" hidden>
+              <svg viewBox="0 0 300 176" aria-hidden="true">
+                <defs>
+                  <pattern id="parcel-code" width="17" height="17" patternUnits="userSpaceOnUse" fill="#4e311b">
+                    <path d="M0 0h9v5H0zM9 5h4v8h-4zM4 13h5v4H4zM13 0h4v5h-4z"/>
+                  </pattern>
+                </defs>
+                <rect x="12" y="24" width="76" height="128" rx="10" fill="#201911" stroke="#efc394" stroke-width="2"/>
+                <rect x="18" y="39" width="64" height="98" rx="4" fill="#fff5dc"/>
+                <path d="M43 32h14m-12 112h10" stroke="#efc394" stroke-width="3" stroke-linecap="round"/>
+                <g class="parcel-qr">
+                  <rect x="23" y="51" width="54" height="54" fill="url(#parcel-code)"/>
+                  <path d="M25 53h12v12H25zM63 53h12v12H63zM25 91h12v12H25z" stroke="#4e311b" stroke-width="4" fill="#fff5dc"/>
+                  <path class="parcel-laser" d="M17 50h66" stroke="#dc5120" stroke-width="4"/>
+                </g>
+                <path class="parcel-sign" d="M24 95q14-53 21-37t-16 33q-4 9 12 4t14-18t-2 11t18-2" pathLength="1" stroke="#794b24" stroke-width="3" fill="none"/>
+                <path d="M33 121h34" stroke="#794b24" stroke-linecap="round" stroke-width="6"/>
+                <path d="M98 85h54m-7 -7 7 7-7 7" stroke="#efc394" stroke-width="2" fill="none" stroke-dasharray="6 4" class="parcel-signal"/>
+                <rect x="166" y="14" width="120" height="148" rx="6" fill="#926435" stroke="#efc394" stroke-width="2"/>
+                <rect x="176" y="25" width="100" height="126" fill="#2b1d11"/>
+                <path d="M184 142h84" stroke="#efc394" stroke-width="4"/>
+                <g class="parcel-box">
+                  <path d="M191 83h70v55h-70z" fill="#dda164"/>
+                  <path d="M219 83h14v22h-14z" fill="#f8d7a2"/>
+                  <rect x="237" y="116" width="15" height="12" fill="#fff5dc"/>
+                </g>
+                <g class="parcel-door">
+                  <rect x="176" y="25" width="100" height="126" fill="#eed6b2" stroke="#4e311b" stroke-width="2"/>
+                  <path d="M208 42h36m-36 7h36m-36 7h36m19 22v21" stroke="#4e311b" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <dl>
+                <dt>Access</dt><dd id="parcel-access">Courier QR issued</dd>
+                <dt>Door</dt><dd id="parcel-door-state">Locked</dd>
+                <dt>Parcel</dt><dd id="parcel-load">Awaiting delivery</dd>
+              </dl>
+            </div>
             <div class="flow-panels">
               <section class="flow-panel" id="step-locker-book" aria-labelledby="tab-locker-book">
                 <h4>Book a delivery</h4>
-                <p>The booking website connects to the FastAPI service to create a locker booking.</p>
+                <p>The customer selects locker delivery at checkout. The store books a locker through FastAPI and gives the courier a delivery QR code.</p>
               </section>
               <section class="flow-panel" id="step-locker-scan" aria-labelledby="tab-locker-scan">
                 <h4>Scan for access</h4>
@@ -84,13 +123,14 @@
               </section>
               <section class="flow-panel" id="step-locker-verify" aria-labelledby="tab-locker-verify">
                 <h4>Check door state and weight</h4>
-                <p>The tablet records a signature and checks the closed-door event and load-cell reading before completing drop-off.</p>
+                <p>The courier signs, loads the parcel and closes the door. Only a recorded signature, a closed door and a matching weight release the pickup QR code.</p>
               </section>
               <section class="flow-panel" id="step-locker-pickup" aria-labelledby="tab-locker-pickup">
                 <h4>Verify pickup</h4>
-                <p>The recipient uses QR access to collect the parcel. Weight sensing gives the system a way to check that the parcel was removed.</p>
+                <p>The recipient scans a separate pickup QR code. The door opens for collection, and the load cell can confirm the parcel has been removed.</p>
               </section>
             </div>
+            <p class="parcel-note">The animation condenses each exchange into a few seconds.</p>
             <span class="sr-only" data-flow-status aria-live="polite"></span>
           </section>
         </div>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local-first checklist for repeating tasks, habits, and a year of activity.">
+  <meta name="description" content="A weekly timetable and daily habit tracker that runs on a home server.">
   <title>Daycraft | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
-
+  <link rel="stylesheet" href="../daycraft.css">
+  <script src="../daycraft.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#daycraft">Skip To Content</a>
@@ -25,29 +26,83 @@
         <div class="case-intro">
           <p class="eyebrow">Self-hosted software</p>
           <h1>Daycraft</h1>
-          <p class="hero-lead">A local-first checklist for repeating tasks, habits, and a year of activity.</p>
-          <p class="case-meta"><span>Personal project · v1.0.1</span><span>Nov 2026</span></p>
+          <p class="hero-lead">A weekly timetable and daily habit tracker that runs on a home server.</p>
+          <p class="case-meta"><span>Personal project</span><span>v2.1.0</span><span>CasaOS</span></p>
           <a class="button button-primary" href="https://github.com/Zer0-Dayy/Daycraft">View Repository</a>
         </div>
-        <figure class="project-figure"><img src="../assets/daycraft-schedule.webp" width="1480" height="1050" alt="The Daycraft schedule, showing an example recurring bench session and day progress" fetchpriority="high"><figcaption>Daycraft running locally with example tasks and habits.</figcaption></figure>
+        <figure class="project-figure"><img src="../assets/daycraft-schedule.webp" width="1480" height="1050" alt="Daycraft weekly timetable with color-coded study, lab and training sessions above today’s habit checklist" fetchpriority="high"><figcaption>Daycraft v2.1.0 running locally with an example week.</figcaption></figure>
       </div>
     </header>
     <div class="wrap case-body">
 
       <section class="editorial-split">
-        <h2>Repeat the schedule. Keep each day’s progress.</h2>
-        <div class="prose"><p>I built Daycraft for a home server so I could keep recurring tasks and habits in one checklist. An item can repeat daily or on selected weekdays, and checking a subtask only affects the selected date.</p>
-        <p>Daycraft records the checklist as it appeared when you started it. Editing a recurring item later preserves the checklist and progress for dates already in use.</p></div>
+        <h2>A plan for the week, a record for each day</h2>
+        <div class="prose">
+          <p>I built Daycraft to plan around classes, lab work and training. A lab session repeats at the same time every week. Updating my lab notebook is a habit I can check off once a day.</p>
+          <p>I store the timetable separately from habit completions. Moving a lab session leaves the record of what I finished that day intact.</p>
+        </div>
       </section>
-      <section class="story-section">
-        <h2>From checklist to activity history</h2>
-        <ol class="sequence three" aria-label="Daycraft workflow"><li><strong>Schedule a bench session</strong><span>Choose Monday, Wednesday, and Friday and add subtasks.</span></li><li><strong>Work through the list</strong><span>Check each subtask. Completing all of them completes that occurrence.</span></li><li><strong>Review activity</strong><span>Open a day from the yearly grid to see what you finished.</span></li></ol>
-        <figure class="project-figure"><img src="../assets/daycraft-activity.webp" width="1480" height="672" alt="Daycraft year-long activity grid with shaded squares for days with completed example items" loading="lazy"><figcaption>Year view with seeded example data. Darker cells show more completed items that day.</figcaption></figure>
+
+      <section class="story-section" id="daycraft-builder" aria-labelledby="daycraft-builder-title">
+        <h2 id="daycraft-builder-title">Schedule Builder</h2>
+        <p class="lede-small">The timetable starts on Monday. In Daycraft I can zoom in, resize blocks and copy sessions to other days. The server checks for overlaps and rejects an older draft if another tab has already saved a change.</p>
+        <div class="day-lab" id="daycraft-sample" hidden>
+          <div class="day-heading">
+            <h3>Plan a sample week</h3>
+            <button class="button button-quiet" id="daycraft-reset" type="button">Reset week</button>
+          </div>
+          <p>Select a block to move or resize it. Changes stay on this page.<span class="day-scroll-hint"> Scroll sideways for later hours.</span></p>
+          <div class="day-scroll" tabindex="0" role="group" aria-label="Sample weekly timetable, scroll sideways to see all hours">
+            <div id="daycraft-week"></div>
+          </div>
+          <form id="daycraft-edit">
+            <label>Session<select name="session"></select></label>
+            <label>Day<select name="weekday"></select></label>
+            <label>Start<select name="start"></select></label>
+            <label>Duration<select name="duration"></select></label>
+            <button class="button button-primary" type="submit">Apply change</button>
+          </form>
+          <p id="daycraft-feedback" role="status"></p>
+        </div>
       </section>
-      <section class="editorial-split"><h2>Built for a home server</h2><div class="prose"><p>The Flask app stores tasks and history in a SQLite database on a Docker volume. The tagged v1.0.1 release publishes AMD64 and ARM64 images for CasaOS, with a Compose file and a configurable timezone for date rollover.</p><p><a class="text-link" href="https://github.com/Zer0-Dayy/Daycraft/tree/v1.0.1">v1.0.1 installation guide</a></p></div></section>
+
+      <section class="story-section" id="daycraft-flow" aria-labelledby="daycraft-flow-title">
+        <h2 id="daycraft-flow-title">Flow State</h2>
+        <p class="lede-small">Each square counts the habits completed on one day. A checklist with several subtasks counts as one habit when all its steps are done. At midnight in the home server’s configured time zone, the day’s record closes.</p>
+        <figure class="project-figure" id="daycraft-static">
+          <img src="../assets/daycraft-activity.webp" width="1480" height="672" alt="Daycraft activity screen with 1,426 habit completions over 365 example days" loading="lazy">
+          <figcaption>Daycraft’s activity view with example data.</figcaption>
+        </figure>
+        <div class="day-lab" id="daycraft-history" hidden>
+          <div class="day-heading">
+            <h3>1,426 habits completed</h3>
+            <span>365 days of example data</span>
+          </div>
+          <p>Select a date or use the arrow keys to explore the year.<span class="day-scroll-hint"> Scroll sideways for later months.</span></p>
+          <div class="day-scroll">
+            <div class="day-map">
+              <div class="day-labels" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span></div>
+              <div id="daycraft-calendar" role="group" aria-label="Completions by date"></div>
+            </div>
+          </div>
+          <div class="day-heading">
+            <strong id="daycraft-date" role="status"></strong>
+            <span class="day-legend" aria-label="Scale from zero to eight or more habits">0 <i></i><i></i><i></i><i></i><i></i> 8+</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-split story-section">
+        <h2 id="daycraft-docker">Built for a home server</h2>
+        <div class="prose">
+          <p>I packaged Daycraft as a single Docker container for AMD64 and ARM64. Flask reads the timetable, habits and history from a SQLite database on a persistent volume. I can replace the container and keep the same records.</p>
+          <p>The tracker has no login. I designed it for a trusted home network. GitHub Actions checks the code and publishes Docker images for tagged releases.</p>
+          <p><a class="text-link" href="https://github.com/Zer0-Dayy/Daycraft/tree/v2.1.0#install-on-casaos">v2.1.0 installation guide</a></p>
+        </div>
+      </section>
       <nav class="project-pager" aria-label="More projects">
         <a class="text-link" href="../projects.html">All Projects</a>
-        <a class="text-link" href="hydroponics.html">Next Project · Verdyra</a>
+        <a class="text-link" href="gymcraft.html">Next Project · Gymcraft</a>
       </nav>
     </div>
   </main>
