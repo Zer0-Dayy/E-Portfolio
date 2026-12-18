@@ -9,19 +9,31 @@ The portfolio is a static site with no runtime dependencies. GitHub Pages serves
 | Path | Contents |
 | --- | --- |
 | `index.html`, `projects.html`, `cv.html` | About, project index, and CV with a PDF download |
-| `projects/*.html` | Six case studies with project media, technical notes, and source links |
+| `projects/*.html` | Seven case studies with project media, technical notes, and source links |
 | `styles.css` | Shared design, project palettes, responsive layouts, and CV print styles |
 | `interactions.js`, `pcb-explorer.js` | Accessible tabs and walkthroughs, with models loaded when a visitor selects 3D View |
+| `projects.js` | Field filters on the Projects page. Skills use the shared tabs in `interactions.js` |
+| `daycraft.js`, `gymcraft.js` | Self-hosted app previews with in-memory sample data |
+| `field-demos.js`, `timing.js` | HomeGuard motion, DropLock parcel handoff and STM32 signal diagrams |
+| `verdyra.js` | Verdyra power switch, FreeRTOS timeline, bench charts and energy estimates |
 | `dist/*.html`, `legacy-*.js` | Redirects for the former paths and project bookmarks |
 | `tools/pcb-renderer.js` | Source for the shared PCB and CAD renderer bundled in `assets/pcb-renderer.js` |
 
 The header and footer markup are repeated so each page works independently. Keep their links consistent. Use globally unique IDs across the HTML pages because the offline export combines their contents. In a `data-tabs` group each button's `aria-controls` identifies its panel. Keep the descriptions and images in the HTML so they are available with JavaScript disabled.
 
-HomeGuard field media and the hydroponics simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft images show the local application populated with example data.
+HomeGuard field media and the Verdyra simulator screenshot come from the teams’ project materials. The LockX figures are excerpts from the team’s presentation. The Daycraft and Gymcraft images show local installations populated with example data. The schedule and activity previews follow [Daycraft v2.1.0](https://github.com/Zer0-Dayy/Daycraft/tree/v2.1.0). The one-session generator uses the Full body A routine and exercise catalog from [Gymcraft v1.0.6](https://github.com/Zer0-Dayy/Gymcraft/tree/5454215). The portfolio stores no visitor schedules or workout history.
+
+When adding a case study, add its card to `projects.html` with space-separated field keys in `data-project-card`. Include links from the relevant skills and update the project navigation. Reference local stylesheets and deferred scripts from the page head. The offline builder collects shared files once and skips the legacy redirect scripts.
+
+## Verdyra figures
+
+The power diagram follows slides 20–21 of the Verdyra keynote. The switch simulates the [optional firmware policy](https://github.com/Zer0-Dayy/Verdyra/blob/main/Firmware/README.md#power-and-safety-policy). The first physical handover briefly reset the controller.
+
+The [bench notes](https://github.com/Zer0-Dayy/Verdyra/blob/278e78a/Firmware/docs/bench-notes.md) document the startup and water tests. Slides 42–43 give the peak startup delays of 109.8 ms and 167 µs. Slides 26–27 compare the ranges of the three TDS estimates. Slide 41 models four assumed average currents for the ESP32 supply. Annual kWh equals current in mA × 5 V × 8,760 hours ÷ 1,000,000. Keep these projections separate from bench results.
 
 ## Update the models
 
-The PCB explorer, copper comparison, and service map use [KiCad Rev 2.0](https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design). The PCB’s 2D coordinates are percentages of the top-view image. The image spans 180 × 108 mm from board coordinate (58 mm, 45.25 mm) at its top left. The 3D markers reference KiCad component names or fall back to board coordinates in millimeters.
+The PCB explorer, copper comparison, and service map use [KiCad Rev 2.0](https://github.com/Zer0-Dayy/Verdyra/tree/04319934d3b6547c298da08704d0d02fffbf8fba/PCB%20Design). The PCB’s 2D coordinates are percentages of the top-view image. The image spans 180 × 108 mm from board coordinate (58 mm, 45.25 mm) at its top left. The 3D markers reference KiCad component names or fall back to board coordinates in millimeters.
 
 To replace the PCB model, export a GLB from KiCad 10 with the board origin at X = 0 mm and Y = 0 mm. Preserve component names and use `python3 tools/pack_board_model.py board.glb assets/pcb-model.js`. Include `--light-model board-light.glb` when a lighter software-rendering model is available.
 

@@ -4,7 +4,7 @@ The web models use the following source geometry. The conversion retains each me
 
 | Viewer | Source revision | Repository license |
 | --- | --- | --- |
-| Hydroponics controller shell and sensor housing | [17 STLs and assembly guides](https://github.com/Zer0-Dayy/Hydroponics-Monitoring-System/tree/4c295cef469616ad3cf2db0709e4a1d20e422c15/3D%20Models) | [GPL-3.0](Hydroponics-LICENSE) |
+| Verdyra controller shell and sensor housing | [17 STLs and assembly guides](https://github.com/Zer0-Dayy/Verdyra/tree/4c295cef469616ad3cf2db0709e4a1d20e422c15/3D%20Models) | [GPL-3.0](Hydroponics-LICENSE) |
 | DropLock printable parts | [Seven 3MFs](https://github.com/Zer0-Dayy/DropLock/tree/6a299a8c9851ddc57b5464bfe8a9ac71d1bc631e/3D%20Models) | [MIT](DropLock-LICENSE) |
 | HomeGuard chassis | [Base and cover STLs](https://github.com/Zer0-Dayy/HomeGuard/tree/0372fd75e85a762ebfe41ea7626e2e3b63ab13da/3D%20Models) | [MIT](HomeGuard-LICENSE) |
 
