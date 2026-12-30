@@ -66,7 +66,16 @@
     plotReadings(performance.now());
   }
   motion.addEventListener("click", () => {
-    pausedAt = pausedAt === null ? performance.now() : null;
+    const now = performance.now();
+    if (pausedAt === null) {
+      pausedAt = now;
+    } else {
+      // Keep the trace still during a pause unless a new handover reset the plot.
+      if (samples.at(-1).time <= pausedAt) {
+        for (const sample of samples) sample.time += now - pausedAt;
+      }
+      pausedAt = null;
+    }
     updateMotion();
   });
   reduced.addEventListener("change", updateMotion);
