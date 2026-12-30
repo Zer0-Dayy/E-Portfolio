@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An ESP32-S3 controller that monitors a hydroponic garden and switches the grow lamp as light levels change.">
+  <meta name="description" content="An ESP32-S3 monitors seven hydroponic sensors and switches the grow lamp as light levels change. Follow readings on Windows, Linux or Android.">
   <title>Verdyra · Hydroponics Controller | Mohamed Aziz Missaoui</title>
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
@@ -150,7 +150,7 @@
             <div class="board-panels" aria-live="polite">
               <div class="board-detail" id="board-cpu" aria-labelledby="tab-board-cpu">
                 <h3>U1 · ESP32-S3 module</h3>
-                <p>The ESP32-S3 samples the sensors, runs the local control tasks, and sends telemetry to the desktop app over BLE.</p>
+                <p>The ESP32-S3 samples the sensors, runs the local control tasks, and sends telemetry to the companion app over BLE.</p>
               </div>
               <div class="board-detail" id="board-ph" aria-labelledby="tab-board-ph">
                 <h3>J14 · pH sensor input</h3>
@@ -548,7 +548,7 @@
 
       <section class="story-section" id="sensor-workflow" aria-labelledby="sensor-workflow-title">
         <h2 id="sensor-workflow-title">From sensor to firmware</h2>
-        <p class="lede-small">Seven modules provide ten measurements. FreeRTOS schedules the readings, and the ESP32-S3 controls the lamp even when the desktop app is disconnected.</p>
+        <p class="lede-small">Seven modules provide ten measurements. FreeRTOS schedules the readings, and the ESP32-S3 controls the lamp even when the companion app is disconnected.</p>
         <section class="flow" data-tabs aria-labelledby="hydro-flow-title">
           <div class="flow-header">
             <h3 id="hydro-flow-title">Follow the light sensor signal</h3>
@@ -586,14 +586,26 @@
 
       <section class="story-section media-story" id="bluetooth-app" aria-labelledby="bluetooth-app-title">
         <div class="prose">
-          <h2 id="bluetooth-app-title">Bluetooth dashboard</h2>
-          <p>Hydroponics Control connects to Verdyra over Bluetooth Low Energy on Windows and Linux. We used it to calibrate probes, save readings in SQLite and export them as CSV or JSON.</p>
+          <h2 id="bluetooth-app-title">Verdyra companion app</h2>
+          <p>Verdyra streams ten measurements over Bluetooth Low Energy to Windows, Linux and Android 7.1+. We used the app to calibrate probes and review readings. Each device keeps its own SQLite history, which you can plot and export as CSV or JSON.</p>
+          <p><strong>Try a power cut without a board.</strong> In Connection, choose Try demo, scan for controllers and connect to Hydro-ESP1 (demo). Switch off External 5 V power. On the dashboard, water temperature keeps updating while pH becomes unavailable.</p>
+          <p><a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/releases/latest">Download Verdyra</a> · <a class="text-link" href="https://github.com/Zer0-Dayy/Verdyra/blob/main/Companion%20App/README.md#try-the-demo">Demo guide</a></p>
           <p>With firmware 0.12.0, the controller can also publish readings over Wi-Fi to an MQTT broker every ten seconds.</p>
         </div>
-        <figure class="project-figure app-figure">
-          <img src="../assets/hydro-dashboard.webp" width="1200" height="833" alt="Hydroponics Control dashboard showing simulated probe readings and controller status" loading="lazy">
-          <figcaption>Hydroponics Control dashboard running with simulated sensor readings.</figcaption>
-        </figure>
+        <div class="app-preview" data-tabs>
+          <div data-tab-list role="tablist" aria-label="Dashboard layout" hidden>
+            <button type="button" role="tab" id="verdyra-wide" aria-controls="verdyra-desktop">Desktop</button>
+            <button type="button" role="tab" id="verdyra-compact" aria-controls="verdyra-phone">Phone</button>
+          </div>
+          <figure class="project-figure app-figure" id="verdyra-desktop" aria-labelledby="verdyra-wide">
+            <img src="../assets/hydro-dashboard.webp" width="1200" height="1180" alt="Verdyra desktop dashboard with ten simulated readings and trend lines" loading="lazy">
+            <figcaption>Desktop demo with all ten measurements on one screen.</figcaption>
+          </figure>
+          <figure class="project-figure app-figure" id="verdyra-phone" aria-labelledby="verdyra-compact">
+            <img src="../assets/hydro-phone.webp" width="390" height="844" alt="Compact Verdyra dashboard with power and lamp status above air temperature and humidity" loading="lazy">
+            <figcaption>Phone layout with simulated readings in a single column.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="model-gallery" id="hardware-explorer">
